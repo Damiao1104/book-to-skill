@@ -1,0 +1,14 @@
+# Cluster do laboratorio (kind 0.33+). O kindnetd aplica NetworkPolicy
+# desde o kind 0.24 (kube-network-policies).
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: livro-m2
+nodes:
+  - role: control-plane
+    image: kindest/node:v1.37.0@sha256:a1ed56cfb0e7b93589bdf97c8cd566405a265939e3620fc4f5de89adff580ae5
+# Hosts que ainda usam cgroup v1: descomente as linhas abaixo.
+# O kubelet 1.35+ recusa cgroup v1 a menos que failCgroupV1 seja false.
+# kubeadmConfigPatches:
+#   - |
+#     kind: KubeletConfiguration
+#     failCgroupV1: false

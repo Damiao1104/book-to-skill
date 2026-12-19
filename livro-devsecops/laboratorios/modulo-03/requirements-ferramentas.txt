@@ -1,0 +1,4 @@
+# Ferramentas de verificacao: ambiente SEPARADO da aplicacao (.venv-tools).
+# Versoes principais fixadas; nao e um lockfile completo com hashes.
+semgrep==1.190.0
+pip-audit==2.10.1

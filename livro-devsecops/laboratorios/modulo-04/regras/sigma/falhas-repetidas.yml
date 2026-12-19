@@ -1,0 +1,24 @@
+title: Cinco ou mais falhas de autenticacao em 5 minutos
+id: 7c1f0b5e-2a64-4d0b-9a51-3f3b8f2a1c03
+name: livro_falhas_repetidas
+status: experimental
+description: >
+  Cinco ou mais falhas para a mesma chave de servico, sujeito e origem
+  dentro de 300 segundos. Produz candidato para triagem; nao afirma
+  comprometimento.
+correlation:
+  type: event_count
+  rules:
+    - livro_falha_autenticacao
+  group-by:
+    - service
+    - subject
+    - source_ip
+  timespan: 5m
+  condition:
+    gte: 5
+falsepositives:
+  - Usuario legitimo corrigindo a senha
+  - Automacao mal configurada com credencial antiga
+  - Origem compartilhada por NAT ou proxy
+level: medium

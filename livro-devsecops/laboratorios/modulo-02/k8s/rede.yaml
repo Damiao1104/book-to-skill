@@ -1,0 +1,46 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: negar-por-padrao
+  namespace: livro-m2
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: entrada-saude
+  namespace: livro-m2
+spec:
+  podSelector:
+    matchLabels:
+      app: saude
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              acesso: saude
+      ports:
+        - protocol: TCP
+          port: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: saida-cliente
+  namespace: livro-m2
+spec:
+  podSelector:
+    matchLabels:
+      acesso: saude
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app: saude
+      ports:
+        - protocol: TCP
+          port: 8080

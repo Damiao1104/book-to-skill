@@ -1,0 +1,59 @@
+# Integracao de referencia do Modulo 3: instalacao verificada, testes,
+# mutacao isolada, SAST da aplicacao e auditoria de composicao.
+# Nao inclui DAST. Copie para .github/workflows/ e ajuste working-directory.
+name: AppSec do laboratorio
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: modulo-03
+
+jobs:
+  appsec:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Instalar a aplicacao pelo lockfile com hashes
+        run: |
+          python -m venv .venv-app
+          .venv-app/bin/python -m pip install --require-hashes -r requirements.lock
+          .venv-app/bin/python -m pip check
+      - name: Testes e mutacao dirigida
+        run: |
+          .venv-app/bin/python -m unittest discover -s tests -v
+          .venv-app/bin/python validar-local.py
+      - name: Instalar ferramentas em ambiente separado
+        run: |
+          python -m venv .venv-tools
+          .venv-tools/bin/python -m pip install -r requirements-ferramentas.txt
+      - name: SAST da aplicacao (falha se houver achado)
+        run: >-
+          .venv-tools/bin/semgrep scan --config regras/semgrep.yaml
+          --metrics=off --disable-version-check --error
+          app.py rodar-lab.py validar-local.py fixtures/sast_parametrizado.py
+      - name: Prova de que as regras disparam (deve encontrar 6)
+        run: |
+          set +e
+          .venv-tools/bin/semgrep scan --config regras/semgrep.yaml --metrics=off \
+            --disable-version-check --error --json -o sast-fixture.json \
+            fixtures/sast_vulneravel.py
+          codigo=$?
+          set -e
+          test "$codigo" -eq 1
+          python -c "import json; assert len(json.load(open('sast-fixture.json'))['results']) == 6"
+      - name: Auditoria de composicao
+        run: >-
+          .venv-tools/bin/pip-audit --disable-pip --require-hashes
+          -r requirements.lock

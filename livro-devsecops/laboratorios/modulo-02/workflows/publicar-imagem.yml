@@ -1,0 +1,59 @@
+# Roteiro (capitulo 2.7): construir, gerar SBOM, assinar sem chave (keyless)
+# e verificar exigindo a identidade deste workflow. Copie para
+# .github/workflows/ no SEU repositorio; o registro e o GHCR do proprio repo.
+name: Publicar imagem assinada
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write   # enviar a imagem ao GHCR
+      id-token: write   # token OIDC para o certificado efemero do Sigstore
+    env:
+      IMAGEM: ghcr.io/${{ github.repository }}/saude
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - uses: anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+      - name: Login no GHCR
+        run: >-
+          echo "$TOKEN" | docker login ghcr.io -u "$ATOR" --password-stdin
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ATOR: ${{ github.actor }}
+      - name: Construir e enviar
+        id: build
+        working-directory: modulo-02
+        run: |
+          docker pull python:3.12-slim-bookworm
+          base="$(docker image inspect python:3.12-slim-bookworm --format '{{index .RepoDigests 0}}')"
+          docker build --build-arg BASE_IMAGE="$base" -t "$IMAGEM:${GITHUB_SHA}" .
+          docker push "$IMAGEM:${GITHUB_SHA}"
+          ref="$(docker image inspect "$IMAGEM:${GITHUB_SHA}" --format '{{index .RepoDigests 0}}')"
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+      - name: SBOM, assinatura e atestacao pelo digest
+        env:
+          REF: ${{ steps.build.outputs.ref }}
+        run: |
+          syft "$REF" -o cyclonedx-json=sbom.cdx.json
+          cosign sign --yes "$REF"
+          cosign attest --yes --type cyclonedx --predicate sbom.cdx.json "$REF"
+      - name: Verificar exigindo identidade e emissor
+        env:
+          REF: ${{ steps.build.outputs.ref }}
+          IDENTIDADE: https://github.com/${{ github.workflow_ref }}
+        run: |
+          cosign verify "$REF" \
+            --certificate-identity "$IDENTIDADE" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com

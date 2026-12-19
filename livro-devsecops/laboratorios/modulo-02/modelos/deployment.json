@@ -1,0 +1,23 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {"name": "saude", "namespace": "livro-m2"},
+  "spec": {
+    "template": {
+      "spec": {
+        "automountServiceAccountToken": false,
+        "securityContext": {"runAsNonRoot": true},
+        "containers": [
+          {
+            "name": "http",
+            "image": "registry.example/livro-m2@sha256:0000000000000000000000000000000000000000000000000000000000000001",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "allowPrivilegeEscalation": false
+            }
+          }
+        ]
+      }
+    }
+  }
+}

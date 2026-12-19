@@ -1,0 +1,28 @@
+# Roteiro (capitulo 2.6): o CI obtem credencial TEMPORARIA da nuvem via OIDC,
+# sem segredo estatico guardado no repositorio. Exige, na conta AWS, um
+# provedor OIDC para token.actions.githubusercontent.com e um papel cuja
+# politica de confianca restrinja repositorio, branch e audiencia.
+name: Implantar com OIDC
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  implantar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: producao          # regras de aprovacao do ambiente
+    permissions:
+      contents: read
+      id-token: write              # somente este job pode pedir o token OIDC
+    steps:
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: arn:aws:iam::111122223333:role/livro-implantacao
+          aws-region: us-east-1
+          role-session-name: livro-${{ github.run_id }}
+      - name: Confirmar a identidade assumida
+        run: aws sts get-caller-identity

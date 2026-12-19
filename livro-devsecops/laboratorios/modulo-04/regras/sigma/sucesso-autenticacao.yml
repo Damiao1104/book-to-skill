@@ -1,0 +1,13 @@
+title: Sucesso de autenticacao no servico de pedidos
+id: 7c1f0b5e-2a64-4d0b-9a51-3f3b8f2a1c02
+name: livro_sucesso_autenticacao
+status: experimental
+description: Evento base - um sucesso de autenticacao.
+logsource:
+  product: livro
+  service: authentication
+detection:
+  selection:
+    event.kind: authentication_success
+  condition: selection
+level: informational

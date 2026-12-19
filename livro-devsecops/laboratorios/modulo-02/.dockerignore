@@ -1,0 +1,10 @@
+.git
+.venv
+.env
+.env.*
+.tools
+.kube
+terraform
+terraform-varredura
+evidencias
+__pycache__

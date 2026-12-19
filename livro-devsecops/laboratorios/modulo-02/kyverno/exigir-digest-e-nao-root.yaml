@@ -1,0 +1,30 @@
+# Mesmo contrato da politica Rego, no formato do Kyverno 1.20+ (capitulo 2.9).
+# O Kyverno 1.20 nao executa mais o tipo legado kyverno.io/v1 ClusterPolicy;
+# use ValidatingPolicy (policies.kyverno.io) com expressoes CEL.
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
+metadata:
+  name: livro-admissao
+spec:
+  validationActions: [Deny]
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [apps]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [deployments]
+  validations:
+    - expression: >-
+        object.spec.template.spec.containers.all(c, c.image.contains('@sha256:'))
+      message: "Use imagem identificada por digest (@sha256:)."
+    - expression: >-
+        has(object.spec.template.spec.automountServiceAccountToken) &&
+        object.spec.template.spec.automountServiceAccountToken == false
+      message: "Defina automountServiceAccountToken: false."
+    - expression: >-
+        object.spec.template.spec.containers.all(c,
+          has(c.securityContext) &&
+          has(c.securityContext.runAsNonRoot) && c.securityContext.runAsNonRoot == true &&
+          has(c.securityContext.allowPrivilegeEscalation) &&
+          c.securityContext.allowPrivilegeEscalation == false)
+      message: "Conteineres devem usar runAsNonRoot: true e allowPrivilegeEscalation: false."
