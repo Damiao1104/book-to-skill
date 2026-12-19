@@ -42,7 +42,7 @@ jobs:
         run: >-
           .venv-tools/bin/semgrep scan --config regras/semgrep.yaml
           --metrics=off --disable-version-check --error
-          app.py rodar-lab.py validar-local.py fixtures/sast_parametrizado.py
+          app.py rodar-lab.py identidade.py priorizacao.py validar-local.py fixtures/sast_parametrizado.py
       - name: Prova de que as regras disparam (deve encontrar 6)
         run: |
           set +e

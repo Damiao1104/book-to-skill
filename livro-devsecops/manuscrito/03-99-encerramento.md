@@ -104,22 +104,28 @@ Escreva uma descrição de pull request que altera a autorização de consulta. 
 
 O projeto reúne a API, testes, regras, amostras estáticas, componentes e avaliação passiva. Não há dados reais, integração financeira, autenticação de produção ou exposição pública. O laboratório serve para observar propriedades e limitações dos métodos.
 
-O pacote contém os arquivos completos. As fixtures inseguras não são importadas pela aplicação nem copiadas para sua imagem. A base usa o mesmo digest Python registrado no Módulo 02. A imagem da aplicação instala somente os wheels do lockfile e executa como usuário 10001, com as restrições de runtime aplicadas pelo verificador.
+A pasta `modulo-03/` do repositório do livro contém os arquivos completos. As fixtures inseguras não são importadas pela aplicação nem copiadas para sua imagem. A base usa o mesmo digest Python registrado no Módulo 02. A imagem da aplicação instala somente os wheels do lockfile e executa como usuário 10001, com as restrições de runtime aplicadas pelo verificador.
 
-O arquivo `.github/workflows/appsec.yaml` fornece uma integração de referência com instalação verificada, testes, mutação isolada, SAST da aplicação e auditoria de composição. Não inclui DAST automaticamente. Foi analisado localmente, mas não foi publicado nem executado no GitHub nesta etapa. Seu diretório de trabalho pressupõe que o conteúdo do laboratório ocupa a raiz do repositório; adapte caminhos deliberadamente se a estrutura for diferente.
+O arquivo `workflows/appsec.yml` fornece uma integração de referência com instalação verificada, testes, mutação isolada, SAST da aplicação e auditoria de composição. Não inclui DAST automaticamente. Foi verificado com actionlint, mas não executado no GitHub durante a validação. Para usá-lo, copie-o para `.github/workflows/` de um repositório em que o conteúdo de `modulo-03/` ocupe a raiz, ou ajuste os caminhos deliberadamente.
 
 ### Estrutura dos materiais
 
 ```
-laboratorio/
+modulo-03/
   README.md
   app.py
   rodar-lab.py
+  identidade.py
+  priorizacao.py
+  requirements.in
   requirements.lock
   requirements-ferramentas.txt
-  wheelhouse/
   tests/test_app.py
+  tests/test_identidade.py
+  tests/test_priorizacao.py
+  modelos/rastreabilidade.csv
   regras/semgrep.yaml
+  workflows/appsec.yml
   fixtures/sast_vulneravel.py
   fixtures/sast_parametrizado.py
   openapi.yaml
@@ -133,10 +139,12 @@ O arquivo OpenAPI documenta rotas e o esquema de autenticação do laboratório.
 
 ### Preparação e instalação
 
-Extraia em uma pasta nova e execute a partir da raiz do laboratório:
+Execute a partir da pasta `modulo-03/`. A pasta `wheelhouse/` não fica no repositório; o primeiro `pip download` a preenche conferindo os hashes do lockfile:
 
 ```
 python3 -m venv .venv-app
+.venv-app/bin/python -m pip download --require-hashes \
+  --only-binary=:all: -r requirements.lock -d wheelhouse
 .venv-app/bin/python -m pip install --no-index \
   --find-links=wheelhouse --require-hashes -r requirements.lock
 .venv-app/bin/python -m pip check
@@ -157,7 +165,7 @@ Não instale ferramentas de segurança no ambiente da aplicação para facilitar
 .venv-app/bin/python validar-local.py
 ```
 
-O resultado esperado é 16 testes unitários e a conclusão do experimento isolado de mutação. Os casos cobrem proprietário, cliente alheio, identidade ausente ou inválida, token não ASCII, consulta, tamanho, headers, falha do banco e configuração de debug. A mutação remove uma condição de autorização em cópia temporária e precisa provocar falha de teste.
+O resultado esperado é 33 testes unitários e a conclusão do experimento isolado de mutação. Os 18 testes da API cobrem proprietário, cliente alheio, identidade ausente ou inválida, token não ASCII, consulta, tamanho, headers, falha do banco, configuração de debug e o registro das negações sem token; os 8 de `identidade.py` e os 7 de `priorizacao.py` cobrem os capítulos 3.8 e 3.9. A mutação remove uma condição de autorização em cópia temporária e precisa provocar falha de teste.
 
 Uma resposta 404 uniforme para inexistente e alheio é uma escolha de contrato. Não demonstra ausência de inferência por tempo nem resolve todos os canais laterais. A aplicação não possui limitação completa de volume ou uso de recursos; essas propriedades exigem trabalho adicional antes de qualquer implantação real.
 
@@ -165,18 +173,18 @@ Uma resposta 404 uniforme para inexistente e alheio é uma escolha de contrato. 
 
 Execute os dois comandos SAST do capítulo 3.3, verificando o retorno um da fixture insegura e o retorno zero do alvo parametrizado e da aplicação. Examine contagem de resultados e erros no JSON. O teste da regra não deve ser transformado em uma falha permanente do job que avalia o serviço.
 
-Execute a auditoria do capítulo 3.5 e gere o inventário CycloneDX. O pacote inclui os resultados observados na preparação como evidência histórica, não como substituição da consulta atual. Se surgir um aviso novo, preserve o resultado e investigue; não ajuste a expectativa para continuar afirmando que não há vulnerabilidades conhecidas.
+Execute a auditoria do capítulo 3.5 e gere o inventário CycloneDX. O registro de validação do repositório traz os resultados observados em dezembro de 2026; eles não substituem a consulta atual. Se surgir um aviso novo, preserve o resultado e investigue; não ajuste a expectativa para continuar afirmando que não há vulnerabilidades conhecidas.
 
 ### Avaliação HTTP e passiva com ZAP
 
-O roteiro complementar `avaliar-zap.py` requer Docker e a imagem ZAP indicada em `imagem-zap.txt`. Obtenha essa referência explicitamente e execute:
+O roteiro `avaliar-zap.py` requer Docker e a imagem ZAP indicada em `imagem-zap.txt`. Obtenha essa referência explicitamente e execute:
 
 ```
 docker pull "$(cat imagem-zap.txt)"
 python3 avaliar-zap.py
 ```
 
-O script cria somente a rede e os contêineres com prefixo `livro-m3`, usando nomes reservados ao exercício. Se já existirem objetos com esses nomes, ele interrompe antes de reutilizá-los. O processo de aplicação e a API do ZAP são publicados apenas em loopback. Uma chave temporária protege a API; a aceitação de endereços na API se destina somente à rede isolada do laboratório e não constitui configuração de produção.
+O script cria somente a rede e os contêineres com prefixo `livro-m3`, usando nomes reservados ao exercício. Se já existirem objetos com esses nomes, ele interrompe antes de reutilizá-los. Nada é publicado no host: a rede é criada com `--internal`, sem saída para a internet, e o roteiro fala com a API do ZAP por `docker exec`, com uma chave temporária no cabeçalho `X-ZAP-API-Key`. Essa configuração serve à rede isolada do laboratório e não é configuração de produção.
 
 O roteiro faz quatro verificações HTTP autenticadas separadas e solicita ao ZAP quatro URLs sem autenticação. Confirma regras passivas ativas e aguarda o término da fila. Não inicia scan ativo, não segue redirecionamentos nessas visitas e não usa um alvo externo. Ao terminar, remove os contêineres e a rede que criou, preservando relatório e imagem local.
 
@@ -187,9 +195,9 @@ Uma chave temporária e tokens sintéticos são mantidos em memória e não são
 | Etapa | Critério de aceitação | Limitação que deve acompanhar a evidência |
 |---|---|---|
 | Instalação | Lockfile e hashes aceitos; dependências consistentes | Plataforma e artefatos selecionados |
-| Testes | 16 testes concluídos e aprovados | Contrato exercitado, não prova universal |
+| Testes | 33 testes concluídos e aprovados | Contrato exercitado, não prova universal |
 | Mutação | Remover a autorização em cópia provoca falha | Experimento dirigido a uma propriedade |
-| SAST de controle | Dois achados na fixture e erro de política esperado | Duas regras locais de padrão |
+| SAST de controle | Seis achados na fixture e erro de política esperado | Duas regras locais de padrão |
 | SAST da aplicação | Sem achados e sem erros no escopo definido | Ausência de alerta não prova toda AppSec |
 | SCA | Consulta concluída e avisos tratados ou explicitados | Inventário, fonte e momento da consulta |
 | SBOM | Arquivo CycloneDX gerado e componentes identificáveis | Não é inventário completo da imagem |
@@ -211,15 +219,15 @@ O verificador dinâmico remove seus contêineres e sua rede ao concluir ou falha
 
 Não execute prune genérico. Imagens, wheels e relatórios podem ser mantidos para repetição ou removidos individualmente. Nenhum roteiro cria recursos pagos de nuvem ou publica o projeto em um repositório.
 
-### Registro de validação desta edição
+### Registro de validação
 
-As verificações locais foram executadas com Python 3.12. O conjunto final concluiu 16 testes unitários. Em cópia temporária, a retirada do predicado de proprietário provocou duas falhas esperadas. A aplicação original não foi enfraquecida para esse experimento.
+As verificações foram executadas em 19 de dezembro de 2026, com Python 3.12.3 em Linux x86-64. O conjunto final concluiu 33 testes unitários. Em cópia temporária, a retirada do predicado de proprietário provocou três falhas esperadas: os dois testes de acesso alheio e o de registro da negação. A aplicação original não foi enfraquecida para esse experimento.
 
-Semgrep 1.99.0 executou duas regras locais: encontrou dois resultados na fixture insegura e nenhum no conjunto formado por `app.py`, `rodar-lab.py` e a amostra parametrizada. Os relatórios foram examinados quanto a erros e alvos analisados. Isso não equivale à cobertura de todos os riscos do Top 10.
+Semgrep 1.190.0 executou as duas regras locais: encontrou seis resultados na fixture insegura, com retorno 1, e nenhum nos seis arquivos da aplicação e do controle parametrizado, com retorno 0. Os relatórios foram examinados quanto a erros e alvos analisados. Isso não equivale à cobertura de todos os riscos do Top 10.
 
-A auditoria inicial dos sete componentes encontrou o aviso de Flask 3.1.2. Após atualizar para 3.1.3, instalar com os novos hashes e repetir a consulta, não foram informadas vulnerabilidades conhecidas nesse inventário naquele momento. Foi gerado um documento CycloneDX com os componentes da aplicação. A instalação e os testes não substituem avaliação de suporte e atualização futura.
+Com pip-audit 2.10.1, a auditoria dos sete componentes com Flask 3.1.2 encontrou o aviso `PYSEC-2026-2151`. Após atualizar para 3.1.3, instalar com os novos hashes e repetir a consulta, não foram informadas vulnerabilidades conhecidas nesse inventário naquele momento. Foi gerado um documento CycloneDX com os componentes da aplicação. A instalação e os testes não substituem avaliação de suporte e atualização futura.
 
-ZAP 2.17.0 executou inspeção passiva de quatro mensagens, com 61 regras passivas habilitadas. As respostas foram 200, 200, 401 e 401. Portanto, o scanner não alcançou o conteúdo protegido das duas últimas URLs. Quatro verificações HTTP separadas confirmaram dois acessos próprios permitidos, um pedido alheio negado e um token inválido recusado.
+ZAP 2.17.1 executou inspeção passiva de quatro mensagens, com 62 regras passivas habilitadas. As respostas foram 200 para `/saude` e 401 para as outras três URLs. Portanto, o scanner não alcançou o conteúdo protegido. Quatro verificações HTTP separadas confirmaram dois acessos próprios permitidos, um pedido alheio negado e um token inválido recusado.
 
 A primeira inspeção passiva apresentou cinco instâncias de alerta, de dois tipos: uma sobre diretivas de CSP sem fallback e quatro sobre divulgação de versão no header Server. A
 
@@ -229,18 +237,18 @@ Permaneceram quatro instâncias do alerta 10036, classificadas pelo ZAP como Low
 
 | Verificação | Resultado observado | Limite |
 |---|---|---|
-| Testes unitários | 16 aprovados | Contrato local |
-| Mutação de autorização | Duas falhas esperadas | Cópia temporária e alteração dirigida |
-| SAST de fixture | Dois resultados | Duas regras de padrão |
-| SAST de aplicação | Nenhum resultado dessas regras | Três arquivos e configuração local |
+| Testes unitários | 33 aprovados | Contrato local |
+| Mutação de autorização | Três falhas esperadas | Cópia temporária e alteração dirigida |
+| SAST de fixture | Seis resultados | Duas regras de padrão |
+| SAST de aplicação | Nenhum resultado dessas regras | Seis arquivos e configuração local |
 | Auditoria final | Sem avisos conhecidos nos sete componentes | Fonte e momento da consulta |
 | HTTP autenticado | Quatro expectativas atendidas | Identidades de laboratório |
 | ZAP passivo final | Quatro mensagens e quatro alertas Low residuais | Uma classe de alerta, sem scan ativo ou autenticação no scanner |
-| Workflow | YAML examinado localmente | Sem execução remota no GitHub |
+| Workflow | actionlint 1.7.12 sem erros | Sem execução remota no GitHub |
 
 : Tabela 2
 
-Nenhum resultado permite afirmar ausência geral de vulnerabilidades. Foram verificados mecanismos e condições específicas. Os contêineres e a rede do exercício foram removidos ao final; o repositório do laboratório anterior não foi alterado nem publicado.
+Nenhum resultado permite afirmar ausência geral de vulnerabilidades. Foram verificados mecanismos e condições específicas. Os contêineres e a rede do exercício foram removidos ao final; nenhum dado saiu da máquina de validação.
 
 ### Respostas orientadoras
 

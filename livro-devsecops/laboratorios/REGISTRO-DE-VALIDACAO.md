@@ -24,10 +24,10 @@ permite concluir. "Não executado" significa exatamente isso.
 | 2, 7 | Schema dos manifestos Kubernetes (`kubeconform -strict`) | kubeconform 0.7.0; schema 1.37.0 | 18 objetos em 7 arquivos, todos válidos (inclui `pod-invalido.yaml`, que é válido no schema e deve ser recusado na admissão) |
 | 2 | `actionlint` nos workflows | actionlint 1.7.12 | sem erros |
 | 3 | Lockfile com hashes (`uv pip compile --generate-hashes`) | Flask 3.1.3 + 6 dependências | `pip check` sem problemas |
-| 3 | `unittest` (API + identidade verificada) | Python 3.12.3 | 24 testes OK |
-| 3 | `validar-local.py` (mutação) | — | suíte original OK; mutante com 2 falhas |
+| 3 | `unittest` (API, identidade verificada, priorização) | Python 3.12.3 | 33 testes OK (18 + 8 + 7) |
+| 3 | `validar-local.py` (mutação) | — | suíte original OK; mutante com 3 falhas |
 | 3 | Semgrep na amostra insegura | Semgrep 1.190.0 | retorno 1; 6 achados; 0 erros |
-| 3 | Semgrep na aplicação (4 alvos) | 1.190.0 | retorno 0; 0 achados; 0 erros |
+| 3 | Semgrep na aplicação (6 alvos) | 1.190.0 | retorno 0; 0 achados; 0 erros |
 | 3 | `pip-audit` do lockfile; CycloneDX | pip-audit 2.10.1 | sem vulnerabilidades conhecidas nos 7 componentes; CycloneDX 1.4 com 7 componentes |
 | 3 | `pip-audit` de `flask==3.1.2` | 2.10.1 | `PYSEC-2026-2151`, correção em 3.1.3 |
 | 3 | `avaliar-zap.py` | ZAP 2.17.1 (`zaproxy/zap-stable@sha256:d0fa70b1…9437c`) | 62 regras passivas; 4 verificações autenticadas OK (200, 200, 404, 401); 4 mensagens no ZAP (200, 401, 401, 401); 4 alertas Low 10036 |

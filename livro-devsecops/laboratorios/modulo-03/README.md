@@ -3,7 +3,7 @@
 ```bash
 python3 -m venv .venv-app
 .venv-app/bin/python -m pip install --require-hashes -r requirements.lock
-.venv-app/bin/python -m unittest discover -s tests -v   # 24 testes
+.venv-app/bin/python -m unittest discover -s tests -v   # 33 testes
 .venv-app/bin/python validar-local.py                    # mutação em cópia temporária
 python3 -m venv .venv-tools && .venv-tools/bin/python -m pip install -r requirements-ferramentas.txt
 ```

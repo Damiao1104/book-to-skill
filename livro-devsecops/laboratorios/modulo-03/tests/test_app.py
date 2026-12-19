@@ -92,6 +92,28 @@ class TestApi(unittest.TestCase):
         self.assertNotIn("detalhe interno", r.get_data(as_text=True))
         self.assertNotIn(self.token_a, "".join(logs.output))
 
+    def test_negacao_registrada_sem_token(self):
+        with self.assertLogs("pedidos", "WARNING") as registro:
+            r = self.cliente.get("/pedidos/3", headers={
+                "Authorization": f"Bearer {self.token_a}", "X-Request-ID": "teste-correlacao-1"})
+        self.assertEqual(r.status_code, 404)
+        self.assertEqual(r.headers["X-Request-ID"], "teste-correlacao-1")
+        linha = registro.output[0]
+        for campo in ("acao=ler_pedido", "alvo=3", "usuario=cliente-a",
+                      "resultado=404", "correlacao=teste-correlacao-1"):
+            self.assertIn(campo, linha)
+        self.assertNotIn(self.token_a, linha)
+
+    def test_falha_de_autenticacao_registrada_sem_token(self):
+        with self.assertLogs("pedidos", "WARNING") as registro:
+            r = self.cliente.get("/pedidos/1", headers={
+                "Authorization": "Bearer token-errado-com-tamanho", "X-Request-ID": "injetado acao=falsa"})
+        self.assertEqual(r.status_code, 401)
+        linha = registro.output[0]
+        self.assertIn("acao=autenticar", linha)
+        self.assertNotIn("token-errado-com-tamanho", linha)
+        self.assertNotIn("injetado", linha)  # correlacao invalida e substituida
+
     def test_debug_desligado(self):
         self.assertFalse(self.app.debug)
 

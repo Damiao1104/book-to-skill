@@ -42,7 +42,7 @@ O profissional de AppSec deve saber reproduzir um cenário, avaliar impacto e co
 
 O laboratório usa Bash, Python 3.12, Flask, SQLite e Docker quando necessário à avaliação com ZAP. A instalação da aplicação utiliza um lockfile com versões e hashes dos artefatos selecionados para Linux x86-64 e Python 3.12. Outra plataforma pode exigir uma nova resolução revisada; não remova hashes para forçar uma instalação incompatível.
 
-Semgrep 1.99.0 e pip-audit 2.9.0 são versões de reprodução desta edição. A dependência de ferramentas `setuptools==80.9.0` mantém a compatibilidade necessária ao Semgrep escolhido. Fixar versões não significa que sejam as mais recentes ou adequadas indefinidamente. Revise suporte, dependências e atualizações antes de adotar uma configuração profissional.
+Os laboratórios foram validados em dezembro de 2026 com Flask 3.1.3, Semgrep 1.190.0, pip-audit 2.10.1 e ZAP 2.17.1. São versões de reprodução, registradas em `requirements-ferramentas.txt` e em `imagem-zap.txt`. Fixar versões não significa que sejam as mais recentes ou adequadas indefinidamente. Revise suporte, dependências e atualizações antes de adotar uma configuração profissional.
 
 A aplicação contém somente dados fictícios. A autenticação didática recebe dois tokens de laboratório por variáveis de ambiente; não implementa um provedor de identidade, expiração, revogação distribuída ou proteção completa contra abuso. Não a publique na internet. O servidor de desenvolvimento do Flask serve ao exercício local e não é a configuração de produção de uma API.
 

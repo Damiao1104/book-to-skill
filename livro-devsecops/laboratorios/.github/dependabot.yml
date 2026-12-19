@@ -1,0 +1,11 @@
+# Atualizacoes automatizadas (capitulo 3.5). O Dependabot le o comentario
+# de versao ao lado do SHA e propoe o novo SHA com o comentario atualizado.
+# "cooldown" espera alguns dias antes de propor uma versao recem-publicada.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7

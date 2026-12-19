@@ -10,12 +10,15 @@ from __future__ import annotations
 import hmac
 import logging
 import os
+import re
 import sqlite3
+import uuid
 from pathlib import Path
 
 from flask import Flask, g, jsonify, request
 
 log = logging.getLogger("pedidos")
+CORRELACAO_VALIDA = re.compile(r"[A-Za-z0-9-]{8,64}")
 
 CSP = (
     "default-src 'none'; frame-ancestors 'none'; "
@@ -60,12 +63,21 @@ def criar_app(tokens: dict[str, str], banco: Path) -> Flask:
                 return usuario
         return None
 
+    def negar(acao: str, alvo: str, status: int) -> None:
+        # Evento de negacao: acao, alvo, resultado e correlacao.
+        # Nunca registra o token nem o corpo da requisicao.
+        log.warning("acesso_negado acao=%s alvo=%s usuario=%s resultado=%d correlacao=%s",
+                    acao, alvo, g.get("usuario") or "-", status, g.correlacao)
+
     @app.before_request
     def autenticar():
+        recebida = request.headers.get("X-Request-ID", "")
+        g.correlacao = recebida if CORRELACAO_VALIDA.fullmatch(recebida) else uuid.uuid4().hex
         if request.path == "/saude":
             return None
         g.usuario = identidade()
         if g.usuario is None:
+            negar("autenticar", request.path[:80], 401)
             return jsonify(erro="nao_autenticado"), 401
         return None
 
@@ -75,6 +87,7 @@ def criar_app(tokens: dict[str, str], banco: Path) -> Flask:
         resposta.headers["X-Content-Type-Options"] = "nosniff"
         resposta.headers["Referrer-Policy"] = "no-referrer"
         resposta.headers["Cache-Control"] = "no-store"
+        resposta.headers["X-Request-ID"] = g.get("correlacao", "")
         return resposta
 
     @app.errorhandler(sqlite3.Error)
@@ -94,6 +107,7 @@ def criar_app(tokens: dict[str, str], banco: Path) -> Flask:
                 (pedido_id, g.usuario),
             ).fetchone()
         if linha is None:
+            negar("ler_pedido", str(pedido_id), 404)
             return jsonify(erro="recurso_indisponivel"), 404
         return jsonify(id=linha[0], descricao=linha[1])
 

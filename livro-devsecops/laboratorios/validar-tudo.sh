@@ -50,7 +50,7 @@ if tem semgrep; then
   espera 1 "M3 semgrep na amostra insegura (espera 1)" modulo-03 semgrep scan --config regras/semgrep.yaml \
     --metrics=off --disable-version-check --error --quiet fixtures/sast_vulneravel.py
   espera 0 "M3 semgrep na aplicacao (espera 0)"       modulo-03 semgrep scan --config regras/semgrep.yaml \
-    --metrics=off --disable-version-check --error --quiet app.py rodar-lab.py validar-local.py identidade.py fixtures/sast_parametrizado.py
+    --metrics=off --disable-version-check --error --quiet app.py rodar-lab.py identidade.py priorizacao.py validar-local.py fixtures/sast_parametrizado.py
 fi
 tem pip-audit && espera 0 "M3 pip-audit do lockfile"  modulo-03 pip-audit --disable-pip --require-hashes -r requirements.lock
 espera 0 "M4 testes SecOps e restauracao"          modulo-04 "$py" -m unittest discover -s tests
