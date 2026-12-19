@@ -76,6 +76,12 @@ O laboratório mostrou uma fronteira pequena e verificável. Seus resultados diz
 
 16. O que os dez casos do laboratório permitem concluir, e o que permanece sem avaliação?
 
+17. Por que um agente com terminal e credenciais é um processo privilegiado controlado por texto?
+
+18. Como uma instrução escondida em caracteres invisíveis chega a afetar uma mudança de código, e em que ponto o pipeline pode detê-la?
+
+19. Por que o achado de `U+202E` no `AUTHORS.txt` do pip é verdadeiro e, ainda assim, não indica risco?
+
 ### Exercícios de fixação
 
 ### Exercício 1 — Modelo de ameaças
@@ -233,7 +239,7 @@ Em 19 de dezembro de 2026, os 52 testes automatizados (34 da fronteira, 13 do MC
 
 Nas respostas de arquitetura, separe influência de autoridade e preserve origem. Nas de ataque, declare mecanismo, fase e capacidade. Nas de governança, relacione propósito, impacto e decisão. Nas de avaliação, indique população, critério e limitações.
 
-Uma boa resposta à pergunta final explica que a suíte cobre um contrato determinístico pequeno. A integração real precisa avaliar comportamento do modelo, autenticação, atualização de permissões, execução, aprovação, custos e observação. O sistema deve ser revisto quando qualquer dessas capacidades mudar.
+Nas perguntas 17 a 19, sobre o capítulo 6.10, espere a separação entre propor e executar, a identidade do agente sem permissão de merge, a varredura de arquivos de instrução no CI e a distinção entre padrão encontrado e intenção. Uma boa resposta à pergunta 16 explica que a suíte cobre um contrato determinístico pequeno. A integração real precisa avaliar comportamento do modelo, autenticação, atualização de permissões, execução, aprovação, custos e observação. O sistema deve ser revisto quando qualquer dessas capacidades mudar.
 
 ### Glossário do módulo
 

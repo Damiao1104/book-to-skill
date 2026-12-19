@@ -1,4 +1,4 @@
-### Próximos passos para o leitor
+# Próximos passos para o leitor
 
 ### Um projeto integrado em seis ciclos
 

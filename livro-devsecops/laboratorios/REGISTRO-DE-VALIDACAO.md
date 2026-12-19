@@ -7,7 +7,7 @@ permite concluir. "Não executado" significa exatamente isso.
 
 ## Executado
 
-| Módulo | Verificação | Versão | Resultado |
+| Mód. | Verificação | Versão | Resultado |
 |---|---|---|---|
 | — | `ferramentas/instalar-ferramentas.sh` (11 ferramentas) | versões do Apêndice A | 11 checksums `OK`; versões instaladas conferidas; hash divergente recusado (retorno 1) |
 | — | `ferramentas/verificar-ambiente.sh` | — | retorno 0 com tudo instalado; ausências listadas sem instalar nada |
@@ -66,3 +66,7 @@ permite concluir. "Não executado" significa exatamente isso.
 | Assinatura keyless e OIDC para nuvem | exige repositório GitHub e conta de nuvem autorizados | `modulo-02/workflows/*.yml` num repositório de teste |
 | Avaliação com LLM (`avaliar_llm.py`) | sem Ollama nem modelo neste ambiente | veja `modulo-07/README.md` |
 | Workflows no GitHub Actions | validados com actionlint, não executados remotamente | publicar o repositório |
+| Consultas de leitura em AWS, Azure e Google Cloud (capítulo 2.1) | exigem conta e identidade do leitor | comandos do capítulo 2.1 numa conta de teste |
+| Rotação com gerenciador de segredos real (capítulo 2.8) | depende do produto adotado | roteiro do capítulo 2.8 com dois consumidores |
+| Integração com provedor de identidade (capítulo 3.8) | exige tenant de teste | roteiro do capítulo 3.8 |
+| Servidor MCP remoto (capítulo 6.9) | o laboratório testa a fronteira de autorização, não o transporte | especificação MCP de autorização |

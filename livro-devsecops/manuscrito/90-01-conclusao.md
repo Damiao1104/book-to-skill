@@ -1,4 +1,4 @@
-### Conclusão geral
+# Conclusão geral
 
 DevSecOps começa quando uma equipe transforma responsabilidade em trabalho verificável. O percurso deste livro partiu de uma política pequena de autorização e avançou por infraestrutura, aplicações, operações, governança e IA. As tecnologias mudaram; as perguntas fundamentais permaneceram: qual risco está sendo tratado, quem possui autoridade, qual evidência sustenta o controle e como o sistema será recuperado quando algo falhar?
 

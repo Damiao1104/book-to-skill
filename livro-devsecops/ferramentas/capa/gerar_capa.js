@@ -1,0 +1,133 @@
+// Gera a capa do ebook (JPG 1600x2560) e a capa completa de impressão KDP (PDF).
+// Uso, a partir de livro-devsecops/:  node ferramentas/capa/gerar_capa.js <paginas_do_miolo>
+// Lombada KDP, papel branco, miolo P&B: paginas x 0,002252 pol. Sangria 0,125 pol.
+const { chromium } = require('playwright');
+const path = require('path');
+const fs = require('fs');
+
+const RAIZ = path.resolve(__dirname, '..', '..');
+const DIR_FONTES = path.join(RAIZ, 'estilo', 'fontes');
+// fontes embutidas como data: URL (setContent não carrega file://)
+const fonte = (n) => 'data:font/ttf;base64,' + fs.readFileSync(path.join(DIR_FONTES, n)).toString('base64');
+const paginas = parseInt(process.argv[2] || '0', 10);
+if (!paginas) { console.error('informe o número de páginas do miolo'); process.exit(2); }
+
+const TRIM_W = 6.69, TRIM_H = 9.61, BLEED = 0.125;
+const LOMBADA = +(paginas * 0.002252).toFixed(3);
+const W = BLEED + TRIM_W + LOMBADA + TRIM_W + BLEED;
+const H = BLEED + TRIM_H + BLEED;
+
+const fontes = `
+@font-face{font-family:Inter;src:url(${fonte('Inter-400.ttf')});font-weight:400}
+@font-face{font-family:Inter;src:url(${fonte('Inter-600.ttf')});font-weight:600}
+@font-face{font-family:Inter;src:url(${fonte('Inter-800.ttf')});font-weight:800}
+@font-face{font-family:SSerif;src:url(${fonte('SourceSerif4-400.ttf')});font-weight:400}
+@font-face{font-family:JMono;src:url(${fonte('JetBrainsMono-400.ttf')});font-weight:400}`;
+
+// Motivo gráfico: o pipeline como trilha de estágios, cada um com um ponto de verificação.
+function motivo(larg) {
+  const est = ['código', 'build', 'artefato', 'implantação', 'execução', 'IA'];
+  const passo = larg / (est.length - 1);
+  let s = `<svg viewBox="-40 -60 ${larg + 80} 160" xmlns="http://www.w3.org/2000/svg">`;
+  s += `<line x1="0" y1="20" x2="${larg}" y2="20" stroke="#2f5d86" stroke-width="3"/>`;
+  est.forEach((e, i) => {
+    const x = i * passo;
+    s += `<circle cx="${x}" cy="20" r="15" fill="#0d2238" stroke="${i === est.length - 1 ? '#e07a35' : '#7fb3d9'}" stroke-width="3"/>`;
+    s += `<path d="M${x - 6} 20 l4 5 l9 -10" fill="none" stroke="${i === est.length - 1 ? '#e07a35' : '#7fb3d9'}" stroke-width="3"/>`;
+    s += `<text x="${x}" y="68" fill="#9fb8cf" font-family="JMono" font-size="22" text-anchor="middle">${e}</text>`;
+  });
+  return s + '</svg>';
+}
+
+const frente = (escala) => `
+<div class="frente" style="font-size:${escala}px">
+  <div class="topo">DEVSECOPS · SEGURANÇA DE SOFTWARE · IA</div>
+  <h1>DevSecOps<br>em Profundidade</h1>
+  <div class="barra"></div>
+  <p class="sub">Do pipeline seguro à IA confiável: proteja e comprove a segurança do seu software</p>
+  <div class="motivo">${motivo(900)}</div>
+  <p class="selo">Sete módulos · laboratórios executáveis · registro de validação</p>
+  <div class="autor">Damião dos Santos</div>
+</div>`;
+
+const css = (escala) => `${fontes}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d2238;color:#fff}
+.frente{position:relative;width:100%;height:100%;padding:9% 10% 8%;
+  background:radial-gradient(120% 70% at 85% 10%,#1d4a72 0%,#0d2238 55%,#081626 100%);display:flex;flex-direction:column}
+.topo{font:600 1.05em Inter;letter-spacing:.22em;color:#e07a35}
+h1{font:800 6.2em/1.02 Inter;letter-spacing:-.02em;margin-top:1.1em;color:#fff}
+.barra{width:22%;height:.32em;background:#e07a35;margin:1.2em 0 1.1em}
+.sub{font:400 1.75em/1.35 SSerif;color:#d6e3ee;max-width:88%}
+.motivo{margin-top:auto;margin-bottom:1.2em;opacity:.95}
+.motivo svg{width:100%;display:block}
+.selo{font:400 1.05em JMono;color:#9fb8cf;margin-bottom:2.2em}
+.autor{font:600 2em Inter;color:#fff;border-top:1px solid #2f5d86;padding-top:.8em}
+`;
+
+const htmlEbook = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${css(26)}
+html,body{width:1600px;height:2560px}</style></head><body>${frente(26)}</body></html>`;
+
+const contra = `
+<div class="contra">
+  <h2>Segurança que se demonstra, não que se declara.</h2>
+  <p>Este livro apresenta DevSecOps como a integração de cultura, processo, engenharia e governança, e acrescenta o que a inteligência artificial trouxe para esse conjunto: modelos, dados e agentes que usam ferramentas.</p>
+  <p>Em sete módulos, você percorre fundamentos e modelagem de ameaças, infraestrutura e nuvem, segurança de aplicações, detecção e resposta, conformidade e governança, segurança de IA e, por fim, um serviço único executado de ponta a ponta, onde as camadas precisam encaixar.</p>
+  <p>A proposta não é colecionar produtos. É formular uma pergunta técnica, escolher um controle, produzir evidência e reconhecer o que a evidência não demonstra. Cada laboratório tem código, comandos e resultado esperado, e o registro de validação diz o que foi executado, com quais versões e o que ficou de fora.</p>
+  <ul>
+    <li>Terraform, contêineres, Kubernetes, políticas como código e cadeia de suprimentos assinada</li>
+    <li>SAST, DAST, dependências, APIs e priorização com EPSS, KEV e VEX</li>
+    <li>SIEM, detecção como código, resposta a incidentes e recuperação verificável</li>
+    <li>ISO 27001, SOC 2, LGPD, auditoria e riscos de terceiros</li>
+    <li>Injeção de prompt, pipelines de ML, MCP e assistentes de código</li>
+  </ul>
+  <div class="autor-c"><b>Damião dos Santos</b> é engenheiro de software, graduado em Análise e Desenvolvimento de Sistemas e pós-graduado em Segurança da Informação.</div>
+  <div class="codigo">Área reservada ao código de barras</div>
+</div>`;
+
+const htmlKdp = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${css(0)}
+@page{size:${W}in ${H}in;margin:0}
+html,body{width:${W}in;height:${H}in}
+.folha{display:flex;width:${W}in;height:${H}in;background:#0d2238}
+.contra-w{width:${BLEED + TRIM_W}in;height:100%;padding:${BLEED}in 0 ${BLEED}in ${BLEED}in}
+.lombada{width:${LOMBADA}in;height:100%;background:#081626;display:flex;align-items:center;justify-content:center;
+  border-left:1px solid #1d4a72;border-right:1px solid #1d4a72}
+.lombada span{writing-mode:vertical-rl;font:800 ${Math.min(0.34, LOMBADA * 0.42)}in Inter;color:#fff;white-space:nowrap}
+.lombada em{font:600 ${Math.min(0.22, LOMBADA * 0.3)}in Inter;color:#e07a35;font-style:normal;margin-top:.5in}
+.frente-w{width:${TRIM_W + BLEED}in;height:100%;padding:${BLEED}in ${BLEED}in ${BLEED}in 0}
+.frente-w .frente{font-size:${(TRIM_W * 96) / 1600 * 26 * 1.0}px}
+.contra{height:100%;padding:.55in .5in .45in .6in;color:#d6e3ee;font:400 10.5pt/1.45 SSerif;position:relative}
+.contra h2{font:800 17pt/1.15 Inter;color:#fff;margin-bottom:14pt}
+.contra p{margin-bottom:9pt}
+.contra ul{margin:4pt 0 12pt 14pt;font:400 9pt/1.45 Inter;color:#b9cde0}
+.contra li{margin-bottom:3pt}
+.autor-c{font:400 9pt/1.4 Inter;color:#9fb8cf;border-top:1px solid #2f5d86;padding-top:9pt;max-width:3.4in}
+.autor-c b{color:#fff}
+.codigo{position:absolute;right:.5in;bottom:.45in;width:2in;height:1.2in;background:#fff;color:#999;
+  font:400 7pt Inter;display:flex;align-items:center;justify-content:center}
+</style></head><body><div class="folha">
+<div class="contra-w">${contra}</div>
+<div class="lombada"><span>DevSecOps em Profundidade<em>  Damião dos Santos</em></span></div>
+<div class="frente-w">${frente((TRIM_W * 96) / 1600 * 26)}</div>
+</div></body></html>`;
+
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage({ viewport: { width: 1600, height: 2560 }, deviceScaleFactor: 1 });
+  await p.setContent(htmlEbook, { waitUntil: 'load' });
+  await p.evaluate(() => document.fonts.ready);
+  await p.screenshot({ path: path.join(RAIZ, 'capa', 'capa-ebook.jpg'), type: 'jpeg', quality: 92 });
+  const q = await b.newPage();
+  await q.setContent(htmlKdp, { waitUntil: 'load' });
+  await q.evaluate(() => document.fonts.ready);
+  await q.pdf({ path: path.join(RAIZ, 'capa', 'capa-kdp.pdf'), width: `${W}in`, height: `${H}in`, printBackground: true, pageRanges: '1' });
+  await b.close();
+  fs.writeFileSync(path.join(RAIZ, 'capa', 'LEIA-ME.txt'),
+`Capa gerada para miolo de ${paginas} páginas (papel branco, P&B).
+Lombada: ${LOMBADA} pol. Capa completa: ${W.toFixed(3)} x ${H.toFixed(3)} pol, sangria de ${BLEED} pol.
+Se o número de páginas mudar, gere de novo: node ferramentas/capa/gerar_capa.js <paginas>
+Confira o resultado com o Cover Calculator do KDP antes de enviar.
+O retângulo branco da contracapa marca onde o KDP imprime o código de barras; com ISBN próprio, substitua-o.
+`);
+  console.log('capa ok', { paginas, LOMBADA, W, H });
+})();

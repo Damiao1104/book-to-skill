@@ -1,0 +1,5 @@
+Capa gerada para miolo de 463 páginas (papel branco, P&B).
+Lombada: 1.043 pol. Capa completa: 14.673 x 9.860 pol, sangria de 0.125 pol.
+Se o número de páginas mudar, gere de novo: node ferramentas/capa/gerar_capa.js <paginas>
+Confira o resultado com o Cover Calculator do KDP antes de enviar.
+O retângulo branco da contracapa marca onde o KDP imprime o código de barras; com ISBN próprio, substitua-o.

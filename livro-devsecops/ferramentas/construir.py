@@ -20,6 +20,7 @@ SUBTITULO = "Do pipeline seguro à IA confiável: proteja e comprove a seguranç
 AUTOR = "Damião dos Santos"
 EDICAO = "1ª edição"
 ANO = "2027"
+REPO = "https://github.com/damiao1104/devsecops-em-profundidade"
 
 
 def arquivos():
@@ -29,7 +30,7 @@ def arquivos():
 def markdown_completo():
     partes = []
     for f in arquivos():
-        partes.append(f"<!-- arquivo: {f.name} -->\n\n" + f.read_text().strip() + "\n")
+        partes.append(f"<!-- arquivo: {f.name} -->\n\n" + f.read_text().strip().replace("{{REPO}}", REPO) + "\n")
     return "\n\n".join(partes)
 
 

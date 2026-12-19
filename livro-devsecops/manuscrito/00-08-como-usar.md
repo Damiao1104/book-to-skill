@@ -2,7 +2,7 @@
 
 ### Percurso de aprendizagem
 
-No primeiro contato, leia os capítulos na ordem. Antes de executar um comando, identifique o objetivo, o diretório de trabalho e o resultado esperado. Ao final de cada capítulo, responda às questões de revisão e tente o desafio; as respostas comentadas estão no Apêndice D. Ao final de cada módulo, faça o mini projeto e compare a sua evidência com os critérios de aceitação.
+No primeiro contato, leia os capítulos na ordem. Antes de executar um comando, identifique o objetivo, o diretório de trabalho e o resultado esperado. Ao final de cada módulo, responda às perguntas de revisão, faça os exercícios de fixação e o mini projeto, e compare a sua evidência com os critérios de aceitação; as orientações de resposta estão no próprio encerramento do módulo.
 
 Se você já trabalha com o tema, use o sumário para consulta, mas observe as premissas de cada exemplo. Uma configuração adequada para laboratório não deve ser promovida automaticamente a ambiente profissional.
 
@@ -26,7 +26,7 @@ As figuras são numeradas por capítulo: a Figura 1.5.1 é a primeira figura do 
 
 ### Ambiente e limites dos comandos
 
-Os laboratórios foram preparados para Bash em Linux x86-64 com Git e Python 3.12 ou mais recente; também funcionam em macOS e em Linux ARM, com as adaptações indicadas no Apêndice A. No Windows, use uma distribuição Linux pelo WSL2. O Capítulo 0, a seguir, lista o que você precisa saber e instalar antes de começar.
+Os laboratórios foram preparados para Bash em Linux x86-64 com Git e Python 3.12 ou mais recente; também funcionam em macOS e em Linux ARM, com as adaptações indicadas no Apêndice A. No Windows, use uma distribuição Linux pelo WSL2. O Capítulo 0, a seguir, lista o que você precisa saber e instalar antes de começar. O Apêndice B registra o que foi executado, com quais versões e o que ficou de fora; o Apêndice C explica como obter o repositório do livro e reproduzir os resultados.
 
 Não é preciso contratar nuvem, cadastrar cartão ou fornecer segredos para nenhum laboratório local. Os exercícios que exigem um provedor de nuvem ou uma identidade real são opcionais, estão sinalizados e trazem os comandos de limpeza.
 

@@ -1,6 +1,6 @@
-**Glossário geral consolidado**
+# Glossário
 
-As definições reúnem os glossários dos sete módulos e do caderno complementar. São referências de leitura no contexto do livro; não substituem definições normativas ou legais. Termos repetidos foram consolidados por nome, preservando o escopo didático.
+As definições reúnem os glossários dos sete módulos. São referências de leitura no contexto do livro; não substituem definições normativas ou legais. Termos repetidos foram consolidados por nome, preservando o escopo didático.
 
 | Termo | Definição contextual |
 |---|---|
@@ -11,7 +11,9 @@ As definições reúnem os glossários dos sete módulos e do caderno complement
 | Alerta | Resultado de uma condição de detecção que exige interpretação |
 | Alucinação | Conteúdo gerado sem sustentação factual adequada |
 | Apetite a risco | Orientação sobre tipos e níveis de risco que a organização está disposta a assumir |
+| AppProject | Objeto do Argo CD que restringe repositórios de origem e destinos permitidos às aplicações |
 | AppSec | Segurança de aplicações ao longo de desenho, implementação e operação |
+| Argo CD | Agente GitOps que mantém o cluster convergente com a configuração de um repositório |
 | Artefato | Resultado identificável de uma construção ou empacotamento |
 | ASVS | Referência OWASP de requisitos de verificação de aplicações |
 | Atestação | Trabalho que examina e comunica uma conclusão sobre objeto e critérios definidos |
@@ -21,17 +23,13 @@ As definições reúnem os glossários dos sete módulos e do caderno complement
 | Autorização | Decisão sobre uma ação de uma identidade em um recurso |
 | Backdoor | Comportamento indevido associado a um gatilho introduzido no sistema |
 | Backend | Mecanismo de armazenamento e operação do estado Terraform |
-
-: Tabela 1
-
-| Termo | Definição contextual |
-|---|---|
 | Base legal | Hipótese jurídica aplicável ao tratamento de dados segundo o regime pertinente |
 | Baseline | Referência de configuração ou resultados para comparação |
 | BOLA/IDOR | Falha de autorização em nível de objeto, conforme o contexto da classificação |
 | Bridge letter | Declaração que pode oferecer contexto sobre período posterior ao relatório, sem equivalência automática a novo exame |
 | Cadeia de custódia | Histórico de origem, posse, manipulação e acesso a evidências |
 | Capacidade Linux | Unidade de privilégio do kernel atribuível a processos |
+| Caracteres invisíveis | Caracteres Unicode sem representação visível, ou que invertem a direção do texto, capazes de esconder instruções |
 | Caso | Registro organizado de investigação, evidências e decisões |
 | Checkpoint | Estado persistido de parâmetros ou treinamento |
 | CI | Integração contínua com feedback automatizado sobre mudanças |
@@ -41,18 +39,18 @@ As definições reúnem os glossários dos sete módulos e do caderno complement
 | Contêiner | Processo isolado por mecanismos do sistema operacional e runtime |
 | Controlador | Agente que toma decisões sobre tratamento, conforme a legislação aplicável |
 | Controle | Medida destinada a modificar um cenário de risco |
+| Cooldown | Espera mínima configurada antes de adotar automaticamente uma versão recém-publicada de dependência |
 | Correlação | Relação entre sinais conforme critérios definidos |
+| Correlação (Sigma) | Regra Sigma 2.0 que combina regras de evento por contagem, ordem ou tempo, como event_count e temporal_ordered |
 | CSRF | Requisição indevida explorando o contexto de autenticação de um navegador |
 | CUEC | Controle complementar que cabe à entidade usuária no contexto de um exame SOC 2 |
 | CVE | Identificador público de uma vulnerabilidade conhecida |
-
-| Termo | Definição contextual |
-|---|---|
 | CVSS | Sistema de avaliação de severidade técnica |
 | DAST | Avaliação de segurança por interfaces de uma aplicação em execução |
 | Declaração de Aplicabilidade | Registro de controles necessários e justificativas pertinentes ao SGSI |
 | Deduplicação | Tratamento de repetições segundo uma identidade estabelecida |
 | Deployment | Controlador Kubernetes para gerenciar réplicas e atualizações |
+| Detecção em tempo de execução | Observação do comportamento de processos em execução para identificar atividade fora do esperado |
 | DevOps | Práticas culturais e técnicas de integração entre desenvolvimento e operações |
 | DevSecOps | Integração contínua de segurança ao sistema de entrega e operação |
 | Digest | Identificador criptográfico de um conteúdo |
@@ -68,11 +66,9 @@ As definições reúnem os glossários dos sete módulos e do caderno complement
 | Evento | Observação registrada por uma fonte |
 | Evidência | Informação que sustenta uma conclusão com alcance definido |
 | Exceção | Decisão limitada e governada sobre um desvio específico |
-
-| Termo | Definição contextual |
-|---|---|
 | Extração de modelo | Tentativa de obter ou aproximar um modelo por acesso disponível |
 | Fadiga de alertas | Sobrecarga que reduz atenção e capacidade de agir sobre resultados |
+| Falco | Ferramenta de detecção em tempo de execução que avalia chamadas de sistema contra regras |
 | Falso negativo | Falha existente que a verificação não identifica |
 | Falso positivo | Resultado cuja condição alegada não se confirma no contexto |
 | Federação | Relação de confiança entre sistemas de identidade |
@@ -81,6 +77,7 @@ As definições reúnem os glossários dos sete módulos e do caderno complement
 | Fuzzing | Variação sistemática de entradas para investigar comportamentos inesperados |
 | Gate | Condição necessária para avançar em um fluxo |
 | GDPR | Regulamento Geral sobre a Proteção de Dados da União Europeia |
+| GitOps | Modelo em que um agente no cluster aplica a configuração versionada e revisada em um repositório |
 | GRC | Governança, risco e conformidade |
 | Guardrail | Restrição ou caminho que favorece decisões seguras |
 | Hardening | Redução de superfície e privilégios desnecessários |
@@ -91,9 +88,6 @@ As definições reúnem os glossários dos sete módulos e do caderno complement
 | Incidente | Situação que atende aos critérios de resposta da organização |
 | Inconclusivo | Estado em que a evidência não sustenta a conclusão necessária |
 | Inferência | Uso do modelo para produzir uma saída |
-
-| Termo | Definição contextual |
-|---|---|
 | Ingress | Tráfego de entrada; também nome de um recurso específico Kubernetes |
 | Injeção | Uso de dados para alterar interpretação de linguagem ou comando |
 | Injeção de prompt | Tentativa de redirecionamento por conteúdo que entra no contexto |
@@ -103,6 +97,7 @@ As definições reúnem os glossários dos sete módulos e do caderno complement
 | KPI | Indicador de desempenho ligado a um objetivo |
 | KQL | Linguagem de consulta usada, entre outros contextos, em serviços Microsoft |
 | KRI | Indicador de risco ou exposição |
+| Kyverno | Controlador de políticas para Kubernetes; a partir da versão 1.20 usa ValidatingPolicy com expressões CEL |
 | Landing zone | Fundação governada para organizar o uso da nuvem |
 | LGPD | Lei Geral de Proteção de Dados Pessoais brasileira |
 | LLM | Modelo de linguagem de grande porte |
@@ -113,13 +108,11 @@ As definições reúnem os glossários dos sete módulos e do caderno complement
 | Model card | Documento de uso, avaliação e limitações de um modelo |
 | MTTD | Indicador de tempo médio até detecção, conforme a definição adotada |
 | MTTR | Sigla usada para diferentes indicadores de recuperação ou resolução; exige definição explícita |
-
-| Termo | Definição contextual |
-|---|---|
 | Mutação | Alteração controlada para avaliar a sensibilidade de testes |
 | Namespace | Escopo de organização e delegação de objetos Kubernetes |
 | NetworkPolicy | Regras de conectividade de Pods aplicadas por implementação compatível |
 | Normalização | Transformação de fontes para um contrato semântico comum |
+| OpenSSF Scorecard | Conjunto de verificações automatizadas sobre práticas de segurança observáveis em um repositório público |
 | Operador | Agente que realiza tratamento em nome do controlador, conforme a legislação aplicável |
 | ORM | Abstração de persistência que relaciona objetos e armazenamento |
 | PaaS | Plataforma como serviço |
@@ -135,9 +128,6 @@ As definições reúnem os glossários dos sete módulos e do caderno complement
 | RACI | Modelo de execução, autoridade, consulta e informação |
 | RAG | Geração combinada com recuperação de informações |
 | RBAC | Controle de acesso por papéis e vínculos |
-
-| Termo | Definição contextual |
-|---|---|
 | Recall | Proporção dos positivos relevantes encontrados no conjunto de referência |
 | Replay | Reprocessamento de eventos existentes para avaliar comportamento |
 | Risco inerente | Avaliação anterior aos controles considerados, conforme a convenção adotada |
@@ -158,11 +148,9 @@ As definições reúnem os glossários dos sete módulos e do caderno complement
 | SGSI | Sistema de Gestão de Segurança da Informação |
 | Shift-left | Antecipação de feedback e controles |
 | Shift-right | Validação e aprendizagem com o sistema em execução |
-
-| Termo | Definição contextual |
-|---|---|
 | SIEM | Capacidade de gerenciamento e análise de eventos e informações de segurança |
 | Sink | Operação sensível que recebe ou interpreta um dado |
+| Slopsquatting | Registro malicioso de nomes de pacotes inventados por modelos de linguagem em sugestões de código |
 | SOAR | Orquestração, automação e resposta de segurança |
 | SOC 2 | Exame de controles de organização de serviços segundo critérios aplicáveis |
 | Source | Origem de dados considerada na análise de fluxo |
@@ -180,20 +168,12 @@ As definições reúnem os glossários dos sete módulos e do caderno complement
 | Tolerância | Limite ou condição que torna uma orientação de risco aplicável |
 | Triagem | Avaliação inicial que organiza contexto, prioridade e próximos passos |
 | Trust Services Criteria | Critérios utilizados no contexto dos exames pertinentes de serviços |
-
-| Termo | Definição contextual |
-|---|---|
 | Unlearning | Família de técnicas para reduzir influência de dados, com alcance a verificar |
+| ValidatingPolicy | Tipo de política de validação do Kyverno baseado em CEL, que substitui o ClusterPolicy legado |
 | VEX | Comunicação estruturada sobre aplicabilidade de vulnerabilidade a um produto |
 | VPC/VNet | Rede virtual em um provedor de nuvem |
 | Vulnerabilidade | Fraqueza que pode contribuir para dano |
 | Wheel | Formato de distribuição Python que empacota arquivos para instalação |
 | XSS | Execução de conteúdo ativo indevido no contexto do navegador |
 
-::: boas-praticas
-**Boas práticas:** ao reutilizar um capítulo deste caderno em um programa real, registre a data, a versão das ferramentas e o resultado observado — convertendo arquitetura em evidência.
-:::
-
-### Síntese do capítulo
-
-Esta edição acrescenta método e arquitetura, não validação. As duas lacunas graves da parte textual — a extensão Kubernetes e o comportamento de modelos — permanecem abertas e declaradas. Preservar essa distinção é condição para que o livro continue merecendo o princípio que ensina.
+: Glossário

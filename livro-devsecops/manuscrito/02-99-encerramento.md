@@ -72,6 +72,16 @@ O princípio comum é separar declaração, aplicação e evidência. Uma polít
 
 14. Quais evidências demonstram encerramento do acesso de uma identidade retirada?
 
+15. Na varredura do capítulo 2.2, por que `CKV2_AWS_5` é verdadeiro no arquivo e pode ser falso no projeto?
+
+16. O que a condição sobre `sub` na política de confiança OIDC impede que uma condição com curinga permitiria?
+
+17. Por que, no ensaio de assinatura local, as duas recusas valem mais como evidência do que a aprovação?
+
+18. Que poder o GitOps retira do CI, e que novo alvo de alto valor ele cria?
+
+19. O que `falco -V` aprovado demonstra sobre uma regra, e o que ainda falta para afirmar que ela detecta?
+
 ### Exercícios de fixação
 
 ### Exercício 1 — Responsabilidade por serviço
@@ -227,7 +237,7 @@ Interrompa o port-forward e remova o contêiner `livro-m2-http`. Se criou o clus
 
 Nas perguntas 1 e 2, espere a separação entre capacidade do serviço e configuração do cliente. Em 3 e 4, destaque persistência sensível e execução de uma cadeia de código com credenciais. Em 5 e 6, restrinja a conclusão ao estado local e interprete os códigos zero, um e dois corretamente.
 
-Para 7 e 8, diferencie rastreabilidade de manutenção e teste funcional de contenção. Nas perguntas 9 a 11, acompanhe poderes indiretos, enforcement e controle positivo da conectividade. Nas perguntas 12 a 14, exija condições de confiança, revisão da cadeia CI/cloud e revogação verificável. Variações de desenho são aceitáveis quando sustentadas por cenário e evidência.
+Para 7 e 8, diferencie rastreabilidade de manutenção e teste funcional de contenção. Nas perguntas 9 a 11, acompanhe poderes indiretos, enforcement e controle positivo da conectividade. Nas perguntas 12 a 14, exija condições de confiança, revisão da cadeia CI/cloud e revogação verificável. Em 15, diferencie achado do arquivo e contexto do projeto. Em 16, espere a restrição a repositório e ambiente, e o risco de forks e repositórios esquecidos. Em 17, destaque que só a recusa prova que a verificação distingue identidade e conteúdo. Em 18 e 19, espere a credencial do cluster saindo do CI, a branch observada como alvo, e a diferença entre aceitação pelo motor e alerta provocado e recebido. Variações de desenho são aceitáveis quando sustentadas por cenário e evidência.
 
 ### Glossário do Módulo 02
 
