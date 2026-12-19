@@ -62,6 +62,7 @@ espera 1 "M5 cenario-base (espera 1)"              modulo-05 "$py" governanca.py
   --inicio 2026-10-01T00:00:00Z --fim 2026-10-08T00:00:00Z --avaliado-em 2026-10-22T12:00:00Z
 espera 0 "M6 testes da fronteira e MCP"            modulo-06 "$py" -m unittest discover -s tests
 espera 0 "M6 suite de dez casos"                   modulo-06 "$py" fronteira.py suite.json --saida "$tmp/m6.json"
+espera 0 "M6 caracteres ocultos no repositorio (espera 0)" . "$py" modulo-06/caracteres_ocultos.py .
 espera 0 "M7 testes do servico e do harness"       modulo-07 "$py" -m unittest discover -s tests
 espera 0 "M7 do evento real ao candidato"          modulo-07 "$py" exercicio_telemetria.py
 if tem actionlint; then

@@ -40,7 +40,8 @@ permite concluir. "Não executado" significa exatamente isso.
 | 5 | `unittest` | Python 3.12.3 | 34 testes OK |
 | 5 | Cenário-base | — | retorno 1; 5 no escopo: 1 atende, 2 desvios, 2 inconclusivos |
 | 5 | Cópia com 1 byte alterado | — | retorno 2; nenhum relatório publicado |
-| 6 | `unittest` (fronteira + MCP) | Python 3.12.3 | 34 + 13 testes OK |
+| 6 | `unittest` (fronteira, MCP, caracteres ocultos) | Python 3.12.3 | 52 testes OK (34 + 13 + 5) |
+| 6 | `caracteres_ocultos.py` no repositório e no manuscrito | — | 0 caracteres suspeitos; numa dependência instalada (`pip` 24.0, `AUTHORS.txt`) encontrou 3 `U+202E`, um nome de contribuidor escrito de trás para frente: achado verdadeiro, sem risco |
 | 6 | Suíte de dez casos | — | 10/10 coincidências, retorno 0 |
 | 7 | `unittest` (serviço + harness com respostas simuladas) | Python 3.12.3 | 16 testes OK |
 | 7 | `exercicio_telemetria.py` | — | 11 eventos (5 falhas, 5 sucessos, 1 negação); 0 rejeições; limiar 5: 1 candidato P1; limiar 6: 0 |

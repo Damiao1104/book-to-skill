@@ -111,9 +111,8 @@ Os dados são fictícios. O exercício não autentica autores, revisores ou auto
 ### Estrutura dos materiais
 
 ```
-laboratorio/
+modulo-05/
   README.md
-  .gitignore
   dados_demo.py
   governanca.py
   dados/populacao.json
@@ -128,13 +127,13 @@ laboratorio/
   modelos/relatorio-executivo.md
 ```
 
-O workflow complementar testa o comportamento da fixture e o retorno um esperado. Não constitui uma política de aprovação de mudanças reais; sua estrutura foi examinada localmente, sem execução remota no GitHub.
+O workflow `.github/workflows/laboratorios.yml`, na raiz do repositório, executa estes testes e confere o retorno um esperado do cenário-base. Não constitui uma política de aprovação de mudanças reais; foi verificado com actionlint, sem execução remota no GitHub durante a validação.
 
 Os modelos não são consumidos como aprovação pelo verificador. Servem para o trabalho humano que a checagem de registros não substitui. A matriz relaciona objetivos e famílias de requisitos, sem copiar cláusulas ou declarar equivalência.
 
 ### Preparação e testes
 
-Não há dependências externas. Extraia a pasta e execute:
+Não há dependências externas. Na pasta `modulo-05/`, execute:
 
 ```
 python3 --version
@@ -143,7 +142,7 @@ source .venv/bin/activate
 python -m unittest discover -s tests -v
 ```
 
-O resultado esperado é Python 3.12 e 34 testes concluídos. Os casos incluem cenário-base, autoaprovação, ordem temporal, checks falhos ou ignorados, evidência ausente, commit divergente, coleta incompatível, hashes, caminhos, links, duplicação, exceções e saídas.
+O resultado esperado é Python 3.12 ou superior e 34 testes concluídos. Os casos incluem cenário-base, autoaprovação, ordem temporal, checks falhos ou ignorados, evidência ausente, commit divergente, coleta incompatível, hashes, caminhos, links, duplicação, exceções e saídas.
 
 O gerador cria uma pasta nova e recusa substituir uma existente. Use a pasta `dados` fornecida ou gere `dados-novos` conforme o capítulo 5.4. Não substitua arquivos de uma organização real por esses modelos.
 
@@ -162,7 +161,7 @@ Execute o comando do capítulo 5.4 com uma pasta de saída nova. Leia o código 
 
 : Tabela 1
 
-O programa verifica todos os arquivos referenciados no manifesto fornecido antes de concluir o conjunto. Um arquivo faltante ou corrompido nesse manifesto é problema de execução do pacote. A falta de uma entrada de evidência para uma mudança selecionada é representada como ausência de evidência, conforme o contrato local.
+O programa verifica todos os arquivos referenciados no manifesto fornecido antes de concluir o conjunto. Um arquivo faltante ou corrompido nesse manifesto é problema de execução do conjunto de dados, e o programa termina com retorno dois. A falta de uma entrada de evidência para uma mudança selecionada é representada como ausência de evidência, conforme o contrato local.
 
 ### Experimento de integridade
 
@@ -186,7 +185,7 @@ Produza um relatório executivo curto: objeto e período, principais resultados,
 
 Abra `painel.html` em um navegador com acesso autorizado ao arquivo. O filtro separa atendimento, desvios e inconclusivos. O painel não consulta sistemas, não altera o resultado técnico e não aplica exceções.
 
-O pacote inclui uma versão HTML pronta com os dados do cenário. As evidências detalhadas permanecem em JSON. Mesmo em uma apresentação executiva, mantenha as limitações e evite transformar um terço dos avaliáveis em um índice geral de conformidade.
+O painel é gerado a cada execução, a partir do mesmo relatório. As evidências detalhadas permanecem em JSON. Mesmo em uma apresentação executiva, mantenha as limitações e evite transformar um terço dos avaliáveis em um índice geral de conformidade.
 
 ### Critérios de aceitação
 
@@ -208,17 +207,17 @@ O pacote inclui uma versão HTML pronta com os dados do cenário. As evidências
 
 O exercício não inicia serviços persistentes nem cria recursos de nuvem. Preserve as versões de saída que deseja comparar. Remova somente pastas locais que você criou e não precisa manter. Não aplique a mesma regra de descarte a evidências reais sujeitas a retenção ou preservação.
 
-O manifesto de saída contém hashes de `relatorio.json` e `painel.html` e é gravado por último. Ele ajuda a verificar correspondência, sem autenticar o pacote. Evite distribuir documentos reais de terceiros, identidades ou segredos junto de um relatório público.
+O manifesto de saída contém hashes de `relatorio.json` e `painel.html` e é gravado por último. Ele ajuda a verificar correspondência, sem autenticar o conjunto. Evite distribuir documentos reais de terceiros, identidades ou segredos junto de um relatório público.
 
-### Registro de validação desta edição
+### Registro de validação
 
-O laboratório foi executado com Python 3.12.14. Os 34 testes passaram, incluindo erros esperados de integridade e tratamento de estados desconhecidos. O cenário-base retornou um, com relatório concluído, e uma cópia com bytes alterados foi recusada com retorno dois, sem um novo resultado publicado.
+O laboratório foi executado em 19 de dezembro de 2026, com Python 3.12.3 e também 3.13. Os 34 testes passaram, incluindo erros esperados de integridade e tratamento de estados desconhecidos. O cenário-base retornou um, com relatório concluído, e uma cópia com bytes alterados foi recusada com retorno dois, sem um novo resultado publicado.
 
 Foram observadas seis mudanças declaradas, cinco no escopo, três avaliáveis, um atendimento local, dois desvios e dois inconclusivos. Uma exceção declarada permaneceu vigente e uma estava expirada na avaliação. As duas eram válidas nas datas fictícias dos eventos; o desvio técnico não foi reclassificado como controle eficaz.
 
-O painel foi renderizado em Chromium em memória. Foram verificados cinco registros iniciais, um ao filtrar atendimento, dois ao filtrar desvios e dois ao filtrar inconclusivos, com retorno ao conjunto completo. Não houve requisições HTTP externas durante essa verificação.
+O painel foi aberto no Chromium, controlado pela Playwright. Foram verificados cinco registros iniciais, um ao filtrar atendimento, dois ao filtrar desvios e dois ao filtrar inconclusivos, com retorno ao conjunto completo. Não houve requisições HTTP externas durante essa verificação.
 
-Não foram consultados sistemas reais de CI, auditorias, certificados, relatórios SOC 2, autoridades de proteção de dados ou fornecedores para avaliar uma organização. As referências legais e normativas orientam aprofundamento; não houve revisão integral de todos os textos oficiais nesta etapa. O material não representa certificação, exame de atestação ou decisão jurídica.
+Não foram consultados sistemas reais de CI, auditorias, certificados, relatórios SOC 2, autoridades de proteção de dados ou fornecedores para avaliar uma organização. As referências legais e normativas orientam aprofundamento; não houve revisão integral de todos os textos oficiais. O material não representa certificação, exame de atestação ou decisão jurídica.
 
 ### Respostas orientadoras
 

@@ -111,25 +111,33 @@ Os modelos de triagem, resposta e exceção são documentos de exercício. Eles 
 ### Estrutura dos materiais
 
 ```
-laboratorio/
+modulo-04/
   README.md
-  .gitignore
   secops.py
   gerar-eventos.py
   eventos-ficticios.jsonl
+  restauracao.py
+  executar_restauracao.py
   tests/test_secops.py
+  tests/test_restauracao.py
+  regras/sigma/falha-autenticacao.yml
+  regras/sigma/sucesso-autenticacao.yml
+  regras/sigma/falhas-repetidas.yml
+  regras/sigma/falhas-seguidas-de-sucesso.yml
+  regras/sigma/convertido-splunk.spl
+  workflows/secops.yml
   modelos/triagem.md
   modelos/plano-resposta.md
   modelos/excecao.json
 ```
 
-O pacote da edição também contém os resultados observados, o painel e o registro de validação. A amostra é fornecida e pode ser regenerada. Cada execução precisa de uma pasta nova para evitar substituir evidência anterior.
+Os resultados observados estão no registro de validação do repositório; o painel é gerado a cada execução. A amostra é fornecida e pode ser regenerada. Cada execução precisa de uma pasta nova para evitar substituir evidência anterior.
 
-O workflow complementar `.github/workflows/secops.yaml` exemplifica geração da amostra, testes e replay em CI, com permissões mínimas de leitura. Ele pressupõe o laboratório na raiz do repositório. Sua estrutura foi examinada localmente, sem publicação ou execução remota no GitHub nesta etapa.
+O workflow `workflows/secops.yml` exemplifica geração da amostra, testes e replay em CI, com permissões mínimas de leitura. Ele pressupõe o conteúdo de `modulo-04/` na raiz do repositório. Foi verificado com actionlint, sem execução remota no GitHub.
 
 ### Preparação
 
-Extraia o laboratório em uma pasta própria. Um ambiente virtual pode ajudar a identificar o interpretador, embora não haja dependências de terceiros:
+Trabalhe na pasta `modulo-04/`. Um ambiente virtual pode ajudar a identificar o interpretador, embora não haja dependências de terceiros:
 
 ```
 python3 --version
@@ -139,7 +147,7 @@ python gerar-eventos.py
 python -m unittest discover -s tests -v
 ```
 
-O resultado esperado é Python 3.12 e 35 testes concluídos com sucesso. O laboratório não precisa de `pip install`, conta de provedor ou token. Não substitua o arquivo fictício por uma exportação real sem uma análise de finalidade, acesso e tratamento dos dados.
+O resultado esperado é Python 3.12 ou superior e 42 testes concluídos com sucesso. O laboratório não precisa de `pip install`, conta de provedor ou token. Não substitua o arquivo fictício por uma exportação real sem uma análise de finalidade, acesso e tratamento dos dados.
 
 ### Replay e validação de saídas
 
@@ -193,7 +201,7 @@ Compare a comunicação operacional e a executiva. A primeira pode precisar de r
 | Qualidade | Duplicata e quatro rejeições visíveis | Coleta completa em produção |
 | Detecção | Dois candidatos no cenário-base | Dois incidentes confirmados |
 | Experimento | Limiar seis remove os candidatos da amostra | Melhor eficácia de segurança |
-| Testes | 35 verificações aprovadas | Ausência de qualquer defeito |
+| Testes | 42 verificações aprovadas | Ausência de qualquer defeito |
 | Evidências | Seis arquivos com manifesto correspondente | Origem autenticada apenas por hash |
 | Painel | Dados e filtros coerentes | Atualização em tempo real |
 | Triagem | Fatos e hipóteses separados | Atribuição de atacante |
@@ -207,13 +215,15 @@ O replay não inicia processos persistentes nem cria recursos de nuvem. Ao termi
 
 Em um cenário real, retenção e descarte exigiriam política, autorização e eventuais obrigações de preservação. Não aplique ao material de um incidente o mesmo critério de limpeza de um laboratório descartável.
 
-### Registro de validação desta edição
+### Registro de validação
 
-Foram executados 35 testes com Python 3.12.14. Os resultados cobrem parser, schema, limites, normalização de fuso e IP, duplicação, conflito, janelas, agrupamento, recorte, saídas, manifesto, base SQLite e codificação de conteúdo no painel.
+Em 19 de dezembro de 2026 foram executados 42 testes com Python 3.12.3. Os resultados cobrem parser, schema, limites, normalização de fuso, frações de segundo e IP, duplicação, conflito, janelas, agrupamento, recorte, saídas, manifesto, base SQLite, restauração e codificação de conteúdo no painel.
+
+Um defeito real apareceu durante a validação, e ele é instrutivo. A primeira versão do normalizador truncava os horários para segundos inteiros. No cenário do Módulo 7, um sucesso registrado 300 milissegundos depois do gatilho ficava com o mesmo segundo do gatilho e deixava de ser "posterior"; o candidato caía de P1 para P2. A correção preserva a fração de segundo e ordena os eventos pelo instante, não pelo texto. Dois testes novos protegem esse comportamento.
 
 O replay-base produziu 19 linhas, 14 eventos únicos normalizados, 13 eventos no recorte, um fora do período, uma duplicata e quatro rejeições. Houve dois candidatos, um P1 e um P2. O replay com limiar seis produziu zero candidatos sobre os mesmos dados.
 
-O painel foi renderizado em Chromium para verificar duas linhas iniciais, uma linha ao filtrar cada prioridade e retorno às duas linhas. Não houve requisições HTTP externas durante a verificação. A captura inserida no capítulo foi gerada a partir desse conteúdo. A renderização foi feita em memória; a política de navegação local do ambiente de edição não permitiu abrir o endereço file diretamente. Isso não foi apresentado como teste de distribuição ou de atualização em tempo real.
+O painel foi renderizado em Chromium para verificar duas linhas iniciais, uma linha ao filtrar cada prioridade e retorno às duas linhas. Não houve requisições HTTP externas durante a verificação. A captura inserida no capítulo foi gerada a partir desse conteúdo. Isso não foi apresentado como teste de distribuição ou de atualização em tempo real. As regras Sigma passaram em `sigma check` com sigma-cli 4.2.0, e a conversão para Splunk foi gerada, mas não executada em um Splunk.
 
 Não foram instalados ou consultados Microsoft Sentinel, Splunk, Elastic Security, Wazuh, EDR ou SOAR. A consulta KQL é uma referência de sintaxe e requer validação no schema correspondente. Não houve notificação, bloqueio, revogação, comunicação externa de incidente ou tratamento de dados pessoais reais.
 

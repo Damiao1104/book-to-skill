@@ -113,23 +113,24 @@ A sessão representa identidade e papéis fornecidos por um backend confiável n
 ### Estrutura dos materiais
 
 ```
-laboratorio/
+modulo-06/
   README.md
-  .gitignore
   fronteira.py
   gerar_suite.py
   suite.json
+  mcp.py
   tests/test_fronteira.py
+  tests/test_mcp.py
   modelos/caso-de-uso.md
   modelos/release-ia.json
   modelos/plano-avaliacao.md
 ```
 
-A suíte inclui dez casos fictícios: leitura local, outro tenant, recurso ausente, ferramenta inventada, ticket, ausência de papel, instrução no documento, tentativa de trocar tenant, argumento de shell e URL extra. Trinta e quatro testes automatizados examinam decisões, validação e publicação local.
+A suíte inclui dez casos fictícios: leitura local, outro tenant, recurso ausente, ferramenta inventada, ticket, ausência de papel, instrução no documento, tentativa de trocar tenant, argumento de shell e URL extra. Trinta e quatro testes automatizados examinam decisões, validação e publicação local; outros treze, em `test_mcp.py`, cobrem a autorização de ferramentas e as aprovações vinculadas do capítulo 6.9.
 
 ### Preparação e execução
 
-Extraia o laboratório e entre na pasta `laboratorio`. Confira Python 3.12. Não há bibliotecas de terceiros a instalar.
+Entre na pasta `modulo-06/` do repositório do livro. Confira Python 3.12 ou superior. Não há bibliotecas de terceiros a instalar.
 
 ```
 python3 --version
@@ -207,7 +208,7 @@ Inclua expiração, vínculo a alvo e argumentos, proteção contra reutilizaç�
 
 | Entregável | Evidência esperada | Limite |
 |---|---|---|
-| Código | 34 testes aprovados | Não cobre todos os defeitos possíveis |
+| Código | 52 testes aprovados (34 + 13 + 5) | Não cobre todos os defeitos possíveis |
 | Suíte | Dez casos e dez coincidências no cenário-base | Não é amostra estatística de ataques |
 | Isolamento | Outro tenant negado | Sessão e catálogo são confiáveis por premissa |
 | Ferramentas | Lista restrita e argumentos verificados | Não há executor de produção |
@@ -224,9 +225,9 @@ O código recusa arquivo de entrada acima de 64 KiB, links simbólicos no arquiv
 
 O laboratório não provisiona recursos e não inicia serviços persistentes. Preserve saídas que deseja comparar. Remova apenas arquivos locais de exercício que você criou e que não precisa manter. Em cenários reais, siga retenção, preservação e resposta a incidentes.
 
-### Registro de validação desta edição
+### Registro de validação
 
-Os 34 testes automatizados foram executados com Python 3.12 e passaram. A suíte-base produziu dez decisões coincidentes em dez casos, com retorno zero. Uma expectativa deliberadamente alterada produziu divergência e retorno um. Uma suíte vazia foi recusada com retorno dois, sem novo relatório. Foram verificados isolamento local, papéis, ferramentas, campos, limites, chaves repetidas, links simbólicos e publicação exclusiva. O laboratório do Módulo 06 não executou LLM, endpoint externo ou recurso de nuvem. Seus resultados não medem resistência de modelos. A avaliação original com LLM aparece separadamente no Módulo 07.
+Em 19 de dezembro de 2026, os 52 testes automatizados (34 da fronteira, 13 do MCP e 5 do verificador de caracteres ocultos do capítulo 6.10) foram executados com Python 3.12.3 e passaram. A suíte-base produziu dez decisões coincidentes em dez casos, com retorno zero. Uma expectativa deliberadamente alterada produziu divergência e retorno um. Uma suíte vazia foi recusada com retorno dois, sem novo relatório. Foram verificados isolamento local, papéis, ferramentas, campos, limites, chaves repetidas, links simbólicos e publicação exclusiva. O laboratório do Módulo 06 não executou LLM, endpoint externo ou recurso de nuvem. Seus resultados não medem resistência de modelos. A avaliação com LLM aparece separadamente no Módulo 07.
 
 ### Orientações de resposta às perguntas
 
@@ -289,10 +290,9 @@ Uma boa resposta à pergunta final explica que a suíte cobre um contrato determ
 
 - C2PA: https://c2pa.org/
 
-As fontes atualizadas foram conferidas na revisão de 30 de outubro de 2026; o registro anterior de bloqueio de rede não descreve essa conferência. A revisão não constitui validação jurídica nem execução de integrações. Confirme versões e aplicabilidade antes de adotar ferramentas ou requisitos.
+As fontes foram conferidas em dezembro de 2026. A conferência não constitui validação jurídica nem execução de integrações. Confirme versões e aplicabilidade antes de adotar ferramentas ou requisitos.
 
 ### Ponte para a prática integrada
 
-O Módulo 07, a seguir, integra as camadas em um serviço de pedidos e registra a avaliação original com modelo local. O caderno complementar amplia os mecanismos e seus limites. A conclusão, o roteiro de continuidade e o glossário aparecem depois desse percurso.
+O Módulo 07, a seguir, integra as camadas em um serviço de pedidos e mostra como avaliar o componente de IA com um modelo local. A conclusão, o roteiro de continuidade e o glossário aparecem depois desse percurso.
 
-O C I C L O D E C O N F I A N Ç A , F E C H A D O
