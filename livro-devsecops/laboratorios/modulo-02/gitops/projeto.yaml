@@ -1,0 +1,21 @@
+# AppProject do Argo CD (capitulo 2.10): limita DE ONDE vem a configuracao
+# e PARA ONDE ela pode ir. Sem isto, uma Application pode apontar qualquer
+# repositorio para qualquer namespace, inclusive kube-system.
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: livro
+  namespace: argocd
+spec:
+  description: Laboratorio do livro - somente o namespace livro-m2
+  sourceRepos:
+    - https://github.com/SEU-USUARIO/devsecops-em-profundidade.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: livro-m2
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+  namespaceResourceBlacklist:
+    - group: ""
+      kind: ResourceQuota

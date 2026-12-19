@@ -19,6 +19,8 @@ O ciclo que a capa promete não é a soma dos laboratórios. É o que aparece en
 
 : Tabela 1 Fonte: execução de 26 de outubro de 2026, em máquina única.
 
+Em 19 de dezembro de 2026, em Linux x86-64 com Python 3.12.3, repeti a parte que não depende de cluster nem de modelo: os 16 testes de `modulo-07/` (9 do serviço e 7 do harness com respostas simuladas) passaram, e `exercicio_telemetria.py` reproduziu os 11 eventos, 0 rejeições, 1 candidato P1 com limiar cinco e 0 com limiar seis. O manifesto `k8s/servico.yaml` passou na validação de schema do Kubernetes 1.37.0. O cluster e a avaliação com modelo real não foram repetidos nessa data.
+
 ### O que este módulo não demonstra
 
 O serviço continua sendo um laboratório: autenticação por token fixo, banco em memória, sem TLS, sem limite de requisições, sem rotação. A plataforma é um cluster local de um nó. A avaliação usou um modelo pequeno, um conjunto de dez situações e três repetições — suficiente para comparar duas especificações de contrato, insuficiente para estimar frequência de ataque em produção. E a identidade *keyless* da cadeia de assinatura, discutida no capítulo 2.7, permanece fora do que foi executado.
@@ -45,8 +47,7 @@ Sei provar uma negação de autorização com o controle positivo correspondente
 
 8. Em que momento refinar o critério de sucesso deixa de ser rigor?
 
-Ponte para o caderno complementar
+### Ponte para a conclusão
 
-O caderno complementar, a seguir, aprofunda as decisões do ciclo integrado. Seus capítulos distinguem resultados registrados, exercícios locais e roteiros de integração. A conclusão e os próximos passos aparecem depois desse aprofundamento.
+A conclusão, a seguir, retoma o ciclo de confiança completo e propõe como continuar depois do livro.
 
-P A R T E C O M P L E M E N T A R

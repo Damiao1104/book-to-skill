@@ -133,6 +133,9 @@ modulo-02/
   workflows/publicar-imagem.yml
   workflows/oidc-aws.yml
   workflows/confianca-papel-aws.json
+  gitops/projeto.yaml
+  gitops/aplicacao.yaml
+  runtime/regras-falco.yaml
 ```
 
 `namespace.yaml` separa a criação do namespace para permitir validação server-side dos objetos posteriores. `base.yaml` preserva também essa declaração para leitura integral do capítulo. O arquivo inválido é material exclusivo de dry-run; não deve ser adicionado a uma rotina genérica de aplicação de toda a pasta.
@@ -212,7 +215,7 @@ Com Terraform 1.17.3, o fluxo local aceitou a configuração prevista, rejeitou 
 
 A imagem Python foi construída sobre `python:3.12-slim-bookworm` fixada por digest e a sonda respondeu corretamente. `verificar-conteiner.sh` concluiu 14 verificações, incluindo resposta HTTP, 404, UID observado, ausência de capacidades efetivas, `NoNewPrivs`, limites configurados, publicação em loopback e falha de escrita por sistema de arquivos somente leitura. Esses resultados não comprovam TLS, autenticação ou segurança de uma aplicação de pedidos.
 
-A política Rego passou nos 8 testes com OPA 1.23.3, e `opa eval` aprovou o Deployment de exemplo com código 0. A política Kyverno passou nos 4 testes da CLI 1.20.0 e recusou os 3 Deployments inválidos. O ensaio de assinatura local, com cosign 3.1.7, produziu os códigos da Tabela 2.7.2. O simulador de rotação de `controles.py` passou nos 6 testes. Os workflows de `workflows/` foram verificados com actionlint 1.7.12, sem erros.
+A política Rego passou nos 8 testes com OPA 1.23.3, e `opa eval` aprovou o Deployment de exemplo com código 0. A política Kyverno passou nos 4 testes da CLI 1.20.0 e recusou os 3 Deployments inválidos. O ensaio de assinatura local, com cosign 3.1.7, produziu os códigos da Tabela 2.7.2. O simulador de rotação de `controles.py` passou nos 6 testes. Os workflows de `workflows/` foram verificados com actionlint 1.7.12, sem erros. Os manifestos do Argo CD passaram na validação de schema das definições de recurso, e a regra Falco foi aceita pelo `falco -V` da versão 0.42.1, como descreve o capítulo 2.10.
 
 O que **não** foi executado, e por quê: o ambiente de validação é um contêiner sem suporte a contêineres aninhados, e o kind não sobe nele. Rollout, admissão server-side, RBAC em execução e efeito de NetworkPolicy ficam, portanto, como verificação sua, com os critérios da tabela acima; os 18 objetos dos manifestos dos Módulos 2 e 7 foram conferidos com kubeconform 0.7.0 contra o schema do Kubernetes 1.37.0, em modo estrito, todos válidos. Validade de schema não é admissão: o `pod-invalido.yaml` também passa nessa etapa, e só o servidor deve recusá-lo. As consultas AWS, Azure e Google Cloud, o workflow keyless e a federação OIDC exigem contas e repositórios seus e também não foram executados. Não foram alteradas proteções do host para contornar nenhum desses limites.
 

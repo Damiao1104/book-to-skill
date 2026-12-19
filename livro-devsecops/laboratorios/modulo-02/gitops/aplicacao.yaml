@@ -1,0 +1,25 @@
+# Application do Argo CD (capitulo 2.10): o cluster converge para o que esta
+# na branch main, pasta modulo-02/k8s. Mudanca no cluster fora do Git e
+# desfeita (selfHeal); recurso removido do Git e removido do cluster (prune).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: livro-m2
+  namespace: argocd
+spec:
+  project: livro
+  source:
+    repoURL: https://github.com/SEU-USUARIO/devsecops-em-profundidade.git
+    targetRevision: main
+    path: modulo-02/k8s
+    directory:
+      exclude: pod-invalido.yaml
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: livro-m2
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - ServerSideApply=true

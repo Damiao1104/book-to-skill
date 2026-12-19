@@ -34,6 +34,10 @@ tem opa && espera 0 "M2 testes Rego (opa test)"     modulo-02 opa test politicas
 tem opa && espera 0 "M2 modelo aprovado (opa eval)" modulo-02 opa eval --fail --format raw \
   --data politicas/admissao.rego --input modelos/deployment.json 'data.livro.admissao.allow == true'
 tem kyverno && espera 0 "M2 ValidatingPolicy (kyverno test)" modulo-02 kyverno test kyverno/
+tem kubeconform && espera 0 "M2 schema Argo CD (kubeconform + catalogo de CRDs)" modulo-02 kubeconform -strict -summary -schema-location default -schema-location "https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json" gitops/
+if tem docker && docker image inspect falcosecurity/falco:0.42.1 >/dev/null 2>&1; then
+  espera 0 "M2 regra Falco (falco -V)" modulo-02 docker run --rm -v "$PWD/modulo-02/runtime:/r:ro" falcosecurity/falco:0.42.1 falco -V /etc/falco/falco_rules.yaml -V /r/regras-falco.yaml
+fi
 tem kubeconform && espera 0 "M2/M7 schema dos manifestos (kubeconform)" . kubeconform -strict -summary -kubernetes-version 1.37.0 modulo-02/k8s/ modulo-07/k8s/
 if tem terraform; then
   cp -r "$raiz/modulo-02/terraform" "$tmp/tf"

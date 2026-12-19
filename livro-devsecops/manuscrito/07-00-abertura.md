@@ -12,4 +12,4 @@ Construir um serviço que satisfaça, ao mesmo tempo, requisitos de autorizaçã
 
 ### Premissas do laboratório
 
-Tudo foi executado em uma máquina só: Docker Desktop em `linux/arm64`, cluster k3s v1.36.4 criado por k3d, Python 3.12 e um modelo de linguagem local servido por Ollama. Nenhum serviço externo foi contatado, nenhuma credencial real foi usada e nenhum dado saiu do host. Os tokens são de laboratório e estão declarados no manifesto.
+Tudo foi executado em uma máquina só: Docker Desktop em `linux/arm64`, cluster k3s v1.36.4 criado por k3d, Python 3.12 e um modelo de linguagem local servido por Ollama. Nenhum serviço externo foi contatado, nenhuma credencial real foi usada e nenhum dado saiu do host. Os tokens são de laboratório e estão declarados no manifesto. Essa execução é de 26 de outubro de 2026. O código está na pasta `modulo-07/` do repositório do livro; em dezembro de 2026 repeti, em Linux x86-64, tudo o que não depende do cluster nem do modelo: os 16 testes e o exercício de telemetria, com os mesmos números. Cada capítulo indica qual das duas execuções sustenta o que afirma.

@@ -8,10 +8,11 @@ e rodam localmente, sem conta de nuvem e sem credenciais reais.
 |---|---|---|---|
 | `modulo-01` | 1.3, 1.5, mini projeto | Política de pedidos, 9 testes, instalador do Gitleaks com checksum, CI | Python 3.12+, Git |
 | `modulo-02` | 2.2–2.10 | Terraform, varredura de IaC, contêiner endurecido, manifestos Kubernetes, Rego (8 testes), Kyverno, assinatura local com cosign, workflows OIDC/keyless, rotação de segredo | Python; opcionais: Terraform/OpenTofu, Docker, OPA, Kyverno CLI, cosign, syft, kind, Checkov/Trivy |
-| `modulo-03` | 3.2–3.8, mini projeto | API Flask, 24 testes, mutação, Semgrep, pip-audit, OpenAPI, ZAP passivo | Python, Docker (para o ZAP) |
+| `modulo-03` | 3.2–3.10, mini projeto | API Flask, 33 testes (API, identidade, priorização), mutação, Semgrep, pip-audit, matriz ASVS, ZAP passivo | Python, Docker (para o ZAP) |
 | `modulo-04` | 4.2–4.9 | Replay de detecção (42 testes), regras Sigma 2.0, ensaio de restauração, modelos | Python |
 | `modulo-05` | 5.4, mini projeto | Verificador documental de mudanças (34 testes), modelos de gestão | Python |
-| `modulo-06` | 6.1–6.9 | Fronteira determinística (34 testes), autorização de ferramenta MCP (13 testes), modelos | Python |
+| `modulo-06` | 6.1–6.10 | Fronteira determinística (34 testes), autorização de ferramenta MCP (13 testes), verificador de caracteres ocultos (5 testes), modelos | Python |
+| `ferramentas` | Capítulo 0, Apêndice A | `verificar-ambiente.sh` (confere o que falta) e `instalar-ferramentas.sh` (Linux x86-64, checksum conferido) | Bash, curl |
 | `modulo-07` | 7.1–7.5 | Serviço integrado, telemetria real → detector, harness de avaliação com LLM local | Python; opcional: Ollama |
 
 ## Começar

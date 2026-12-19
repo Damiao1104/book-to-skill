@@ -9,6 +9,8 @@ permite concluir. "Não executado" significa exatamente isso.
 
 | Módulo | Verificação | Versão | Resultado |
 |---|---|---|---|
+| — | `ferramentas/instalar-ferramentas.sh` (11 ferramentas) | versões do Apêndice A | 11 checksums `OK`; versões instaladas conferidas; hash divergente recusado (retorno 1) |
+| — | `ferramentas/verificar-ambiente.sh` | — | retorno 0 com tudo instalado; ausências listadas sem instalar nada |
 | 1 | `unittest` da política de pedidos | Python 3.12.3 e 3.13 | 9 testes OK |
 | 1 | Mutação: remover a comparação de proprietário (cópia temporária) | — | 2 falhas, como esperado |
 | 1 | `instalar-gitleaks.sh` | Gitleaks 8.30.1 | checksum `OK`; versão 8.30.1 |
@@ -22,6 +24,8 @@ permite concluir. "Não executado" significa exatamente isso.
 | 2 | `assinar-local.sh` (chave local, registro local `registry:3`) | cosign 3.1.7, syft 1.58.0 | verificar: 0; atestação SBOM: 0; outra chave: 1; outro digest: 10 |
 | 2 | `controles.py` (rotação simulada) | Python 3.12.3 | 6 testes OK |
 | 2, 7 | Schema dos manifestos Kubernetes (`kubeconform -strict`) | kubeconform 0.7.0; schema 1.37.0 | 18 objetos em 7 arquivos, todos válidos (inclui `pod-invalido.yaml`, que é válido no schema e deve ser recusado na admissão) |
+| 2 | Manifestos Argo CD (`gitops/`) com schema de CRD | kubeconform 0.7.0 + catálogo datreeio/CRDs-catalog | 2 objetos válidos; um campo inexistente acrescentado de propósito foi recusado |
+| 2 | Regra Falco (`runtime/regras-falco.yaml`) | Falco 0.42.1 (`falcosecurity/falco@sha256:0ad5a831…712a6`) | `falco -V` com as regras padrão: Ok, retorno 0; uma regra com campo inexistente: retorno 1 |
 | 2 | `actionlint` nos workflows | actionlint 1.7.12 | sem erros |
 | 3 | Lockfile com hashes (`uv pip compile --generate-hashes`) | Flask 3.1.3 + 6 dependências | `pip check` sem problemas |
 | 3 | `unittest` (API, identidade verificada, priorização) | Python 3.12.3 | 33 testes OK (18 + 8 + 7) |
@@ -58,7 +62,7 @@ permite concluir. "Não executado" significa exatamente isso.
 
 | Item | Motivo | Como validar |
 |---|---|---|
-| Cluster kind (capítulos 2.4–2.6, 2.10, 7.2) | runc aninhado indisponível no contêiner de validação | `kind create cluster --config modulo-02/kind-config.yaml` numa máquina com Docker |
+| Cluster kind (capítulos 2.4–2.6, 7.2), Argo CD e Falco em execução (capítulo 2.10) | runc aninhado indisponível no contêiner de validação | `kind create cluster --config modulo-02/kind-config.yaml` numa máquina com Docker |
 | Assinatura keyless e OIDC para nuvem | exige repositório GitHub e conta de nuvem autorizados | `modulo-02/workflows/*.yml` num repositório de teste |
 | Avaliação com LLM (`avaliar_llm.py`) | sem Ollama nem modelo neste ambiente | veja `modulo-07/README.md` |
 | Workflows no GitHub Actions | validados com actionlint, não executados remotamente | publicar o repositório |
