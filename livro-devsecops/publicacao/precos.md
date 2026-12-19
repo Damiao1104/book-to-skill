@@ -1,5 +1,15 @@
 # Preços sugeridos — Amazon e Hotmart
 
+**Decisão (19/12/2026): Amazon sem KDP Select + Hotmart, R$ 49,90 nos dois canais.**
+
+Na KDP, ao cadastrar o ebook:
+- deixe **desmarcada** a opção "Inscrever no KDP Select";
+- escolha o plano de royalties de **35%** e o preço de R$ 49,90 na Amazon.com.br.
+
+Na Hotmart, entregue dois arquivos, gerados por `python3 -I ferramentas/construir.py tudo`:
+- `saida/DevSecOps-em-Profundidade-digital.pdf`: capa + miolo, com marcadores e sumário clicável;
+- `saida/DevSecOps-em-Profundidade.epub`.
+
 Valores de referência de 19/12/2026. Confira as taxas antes de publicar; os números marcados com (*) não puderam ser confirmados em página oficial.
 
 ## Regras que definem a estratégia

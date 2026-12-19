@@ -1,6 +1,6 @@
 """Constrói o livro: HTML intermediário, PDF de impressão (WeasyPrint) e EPUB (pandoc).
 
-Uso: python3 -I ferramentas/construir.py [pdf|epub|tudo]
+Uso: python3 -I ferramentas/construir.py [pdf|epub|digital|tudo]
 Executar a partir da pasta livro-devsecops/.
 """
 import html
@@ -143,9 +143,35 @@ rights: "Copyright © {ANO} {AUTOR}"
     print("EPUB ok")
 
 
+def construir_digital():
+    """PDF para venda direta (Hotmart): capa do ebook como primeira página + miolo."""
+    capa = RAIZ / "capa" / "capa-ebook.jpg"
+    miolo = SAIDA / "DevSecOps-em-Profundidade-miolo.pdf"
+    if not capa.exists() or not miolo.exists():
+        sys.exit("gere antes a capa (ferramentas/capa/gerar_capa.js) e o PDF (construir.py pdf)")
+    from weasyprint import HTML
+    from pypdf import PdfReader, PdfWriter
+    html_capa = f"""<!DOCTYPE html><html><head><style>
+@page {{ size: 170mm 240mm; margin: 0; background: #0d2238; }}
+body {{ margin: 0; }}
+img {{ display: block; width: 170mm; height: 240mm; object-fit: contain; }}
+</style></head><body><img src="{capa.as_uri()}"/></body></html>"""
+    pdf_capa = SAIDA / "capa-digital.pdf"
+    HTML(string=html_capa).write_pdf(pdf_capa)
+    w = PdfWriter()
+    w.append(PdfReader(pdf_capa))
+    w.append(PdfReader(miolo))  # append preserva marcadores e links internos
+    w.add_metadata({"/Title": f"{TITULO}: {SUBTITULO}", "/Author": AUTOR})
+    w.write(SAIDA / "DevSecOps-em-Profundidade-digital.pdf")
+    pdf_capa.unlink()
+    print("PDF digital ok")
+
+
 if __name__ == "__main__":
     alvo = sys.argv[1] if len(sys.argv) > 1 else "tudo"
     if alvo in ("pdf", "tudo"):
         construir_pdf()
     if alvo in ("epub", "tudo"):
         construir_epub()
+    if alvo in ("digital", "tudo"):
+        construir_digital()
