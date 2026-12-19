@@ -39,7 +39,7 @@ Valeu a pena. Rodar cada laboratório de verdade expôs defeitos que eu nunca te
 
 2. O Kyverno 1.20 recusou o tipo de política que boa parte dos tutoriais ainda ensina.
 
-3. O cosign 3 mudou os códigos de retorno. Um script que confiava no código antigo daria um falso "assinatura válida".
+3. O cosign 3 mudou as opções para assinar e verificar sem o log de transparência. Os comandos de laboratório que circulam por aí simplesmente deixaram de funcionar, e a verificação de uma imagem alterada termina com o código 10, não com 1. Script que só testa "falhou ou não" precisa saber disso.
 
 4. Meu detector de caracteres Unicode invisíveis encontrou um caractere de inversão de texto em um arquivo de um pacote Python. Não era ataque: era um nome de contribuidor legítimo. Lição: o detector acha, a triagem decide.
 
