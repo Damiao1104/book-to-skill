@@ -2,7 +2,7 @@
 __pycache__/
 *.py[cod]
 .cache/
-evidencias/
+modulo-03/evidencias/
 wheelhouse/
 resultado-*/
 relatorio-ia*.json

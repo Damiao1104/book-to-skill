@@ -1,0 +1,13 @@
+{
+  "aprovado_em": "2026-10-06T08:00:00Z",
+  "change_id": "M05",
+  "checks": {
+    "segredos": "success",
+    "testes": "success"
+  },
+  "coletado_em": "2026-10-21T09:00:00Z",
+  "commit": "0000aaaa1111",
+  "revisor": "dev-ana",
+  "schema": "revisao-v1",
+  "servico": "pedidos"
+}
