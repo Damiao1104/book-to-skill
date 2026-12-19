@@ -30,6 +30,7 @@ permite concluir. "Não executado" significa exatamente isso.
 | 2 | Manifestos Argo CD (`gitops/`) com schema de CRD | kubeconform 0.7.0 + catálogo datreeio/CRDs-catalog | 2 objetos válidos; um campo inexistente acrescentado de propósito foi recusado |
 | 2 | Regra Falco (`runtime/regras-falco.yaml`) | Falco 0.42.1 (`falcosecurity/falco@sha256:0ad5a831…712a6`) | `falco -V` com as regras padrão: Ok, retorno 0; uma regra com campo inexistente: retorno 1 |
 | 2 | `actionlint` nos workflows | actionlint 1.7.12 | sem erros |
+| — | `.github/workflows/laboratorios.yml` no GitHub Actions, em 19/12/2026, no repositório público | ubuntu-latest, Python 3.12.16 | jobs `politicas` e `python` concluídos com sucesso; a primeira execução falhou porque o `.gitignore` excluía os dados de evidência do Módulo 5, corrigido |
 | 3 | Lockfile com hashes (`uv pip compile --generate-hashes`) | Flask 3.1.3 + 6 dependências | `pip check` sem problemas |
 | 3 | `unittest` (API, identidade verificada, priorização) | Python 3.12.3 | 33 testes OK (18 + 8 + 7) |
 | 3 | `validar-local.py` (mutação) | — | suíte original OK; mutante com 3 falhas |
@@ -70,7 +71,7 @@ permite concluir. "Não executado" significa exatamente isso.
 | Cluster kind (capítulos 2.4–2.6, 7.2), Argo CD e Falco em execução (capítulo 2.10) | runc aninhado indisponível no contêiner de validação | `kind create cluster --config modulo-02/kind-config.yaml` numa máquina com Docker |
 | Assinatura keyless e OIDC para nuvem | exige repositório GitHub e conta de nuvem autorizados | `modulo-02/workflows/*.yml` num repositório de teste |
 | Avaliação com LLM (`avaliar_llm.py`) | sem Ollama nem modelo neste ambiente | veja `modulo-07/README.md` |
-| Workflows no GitHub Actions | validados com actionlint, não executados remotamente | publicar o repositório |
+| Workflows dos módulos no GitHub Actions (`modulo-*/workflows/`) | validados com actionlint; ficam fora de `.github/` e não rodam no repositório do livro | copiá-los para `.github/workflows/` de um repositório de teste |
 | Consultas de leitura em AWS, Azure e Google Cloud (capítulo 2.1) | exigem conta e identidade do leitor | comandos do capítulo 2.1 numa conta de teste |
 | Rotação com gerenciador de segredos real (capítulo 2.8) | depende do produto adotado | roteiro do capítulo 2.8 com dois consumidores |
 | Integração com provedor de identidade (capítulo 3.8) | exige tenant de teste | roteiro do capítulo 3.8 |
