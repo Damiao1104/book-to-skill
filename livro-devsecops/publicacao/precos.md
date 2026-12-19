@@ -27,7 +27,7 @@ Ou seja: **não dá para ter os 70% da Amazon e vender o ebook na Hotmart ao mes
 | Canal | Preço | Você recebe por venda |
 |---|---|---|
 | Amazon.com.br, ebook (35%) | R$ 49,90 | R$ 17,46 |
-| Hotmart, PDF + EPUB sem DRM | R$ 49,90 | R$ 42,47 |
+| Hotmart, PDF + EPUB | R$ 49,90 | R$ 42,47 |
 | Hotmart, cupom de lançamento | R$ 39,90 | R$ 33,46 |
 
 Por quê:
