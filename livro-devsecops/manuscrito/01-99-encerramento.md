@@ -82,7 +82,7 @@ O scanner ficou indisponível durante uma correção urgente. Escreva um registr
 
 ### Exercício 5 — Evidência e conclusão
 
-Escreva duas frases: uma conclusão sustentada pelo resultado do Gitleaks do autor e uma conclusão que ele não permite. Critério de correção: a primeira deve limitar o resultado ao intervalo e à configuração analisados; a segunda pode mostrar que a ausência de achados não comprova segurança completa.
+Escreva duas frases: uma conclusão sustentada pelo resultado do Gitleaks descrito no capítulo 1.5 e uma conclusão que ele não permite. Critério de correção: a primeira deve limitar o resultado ao intervalo e à configuração analisados; a segunda pode mostrar que a ausência de achados não comprova segurança completa.
 
 ### Mini projeto prático — Política de autorização de pedidos
 
@@ -104,21 +104,25 @@ devsecops-livro-lab/
   tests/test_pedidos.py
 ```
 
-Use o `.gitignore` e o instalador do capítulo 1.3 e o workflow do capítulo 1.5. A distribuição complementar contém esses arquivos já separados. No laboratório, crie `tests` com `mkdir -p tests`.
+Use o `.gitignore` e o instalador do capítulo 1.3 e o workflow do capítulo 1.5. A pasta `modulo-01/` do repositório do livro contém todos esses arquivos prontos. Se for digitar, crie a pasta de testes com `mkdir -p tests`.
 
 ### Implementação: pedidos.py
 
+<!-- lab: modulo-01/pedidos.py -->
 ```
 from dataclasses import dataclass
 from typing import Mapping
+
 
 @dataclass(frozen=True)
 class Pedido:
     identificador: str
     proprietario: str
 
+
 class AcessoNegado(PermissionError):
     pass
+
 
 def consultar_pedido(
     usuario: str | None,
@@ -141,10 +145,12 @@ A função nega por padrão. O caminho de sucesso exige um objeto existente e a 
 
 ### Testes: tests/test_pedidos.py
 
+<!-- lab: modulo-01/tests/test_pedidos.py -->
 ```
 import unittest
 
 from pedidos import AcessoNegado, Pedido, consultar_pedido
+
 
 class TestAutorizacao(unittest.TestCase):
     def setUp(self):
@@ -192,6 +198,7 @@ class TestAutorizacao(unittest.TestCase):
         antes = self.base.copy()
         consultar_pedido("cliente-a", "p-001", self.base)
         self.assertEqual(self.base, antes)
+
 
 if __name__ == "__main__":
     unittest.main()
@@ -303,7 +310,7 @@ As fontes abaixo permitem aprofundar e revisar os exemplos. Sua indicação não
 
 - Gitleaks, código e documentação: https://github.com/gitleaks/gitleaks
 
-- Gitleaks, release usado no laboratório: https://github.com/gitleaks/gitleaks/releases/tag/v8.24.3
+- Gitleaks, release usado no laboratório: https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1
 
 - GitHub Actions, documentação: https://docs.github.com/en/actions
 

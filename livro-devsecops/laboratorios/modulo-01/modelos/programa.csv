@@ -1,0 +1,5 @@
+servico,criticidade,acao,quem_executa,quem_decide,capacidade_necessaria,evidencia_possivel,condicao_de_encerramento
+exemplo-pedidos,alta,Exigir teste de autorizacao por objeto no CI,Equipe de pedidos,Dono do servico,Pipeline com checks obrigatorios,Check obrigatorio configurado e execucao com 9 testes,Branch protegida exige o check ha 30 dias sem excecao
+,,,,,,,
+,,,,,,,
+,,,,,,,

@@ -98,52 +98,65 @@ Produza uma matriz com três conexões permitidas e três proibidas. Acrescente,
 
 ### Objetivo e escopo
 
-O mini projeto reúne os arquivos dos capítulos em um pacote local. Sua finalidade é demonstrar configuração revisável e evidência de execução. Ele não cria uma landing zone, não implanta uma API de produção e não certifica segurança de um provedor.
+O mini projeto reúne os arquivos dos capítulos, que estão prontos na pasta `modulo-02/` do repositório do livro. Sua finalidade é demonstrar configuração revisável e evidência de execução. Ele não cria uma landing zone, não implanta uma API de produção e não certifica segurança de um provedor.
 
 Há uma trilha principal, executável com Terraform e Docker, e uma extensão Kubernetes que exige cluster compatível. A verificação de NetworkPolicy exige também um plugin que aplique essas políticas. Esses níveis devem permanecer separados no relatório do leitor.
 
 ### Estrutura dos materiais
 
 ```
-laboratorio/
+modulo-02/
   README.md
-  .gitignore
   .dockerignore
   Dockerfile
   app.py
-  instalar-ferramentas.sh
-  verificar-docker.py
+  verificar-conteiner.sh
+  verificar-rede.sh
+  assinar-local.sh
+  kind-config.yaml
+  controles.py
+  tests/test_controles.py
   terraform/main.tf
+  terraform-varredura/armazenamento.tf
   k8s/namespace.yaml
   k8s/base.yaml
   k8s/pod-invalido.yaml
   k8s/rede.yaml
   k8s/clientes.yaml
   k8s/rbac.yaml
+  politicas/admissao.rego
+  politicas/admissao_test.rego
+  modelos/deployment.json
+  kyverno/exigir-digest-e-nao-root.yaml
+  kyverno/kyverno-test.yaml
+  kyverno/recursos/deployments.yaml
+  workflows/publicar-imagem.yml
+  workflows/oidc-aws.yml
+  workflows/confianca-papel-aws.json
 ```
 
 `namespace.yaml` separa a criação do namespace para permitir validação server-side dos objetos posteriores. `base.yaml` preserva também essa declaração para leitura integral do capítulo. O arquivo inválido é material exclusivo de dry-run; não deve ser adicionado a uma rotina genérica de aplicação de toda a pasta.
 
 ### Roteiro principal
 
-Primeiro leia o inventário de arquivos e requisitos. Na raiz da pasta extraída, instale as ferramentas locais em uma pasta ignorada, quando forem necessárias:
+Primeiro leia o README da pasta e confira as ferramentas. O Apêndice A mostra a instalação de cada uma com checksum conferido:
 
 ```
-bash instalar-ferramentas.sh "$PWD/.tools"
-export PATH="$PWD/.tools:$PATH"
 terraform version
 docker version
+kind version
+kubectl version --client
 ```
 
-O script baixa artefatos oficiais para Linux x86-64 e verifica checksums. Ele não instala Docker nem configura o daemon. Um ambiente sem acesso ao daemon precisa ser preparado por um procedimento autorizado; não se resolve isso desabilitando controles do host.
+Nenhum roteiro instala Docker nem configura o daemon. Um ambiente sem acesso ao daemon precisa ser preparado por um procedimento autorizado; não se resolve isso desabilitando controles do host.
 
 Na pasta `terraform`, execute o fluxo do capítulo 2.2. Registre o plano aceito, as duas entradas rejeitadas e a ausência de mudanças depois da aplicação. Não interprete essas evidências como criação de proteção de cloud.
 
-Retorne à raiz, resolva a base e construa a imagem conforme o capítulo 2.3. Execute a sonda com os limites apresentados e use `python3 verificar-docker.py` para avaliar propriedades observadas. O verificador compara resposta de saúde, UID, capacidades efetivas, `NoNewPrivs`, configuração de execução e recusa de escrita. Ele falha se uma expectativa não for satisfeita.
+Retorne à raiz, resolva a base e construa a imagem conforme o capítulo 2.3. Depois execute `bash verificar-conteiner.sh`: ele sobe a sonda com os limites apresentados e compara resposta de saúde, 404, UID, capacidades efetivas, `NoNewPrivs`, limites configurados, publicação em loopback e recusa de escrita. Ele termina com código 1 se uma expectativa não for satisfeita. Em seguida, rode a varredura de IaC do capítulo 2.2, os testes de política do capítulo 2.9 e, se tiver cosign e syft, `bash assinar-local.sh`.
 
 ### Extensão Kubernetes
 
-Crie um cluster dedicado somente se o ambiente suportar a execução. Carregue a imagem, confirme contexto e crie o namespace antes da validação dos demais objetos:
+Crie o cluster dedicado com `kind create cluster --config kind-config.yaml`, como no capítulo 2.4. Carregue a imagem, confirme contexto e crie o namespace antes da validação dos demais objetos:
 
 ```
 kubectl apply -f k8s/namespace.yaml
@@ -161,18 +174,13 @@ Em um cluster dedicado com enforcement de NetworkPolicy, obtenha uma referência
 ```
 kubectl apply -f k8s/clientes.yaml
 kubectl -n livro-m2 wait --for=condition=Ready \
-  pod/cliente-permitido pod/cliente-negado --timeout=120s
-IP_SERVICO="$(kubectl -n livro-m2 get service saude \
-  -o jsonpath='{.spec.clusterIP}')"
-ALVO_HTTP="http://$IP_SERVICO:8080/saude"
-kubectl -n livro-m2 exec cliente-permitido -- python -c \
-  "import urllib.request as u; print(u.urlopen('$ALVO_HTTP', timeout=3).read())"
-kubectl -n livro-m2 exec cliente-negado -- python -c \
-  "import urllib.request as u; print(u.urlopen('$ALVO_HTTP', timeout=3).read())"
+  pod/cliente-autorizado pod/cliente-nao-autorizado --timeout=120s
+bash verificar-rede.sh      # antes da política: os dois devem responder 200
 kubectl apply -f k8s/rede.yaml
+bash verificar-rede.sh      # depois: autorizado 200, não autorizado falha
 ```
 
-Os dois clientes devem alcançar a sonda antes da política, no ambiente isolado proposto. Depois de aplicar `rede.yaml`, repita os dois comandos `exec`: apenas o permitido deve continuar alcançando. Confirme primeiro que não há outras políticas ou falhas interferindo. A falha do cliente negado é esperada e deve ser registrada como tal. Não transforme falha de imagem, erro de resolução ou indisponibilidade da aplicação em prova de bloqueio.
+Os dois clientes devem alcançar a sonda antes da política, no ambiente isolado proposto. Depois de aplicar `rede.yaml`, apenas `cliente-autorizado` deve continuar alcançando a sonda. Confirme primeiro que não há outras políticas ou falhas interferindo. A falha do cliente negado é esperada e deve ser registrada como tal. Não transforme falha de imagem, erro de resolução ou indisponibilidade da aplicação em prova de bloqueio.
 
 ### Evidências e critérios de aceitação
 
@@ -196,15 +204,17 @@ Para cada verificação, anote data, ferramenta, versão, alvo, premissa, comand
 
 Não coloque credenciais, kubeconfig, estados reais ou identificadores sensíveis em um relatório público. Reduza saídas ao necessário e guarde evidências completas apenas no destino apropriado.
 
-### Registro de validação desta edição
+### Registro de validação
 
-Na preparação deste material, Terraform 1.9.8 foi instalado com checksum conferido. O fluxo local aceitou a configuração prevista, rejeitou os dois parâmetros incompatíveis e não apresentou diferenças depois da aplicação. O registro local foi removido por um plano de destruição específico do exercício.
+Os laboratórios deste módulo foram executados em 19 de dezembro de 2026, em Linux x86-64 com Docker Engine 29.9.3. O registro completo, com todos os módulos, está em `REGISTRO-DE-VALIDACAO.md` no repositório do livro.
 
-A imagem Python foi construída e a sonda respondeu corretamente. O verificador Docker concluiu 14 verificações, incluindo resposta HTTP, 404, UID observado, ausência de capacidades efetivas, `NoNewPrivs`, limites configurados, publicação em loopback e falha de escrita por sistema de arquivos somente leitura. Esses resultados não comprovam TLS, autenticação ou segurança de uma aplicação de pedidos.
+Com Terraform 1.17.3, o fluxo local aceitou a configuração prevista, rejeitou os dois parâmetros incompatíveis (CIDR `0.0.0.0/0` e criptografia desligada) e retornou `-detailed-exitcode` 0 depois da aplicação. O registro local foi removido por um plano de destruição específico do exercício. A varredura de IaC produziu os resultados do capítulo 2.2: Checkov 3.4.15 com 11 aprovações e 3 falhas, Trivy 0.77.0 com 1 achado HIGH.
 
-Os 14 documentos YAML dos arquivos complementares foram verificados estruturalmente contra o OpenAPI oficial do Kubernetes 1.31.4, interpretando `IntOrString` conforme seu significado. Esse conjunto inclui o objeto propositalmente incompatível com Pod Security: ele é estruturalmente válido, mas deve ser recusado pela política de admissão. A distinção demonstra por que schema e política são verificações diferentes.
+A imagem Python foi construída sobre `python:3.12-slim-bookworm` fixada por digest e a sonda respondeu corretamente. `verificar-conteiner.sh` concluiu 14 verificações, incluindo resposta HTTP, 404, UID observado, ausência de capacidades efetivas, `NoNewPrivs`, limites configurados, publicação em loopback e falha de escrita por sistema de arquivos somente leitura. Esses resultados não comprovam TLS, autenticação ou segurança de uma aplicação de pedidos.
 
-A criação do cluster kind não foi concluída no ambiente de edição. A primeira tentativa encontrou ausência de suporte necessário à configuração IPv6 do bridge; uma tentativa diagnóstica com rede IPv4 separada avançou, mas o kubelet não ficou saudável. Isso não identifica, por si só, a causa final. Não foram alteradas proteções do host para contornar o problema. Portanto, rollout, admissão server-side, RBAC em execução e enforcement de NetworkPolicy permanecem **não validados neste ambiente**. As consultas AWS, Azure e Google Cloud também não foram executadas por esta edição. O resultado acima descreve a tentativa inicial. A execução posterior com k3s 1.36.4 está registrada no capítulo 6.9; não valida retroativamente este ambiente kind. A rota de atualização está no capítulo 2.9. As consultas aos provedores permanecem não executadas.
+A política Rego passou nos 8 testes com OPA 1.23.3, e `opa eval` aprovou o Deployment de exemplo com código 0. A política Kyverno passou nos 4 testes da CLI 1.20.0 e recusou os 3 Deployments inválidos. O ensaio de assinatura local, com cosign 3.1.7, produziu os códigos da Tabela 2.7.2. O simulador de rotação de `controles.py` passou nos 6 testes. Os workflows de `workflows/` foram verificados com actionlint 1.7.12, sem erros.
+
+O que **não** foi executado, e por quê: o ambiente de validação é um contêiner sem suporte a contêineres aninhados, e o kind não sobe nele. Rollout, admissão server-side, RBAC em execução e efeito de NetworkPolicy ficam, portanto, como verificação sua, com os critérios da tabela acima; os 18 objetos dos manifestos dos Módulos 2 e 7 foram conferidos com kubeconform 0.7.0 contra o schema do Kubernetes 1.37.0, em modo estrito, todos válidos. Validade de schema não é admissão: o `pod-invalido.yaml` também passa nessa etapa, e só o servidor deve recusá-lo. As consultas AWS, Azure e Google Cloud, o workflow keyless e a federação OIDC exigem contas e repositórios seus e também não foram executados. Não foram alteradas proteções do host para contornar nenhum desses limites.
 
 ### Limpeza do projeto
 

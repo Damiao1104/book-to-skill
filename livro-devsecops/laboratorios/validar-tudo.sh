@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Executa as verificacoes locais de todos os modulos e imprime um resumo.
 # Requisitos minimos: Python 3.12+. Opcionais (o passo e pulado se faltar):
-# opa, kyverno, terraform, docker, semgrep, pip-audit, sigma, actionlint.
+# opa, kyverno, terraform, docker, semgrep, pip-audit, sigma, actionlint, kubeconform.
 # Uso: bash validar-tudo.sh [arquivo-de-registro]
 set -uo pipefail
 raiz="$(cd "$(dirname "$0")" && pwd)"
@@ -34,6 +34,7 @@ tem opa && espera 0 "M2 testes Rego (opa test)"     modulo-02 opa test politicas
 tem opa && espera 0 "M2 modelo aprovado (opa eval)" modulo-02 opa eval --fail --format raw \
   --data politicas/admissao.rego --input modelos/deployment.json 'data.livro.admissao.allow == true'
 tem kyverno && espera 0 "M2 ValidatingPolicy (kyverno test)" modulo-02 kyverno test kyverno/
+tem kubeconform && espera 0 "M2/M7 schema dos manifestos (kubeconform)" . kubeconform -strict -summary -kubernetes-version 1.37.0 modulo-02/k8s/ modulo-07/k8s/
 if tem terraform; then
   cp -r "$raiz/modulo-02/terraform" "$tmp/tf"
   (cd "$tmp/tf" && CHECKPOINT_DISABLE=1 terraform init -input=false >/dev/null && \

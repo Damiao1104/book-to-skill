@@ -72,5 +72,5 @@ Haveria duas alternativas. A primeira seria adiar o conteúdo até que cada item
 A escolha foi publicar como arquitetura declarada, com os comandos marcados como referência e com este capítulo delimitando o alcance. O leitor que executar qualquer um desses roteiros terá, ao final, mais evidência do que o livro oferece — e é exatamente isso que o capítulo 1.1 chama de trabalho técnico.
 
 ::: atencao
-**Atenção:** Atenção: há execuções locais registradas nos adendos e nos exercícios desta revisão. Keyless, admissão de assinatura, IdP e MCP remoto continuam como roteiros. Os resultados de IA pertencem ao Módulo 07 original. Consulte o registro consolidado no Apêndice B.
+**Atenção:** há execuções locais registradas nos adendos e nos exercícios desta revisão. Keyless, admissão de assinatura, IdP e MCP remoto continuam como roteiros. Os resultados de IA pertencem ao Módulo 07 original. Consulte o registro consolidado no Apêndice B.
 :::

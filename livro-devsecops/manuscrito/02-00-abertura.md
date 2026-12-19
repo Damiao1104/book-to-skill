@@ -40,8 +40,8 @@ Ao terminar o módulo, o leitor deverá conseguir revisar uma arquitetura pequen
 
 ### Premissas dos laboratórios
 
-Os comandos usam Bash em Linux x86-64, Python 3.12 e Docker Engine com daemon acessível. Terraform 1.9.8, kubectl 1.31.4 e kind 0.26.0 são versões de reprodução do exercício, não indicação de versões atuais ou recomendação permanente de produção. Antes de adotar ferramentas ou imagens em uma organização, revise suporte, correções e política de atualização. O instalador complementar confere os checksums dos artefatos oficiais; não desabilita TLS.
+Os comandos usam Bash em Linux x86-64, Python 3.12 e Docker Engine com daemon acessível. Os laboratórios foram validados em dezembro de 2026 com Terraform 1.17.3, OPA 1.23.3, Kyverno CLI 1.20.0, Checkov 3.4.15, Trivy 0.77.0, cosign 3.1.7 e syft 1.58.0; o cluster local usa kind 0.33 com nó Kubernetes 1.37.0 fixado por digest. São versões de reprodução, não recomendação permanente de produção. Antes de adotar ferramentas ou imagens em uma organização, revise suporte, correções e política de atualização. O Apêndice A mostra como instalar cada ferramenta conferindo o checksum publicado, sem desabilitar TLS.
 
 O Docker precisa ter recursos para executar a imagem Python. O exercício opcional de cluster local acrescenta uma imagem de nó Kubernetes e consome mais memória, disco e tempo. Verifique recursos e autorização do ambiente. Ter o comando Docker instalado não prova acesso ao daemon nem capacidade de executar um cluster aninhado.
 
-Os comandos de criação são limitados ao laboratório local. Os exemplos de cloud são de leitura e exigem conta autorizada, CLI instalada e identidade configurada por um fluxo suportado. Não cole chaves em comandos ou no manuscrito. Credenciais locais e kubeconfigs não devem entrar no pacote versionado de exercícios.
+Os comandos de criação são limitados ao laboratório local. Os exemplos de cloud são de leitura e exigem conta autorizada, CLI instalada e identidade configurada por um fluxo suportado. Não cole chaves em comandos ou no manuscrito. Credenciais locais e kubeconfigs não devem entrar no repositório dos exercícios.

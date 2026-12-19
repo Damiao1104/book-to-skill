@@ -21,6 +21,7 @@ permite concluir. "Não executado" significa exatamente isso.
 | 2 | `kyverno test kyverno/` e `kyverno apply` | Kyverno CLI 1.20.0 | 4 testes OK; 1 aprovado e 3 recusados. O tipo legado `ClusterPolicy` foi rejeitado pelo 1.20 |
 | 2 | `assinar-local.sh` (chave local, registro local `registry:3`) | cosign 3.1.7, syft 1.58.0 | verificar: 0; atestação SBOM: 0; outra chave: 1; outro digest: 10 |
 | 2 | `controles.py` (rotação simulada) | Python 3.12.3 | 6 testes OK |
+| 2, 7 | Schema dos manifestos Kubernetes (`kubeconform -strict`) | kubeconform 0.7.0; schema 1.37.0 | 18 objetos em 7 arquivos, todos válidos (inclui `pod-invalido.yaml`, que é válido no schema e deve ser recusado na admissão) |
 | 2 | `actionlint` nos workflows | actionlint 1.7.12 | sem erros |
 | 3 | Lockfile com hashes (`uv pip compile --generate-hashes`) | Flask 3.1.3 + 6 dependências | `pip check` sem problemas |
 | 3 | `unittest` (API + identidade verificada) | Python 3.12.3 | 24 testes OK |
