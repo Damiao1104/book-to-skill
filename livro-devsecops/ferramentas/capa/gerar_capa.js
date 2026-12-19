@@ -103,7 +103,7 @@ html,body{width:${W}in;height:${H}in}
 .contra li{margin-bottom:3pt}
 .autor-c{font:400 9pt/1.4 Inter;color:#9fb8cf;border-top:1px solid #2f5d86;padding-top:9pt;max-width:3.4in}
 .autor-c b{color:#fff}
-.codigo{position:absolute;right:.5in;bottom:.45in;width:2in;height:1.2in;background:#fff;color:#999;
+.codigo{position:absolute;right:.25in;bottom:.25in;width:2in;height:1.2in;background:#fff;color:#999;
   font:400 7pt Inter;display:flex;align-items:center;justify-content:center}
 </style></head><body><div class="folha">
 <div class="contra-w">${contra}</div>
@@ -122,6 +122,12 @@ html,body{width:${W}in;height:${H}in}
   await q.evaluate(() => document.fonts.ready);
   await q.pdf({ path: path.join(RAIZ, 'capa', 'capa-kdp.pdf'), width: `${W}in`, height: `${H}in`, printBackground: true, pageRanges: '1' });
   await b.close();
+  // O Chromium arredonda o tamanho da página; fixa a MediaBox no valor exato da KDP
+  // (o excedente, menos de 0,01 pol, sai da sangria direita, sem conteúdo).
+  require('child_process').execFileSync('python3', ['-I', '-c',
+    'import sys\nfrom pypdf import PdfReader, PdfWriter\nr=PdfReader(sys.argv[1]);w=PdfWriter()\n' +
+    'for pg in r.pages:\n  pg.mediabox.upper_right=(float(sys.argv[2]),float(sys.argv[3]));pg.cropbox=pg.mediabox;w.add_page(pg)\n' +
+    'w.write(sys.argv[1])', path.join(RAIZ, 'capa', 'capa-kdp.pdf'), String(W * 72), String(H * 72)]);
   fs.writeFileSync(path.join(RAIZ, 'capa', 'LEIA-ME.txt'),
 `Capa gerada para miolo de ${paginas} páginas (papel branco, P&B).
 Lombada: ${LOMBADA} pol. Capa completa: ${W.toFixed(3)} x ${H.toFixed(3)} pol, sangria de ${BLEED} pol.
