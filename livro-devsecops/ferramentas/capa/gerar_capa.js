@@ -71,17 +71,19 @@ html,body{width:1600px;height:2560px}</style></head><body>${frente(26)}</body></
 const contra = `
 <div class="contra">
   <h2>Segurança que se demonstra, não que se declara.</h2>
-  <p>Este livro apresenta DevSecOps como a integração de cultura, processo, engenharia e governança, e acrescenta o que a inteligência artificial trouxe para esse conjunto: modelos, dados e agentes que usam ferramentas.</p>
-  <p>Em sete módulos, você percorre fundamentos e modelagem de ameaças, infraestrutura e nuvem, segurança de aplicações, detecção e resposta, conformidade e governança, segurança de IA e, por fim, um serviço único executado de ponta a ponta, onde as camadas precisam encaixar.</p>
-  <p>A proposta não é colecionar produtos. É formular uma pergunta técnica, escolher um controle, produzir evidência e reconhecer o que a evidência não demonstra. Cada laboratório tem código, comandos e resultado esperado, e o registro de validação diz o que foi executado, com quais versões e o que ficou de fora.</p>
+  <p>Um scanner que não encontra nada não prova que o software é seguro. Um pipeline verde não prova que o controle funciona. Este livro ensina a fazer a pergunta técnica certa, escolher um controle proporcional ao risco, produzir evidência e reconhecer o que essa evidência não demonstra.</p>
+  <p>São sete módulos, do pipeline à IA: fundamentos e modelagem de ameaças, infraestrutura e nuvem, aplicações e APIs, detecção e resposta, conformidade e governança, segurança de sistemas de IA e, por fim, um único serviço executado de ponta a ponta, onde todas as camadas precisam encaixar.</p>
+  <p class="lista-t">Você vai aprender a:</p>
   <ul>
-    <li>Terraform, contêineres, Kubernetes, políticas como código e cadeia de suprimentos assinada</li>
-    <li>SAST, DAST, dependências, APIs e priorização com EPSS, KEV e VEX</li>
-    <li>SIEM, detecção como código, resposta a incidentes e recuperação verificável</li>
-    <li>ISO 27001, SOC 2, LGPD, auditoria e riscos de terceiros</li>
-    <li>Injeção de prompt, pipelines de ML, MCP e assistentes de código</li>
+    <li>proteger Terraform, contêineres e Kubernetes com políticas como código e artefatos assinados</li>
+    <li>encontrar e priorizar vulnerabilidades com SAST, DAST, análise de dependências, EPSS, KEV e VEX</li>
+    <li>detectar e responder com SIEM, detecção como código e recuperação testada</li>
+    <li>produzir evidência para ISO 27001, SOC 2 e LGPD</li>
+    <li>defender LLMs, pipelines de ML, agentes com MCP e assistentes de código</li>
   </ul>
-  <div class="autor-c"><b>Damião dos Santos</b> é engenheiro de software, graduado em Análise e Desenvolvimento de Sistemas e pós-graduado em Segurança da Informação.</div>
+  <p>Os laboratórios estão em um repositório público, com testes automatizados e um roteiro que valida tudo. O registro de validação informa o que foi executado, com quais versões, e o que ficou de fora.</p>
+  <p class="publico"><b>Para quem é:</b> desenvolvedores, engenheiros de plataforma e profissionais de segurança que já escrevem código ou operam serviços. Não é um curso de programação do zero.</p>
+  <div class="autor-c"><b>Damião dos Santos</b> é engenheiro de software e pós-graduado em Segurança da Informação. Trabalha entre a engenharia, que responde pelo prazo, e a segurança, que pede a prova de que o controle funciona.</div>
   <div class="codigo">Área reservada ao código de barras</div>
 </div>`;
 
@@ -99,8 +101,11 @@ html,body{width:${W}in;height:${H}in}
 .contra{height:100%;padding:.55in .5in .45in .6in;color:#d6e3ee;font:400 10.5pt/1.45 SSerif;position:relative}
 .contra h2{font:800 17pt/1.15 Inter;color:#fff;margin-bottom:14pt}
 .contra p{margin-bottom:9pt}
-.contra ul{margin:4pt 0 12pt 14pt;font:400 9pt/1.45 Inter;color:#b9cde0}
-.contra li{margin-bottom:3pt}
+.contra ul{margin:2pt 0 9pt 14pt;font:400 9pt/1.45 Inter;color:#b9cde0}
+.contra li{margin-bottom:2pt}
+.lista-t{font:600 9.5pt Inter;color:#fff;margin-bottom:3pt!important}
+.publico{font:400 9.5pt/1.4 Inter;color:#d6e3ee}
+.publico b{color:#e07a35}
 .autor-c{font:400 9pt/1.4 Inter;color:#9fb8cf;border-top:1px solid #2f5d86;padding-top:9pt;max-width:3.4in}
 .autor-c b{color:#fff}
 .codigo{position:absolute;right:.25in;bottom:.25in;width:2in;height:1.2in;background:#fff;color:#999;
