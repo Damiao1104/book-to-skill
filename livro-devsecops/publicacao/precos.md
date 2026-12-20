@@ -50,8 +50,8 @@ Custo = US$ 1,00 + páginas × custo por página. O custo por página do formato
 | Custo por página | Custo de impressão (452 p.) | Preço para ganhar cerca de US$ 5 |
 |---|---|---|
 | US$ 0,012 | US$ 6,42 | US$ 19,04 |
-| US$ 0,017 | US$ 8,68 | US$ 22,80 |
-| US$ 0,0402 | US$ 19,17 | US$ 40,29 |
+| US$ 0,017 | US$ 8,68 | US$ 22,81 |
+| US$ 0,0402 | US$ 19,17 | US$ 40,28 |
 
 Fórmula: preço = (custo de impressão + royalty desejado) ÷ 0,60. Ponha o custo exato que a KDP mostrar na tela "Direitos e preços" e calcule. Sugestão inicial: **US$ 29,99**, ajustada depois de ver o custo real.
 
