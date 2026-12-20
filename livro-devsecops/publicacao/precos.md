@@ -33,7 +33,7 @@ Ou seja: **não dá para ter os 70% da Amazon e vender o ebook na Hotmart ao mes
 Por quê:
 - O preço é o mesmo nos dois canais, então a Amazon não reduz o seu preço para igualar o de outro canal, e ninguém se sente enganado.
 - A Amazon entrega descoberta (busca, recomendações). A Hotmart entrega margem: cada venda lá rende cerca de 2,4 vezes a da Amazon. Mande a sua própria audiência (LinkedIn, comunidade, palestras) para a Hotmart.
-- R$ 49,90 é uma premissa para um livro técnico de 453 páginas no Brasil, não um valor pesquisado. Compare com 3 a 5 livros técnicos em português do mesmo porte antes de fechar.
+- R$ 49,90 é uma premissa para um livro técnico de 452 páginas no Brasil, não um valor pesquisado. Compare com 3 a 5 livros técnicos em português do mesmo porte antes de fechar.
 
 ## Alternativa: só Amazon, com KDP Select
 
@@ -47,11 +47,11 @@ Inclui o Kindle+ (antigo Kindle Unlimited), que paga por página lida. Faz senti
 
 Custo = US$ 1,00 + páginas × custo por página. O custo por página do formato grande diverge entre as fontes (*):
 
-| Custo por página | Custo de impressão (453 p.) | Preço para ganhar cerca de US$ 5 |
+| Custo por página | Custo de impressão (452 p.) | Preço para ganhar cerca de US$ 5 |
 |---|---|---|
-| US$ 0,012 | US$ 6,44 | US$ 19,06 |
-| US$ 0,017 | US$ 8,70 | US$ 22,84 |
-| US$ 0,0402 | US$ 19,21 | US$ 40,35 |
+| US$ 0,012 | US$ 6,42 | US$ 19,04 |
+| US$ 0,017 | US$ 8,68 | US$ 22,80 |
+| US$ 0,0402 | US$ 19,17 | US$ 40,29 |
 
 Fórmula: preço = (custo de impressão + royalty desejado) ÷ 0,60. Ponha o custo exato que a KDP mostrar na tela "Direitos e preços" e calcule. Sugestão inicial: **US$ 29,99**, ajustada depois de ver o custo real.
 
