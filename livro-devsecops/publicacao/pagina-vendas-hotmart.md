@@ -13,7 +13,7 @@ Um scanner que não encontra nada não prova que o software é seguro. Um pipeli
 
 **[Botão] Quero o livro — R$ 49,90**
 
-Ebook em PDF e EPUB · 463 páginas · 7 módulos, 60 capítulos · laboratórios executáveis
+Ebook em PDF e EPUB · 453 páginas · 7 módulos, 60 capítulos · laboratórios executáveis
 
 ---
 

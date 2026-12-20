@@ -1,4 +1,4 @@
-/* Miolo de impressão — 17 x 24 cm (6.69 x 9.61 in, formato aceito pelo KDP) */
+/* Miolo de impressão — 6.69 x 9.61 pol (169,93 x 244,09 mm), formato padrão da KDP */
 @font-face { font-family: "Source Serif"; src: url(fontes/SourceSerif4-400.ttf); font-weight: 400; }
 @font-face { font-family: "Source Serif"; src: url(fontes/SourceSerif4-400-italic.ttf); font-weight: 400; font-style: italic; }
 @font-face { font-family: "Source Serif"; src: url(fontes/SourceSerif4-600.ttf); font-weight: 600; }
@@ -13,7 +13,7 @@
 :root { --tinta: #14202e; --azul: #12324f; --destaque: #c2571a; --cinza: #5b6672; --fundo: #f3f5f7; }
 
 @page {
-  size: 170mm 240mm;
+  size: 6.69in 9.61in;
   margin: 20mm 17mm 22mm 19mm;
   @bottom-center { content: counter(page); font: 8.5pt "Inter"; color: var(--cinza); }
 }
@@ -97,3 +97,6 @@ div.questoes { border-top: 1.2pt solid var(--azul); margin-top: 7mm; padding-top
 div.questoes h3 { margin-top: 1mm; }
 blockquote { margin: 3mm 0; padding-left: 4mm; border-left: 1.5pt solid #c9d1d9; color: var(--cinza); }
 hr { border: 0; border-top: .6pt solid #d6dbe0; margin: 5mm 0; }
+
+/* Código em célula de tabela quebra em qualquer ponto: nomes de arquivo longos não podem invadir a margem (KDP exige 0,25 pol) */
+td code, th code { overflow-wrap: anywhere; word-break: break-all; hyphens: none; }

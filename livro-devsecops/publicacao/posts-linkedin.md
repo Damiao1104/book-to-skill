@@ -57,7 +57,7 @@ Cada um desses virou parte do livro. Um apêndice registra o que foi executado, 
 
 Está no ar: **DevSecOps em Profundidade — Do pipeline seguro à IA confiável.**
 
-São 463 páginas, 7 módulos e 60 capítulos sobre uma ideia simples: segurança se demonstra, não se declara.
+São 453 páginas, 7 módulos e 60 capítulos sobre uma ideia simples: segurança se demonstra, não se declara.
 
 O percurso:
 🔹 Fundamentos e modelagem de ameaças

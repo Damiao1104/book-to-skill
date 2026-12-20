@@ -152,9 +152,9 @@ def construir_digital():
     from weasyprint import HTML
     from pypdf import PdfReader, PdfWriter
     html_capa = f"""<!DOCTYPE html><html><head><style>
-@page {{ size: 170mm 240mm; margin: 0; background: #0d2238; }}
+@page {{ size: 6.69in 9.61in; margin: 0; background: #0d2238; }}
 body {{ margin: 0; }}
-img {{ display: block; width: 170mm; height: 240mm; object-fit: contain; }}
+img {{ display: block; width: 6.69in; height: 9.61in; object-fit: contain; }}
 </style></head><body><img src="{capa.as_uri()}"/></body></html>"""
     pdf_capa = SAIDA / "capa-digital.pdf"
     HTML(string=html_capa).write_pdf(pdf_capa)
