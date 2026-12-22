@@ -1,0 +1,17 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: livro-admissao
+policies:
+  - exigir-digest-e-nao-root.yaml
+resources:
+  - recursos/deployments.yaml
+results:
+  - policy: livro-admissao
+    resources: [valido]
+    kind: Deployment
+    result: pass
+  - policy: livro-admissao
+    resources: [tag-mutavel, token-montado, com-escalada]
+    kind: Deployment
+    result: fail

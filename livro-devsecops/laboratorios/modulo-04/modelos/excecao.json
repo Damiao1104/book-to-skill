@@ -1,0 +1,12 @@
+{
+  "regra": "falhas-repetidas-v1",
+  "servico": "pedidos-api",
+  "sujeito": "robo-monitoramento",
+  "origem": "192.0.2.200/32",
+  "janela_utc": {"inicio": "2026-11-01T00:00:00Z", "fim": "2026-11-30T23:59:59Z"},
+  "finalidade": "Teste sintetico autorizado que falha de proposito",
+  "autoridade": "Dono do servico de pedidos",
+  "controle_compensatorio": "Eventos continuam armazenados; revisao semanal da amostra",
+  "expiracao": "2026-11-30T23:59:59Z",
+  "aplicacao": "proposta - nao aplicada automaticamente ao detector"
+}

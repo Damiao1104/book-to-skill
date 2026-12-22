@@ -1,0 +1,6 @@
+requisito_local,referencia_asvs,ameaca,componente,implementacao,teste_ou_evidencia,estado,lacuna
+PED-AUT-001,ASVS 5.0.0 V8.2.2,cliente le pedido de outro cliente,app.py consultar_pedido,predicado com sujeito e proprietario no backend,tests/test_app.py: dono 200; outro cliente 404 no mesmo objeto,parcial,autorizacao por papel e operacoes de escrita fora do escopo
+PED-ENT-001,ASVS 5.0.0 V1.2.4,injecao de SQL pelo identificador,app.py consulta SQLite,parametros vinculados,tests/test_app.py (entrada maliciosa tratada como valor); Semgrep livro.sql-interpolada sem achados,parcial,outras consultas futuras precisam da mesma regra
+PED-LOG-001,ASVS 5.0.0 V16.3.2,negacao sem rastro ou com segredo no log,app.py registro de eventos,evento com acao alvo resultado e correlacao sem token,tests/test_app.py: evento sem token nem corpo,parcial,retencao e protecao do destino dos logs nao avaliadas
+PED-AUD-001,ASVS 5.0.0 V9.2.3,token emitido para outra API aceito,identidade.py autorizar_leitura,audiencia exigida igual a api-pedidos,tests/test_identidade.py: audiencia errada negada,parcial,validacao de JWT real depende da integracao com o IdP
+PED-TMP-001,ASVS 5.0.0 V9.2.1,token expirado aceito,identidade.py autorizar_leitura,expiracao conferida na fronteira,tests/test_identidade.py: expirada negada,parcial,nbf e assinatura dependem da integracao com o IdP

@@ -1,0 +1,23 @@
+{
+  "schema": "excecoes-v1",
+  "excecoes": [
+    {
+      "change_id": "M02",
+      "desvio": "autoaprovacao",
+      "motivo": "Correcao urgente fora do horario",
+      "autoridade": "gerente-plataforma",
+      "controle_compensatorio": "Revisao posterior em 48 h",
+      "valida_de": "2026-10-03T00:00:00Z",
+      "valida_ate": "2026-10-10T00:00:00Z"
+    },
+    {
+      "change_id": "M03",
+      "desvio": "ordem_temporal",
+      "motivo": "Janela de manutencao antecipada",
+      "autoridade": "gerente-plataforma",
+      "controle_compensatorio": "Monitoramento reforcado por 7 dias",
+      "valida_de": "2026-10-01T00:00:00Z",
+      "valida_ate": "2026-12-31T00:00:00Z"
+    }
+  ]
+}

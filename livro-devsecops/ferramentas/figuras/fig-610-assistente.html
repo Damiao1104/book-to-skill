@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1454px;height:620px;background:#fff;font-family:"DejaVu Sans",sans-serif;position:relative}
+.c{position:absolute;border:2.5px solid #1f3d5a;border-radius:12px;background:#eaf2f7;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.t{font-weight:bold;font-size:21px;color:#1a3a5c}.s{font-size:16px;color:#4a5a68;margin-top:6px;line-height:1.35}
+.warn{background:#fbf1e6;border-color:#9a5b1e}.warn .t{color:#7a4513}
+.ok{background:#e8f4f2;border-color:#187875}.ok .t{color:#125f5c}
+.rot{position:absolute;font-size:17px;font-weight:bold;color:#1f3d5a;text-align:center}
+.nota{position:absolute;top:575px;left:0;right:0;text-align:center;font-size:19px;color:#1f3d5a}
+svg{position:absolute;left:0;top:0}
+</style></head><body>
+<div class="rot" style="left:40px;top:40px;width:330px">Contexto não confiável</div>
+<div class="c warn" style="left:40px;top:85px;width:330px;height:110px"><div class="t">Repositório e regras</div><div class="s">código, AGENTS.md,<br>arquivos de instrução</div></div>
+<div class="c warn" style="left:40px;top:225px;width:330px;height:110px"><div class="t">Issues e documentação</div><div class="s">texto escrito por terceiros</div></div>
+<div class="c warn" style="left:40px;top:365px;width:330px;height:110px"><div class="t">Resultados de ferramentas</div><div class="s">páginas, logs, respostas MCP</div></div>
+<div class="rot" style="left:520px;top:40px;width:380px">Poderes delimitados</div>
+<div class="c" style="left:520px;top:85px;width:380px;height:140px"><div class="t">Assistente ou agente</div><div class="s">propõe mudanças;<br>executa só o que foi permitido</div></div>
+<div class="c" style="left:520px;top:265px;width:380px;height:210px;background:#fff;border-style:dashed"><div class="s" style="font-size:17px;color:#1f3d5a;line-height:1.7">sandbox efêmera<br>rede de saída restrita<br>sem credenciais de produção<br>identidade própria, sem merge<br>confirmação para comandos com efeito</div></div>
+<div class="rot" style="left:1050px;top:40px;width:360px">Mesmos controles</div>
+<div class="c ok" style="left:1050px;top:85px;width:360px;height:62px"><div class="t">Testes que falham</div></div>
+<div class="c ok" style="left:1050px;top:177px;width:360px;height:62px"><div class="t">SAST e segredos</div></div>
+<div class="c ok" style="left:1050px;top:269px;width:360px;height:62px"><div class="t">Dependências verificadas</div></div>
+<div class="c ok" style="left:1050px;top:361px;width:360px;height:62px"><div class="t">Revisão humana</div></div>
+<div class="c" style="left:1050px;top:453px;width:360px;height:80px"><div class="t">Branch principal</div><div class="s">merge só após aprovação</div></div>
+<svg width="1454" height="700">
+<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto"><polygon points="0,0 14,7 0,14" fill="#187875"/></marker></defs>
+<g stroke="#187875" stroke-width="3" fill="none" marker-end="url(#a)">
+<line x1="372" y1="140" x2="512" y2="150"/><line x1="372" y1="280" x2="512" y2="175"/><line x1="372" y1="420" x2="512" y2="200"/>
+<line x1="902" y1="155" x2="1042" y2="120"/>
+<line x1="1230" y1="149" x2="1230" y2="175"/><line x1="1230" y1="241" x2="1230" y2="267"/><line x1="1230" y1="333" x2="1230" y2="359"/><line x1="1230" y1="425" x2="1230" y2="451"/>
+</g></svg>
+<div class="nota">A mudança feita com ajuda de IA não ganha atalhos: passa pelos mesmos controles de qualquer outra</div>
+</body></html>

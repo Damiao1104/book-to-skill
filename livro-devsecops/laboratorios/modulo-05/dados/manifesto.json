@@ -1,0 +1,30 @@
+{
+  "schema": "manifesto-v1",
+  "evidencias": [
+    {
+      "change_id": "M01",
+      "caminho": "evidencias/M01.json",
+      "sha256": "3c528766b1d48194f298d7bdf71529b378d74194fe1b74e0da75d3d6799162a0"
+    },
+    {
+      "change_id": "M02",
+      "caminho": "evidencias/M02.json",
+      "sha256": "5c15e8491c06200dc857393bb67c130b0d38345e61294245ee47f7a43dc1c946"
+    },
+    {
+      "change_id": "M03",
+      "caminho": "evidencias/M03.json",
+      "sha256": "c3565066c9c9996b17d68afa4276b33bceddc5217e047ac9563a2b5a9c496eb1"
+    },
+    {
+      "change_id": "M05",
+      "caminho": "evidencias/M05.json",
+      "sha256": "9fe02ccf76592c3fc5617f90b6c7995ec4a25cc7c4735dc30a052a9ba213f1ea"
+    },
+    {
+      "change_id": "M06",
+      "caminho": "evidencias/M06.json",
+      "sha256": "b1f4b17d4889a63cbf40d16959676c519de7066e5111e3fe929219d4c428b7f7"
+    }
+  ]
+}

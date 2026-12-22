@@ -1,0 +1,14 @@
+# Teste negativo: este Pod deve ser RECUSADO pela admissao (Pod Security
+# "restricted" no namespace livro-m2). Use somente com --dry-run=server.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: invalido
+  namespace: livro-m2
+spec:
+  containers:
+    - name: privilegiado
+      image: livro-m2:local
+      imagePullPolicy: Never
+      securityContext:
+        privileged: true

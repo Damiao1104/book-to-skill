@@ -1,0 +1,14 @@
+# Regra Falco do capitulo 2.10. Valide com as regras padrao, que definem
+# as macros usadas aqui (spawned_process, container):
+#   docker run --rm -v "$PWD/runtime:/r:ro" falcosecurity/falco:0.42.1 \
+#     falco -V /etc/falco/falco_rules.yaml -V /r/regras-falco.yaml
+- rule: Shell interativo em conteiner do laboratorio
+  desc: Um shell foi iniciado dentro de um conteiner do namespace livro-m2.
+  condition: >
+    spawned_process and container and proc.name in (sh, bash, ash, dash)
+    and k8s.ns.name = "livro-m2"
+  output: >
+    Shell em conteiner (ns=%k8s.ns.name pod=%k8s.pod.name
+    usuario=%user.uid cmd=%proc.cmdline imagem=%container.image.repository)
+  priority: WARNING
+  tags: [livro, container, shell]

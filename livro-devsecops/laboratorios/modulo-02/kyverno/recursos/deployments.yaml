@@ -1,0 +1,155 @@
+# Gerado a partir de modelos/deployment.json (formato JSON e YAML valido).
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "valido",
+    "namespace": "livro-m2"
+  },
+  "spec": {
+    "template": {
+      "spec": {
+        "automountServiceAccountToken": false,
+        "securityContext": {
+          "runAsNonRoot": true
+        },
+        "containers": [
+          {
+            "name": "http",
+            "image": "registry.example/livro-m2@sha256:0000000000000000000000000000000000000000000000000000000000000001",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "allowPrivilegeEscalation": false
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "labels": {
+          "app": "valido"
+        }
+      }
+    },
+    "selector": {
+      "matchLabels": {
+        "app": "valido"
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "tag-mutavel",
+    "namespace": "livro-m2"
+  },
+  "spec": {
+    "template": {
+      "spec": {
+        "automountServiceAccountToken": false,
+        "securityContext": {
+          "runAsNonRoot": true
+        },
+        "containers": [
+          {
+            "name": "http",
+            "image": "registry.example/livro-m2:latest",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "allowPrivilegeEscalation": false
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "labels": {
+          "app": "tag-mutavel"
+        }
+      }
+    },
+    "selector": {
+      "matchLabels": {
+        "app": "tag-mutavel"
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "token-montado",
+    "namespace": "livro-m2"
+  },
+  "spec": {
+    "template": {
+      "spec": {
+        "automountServiceAccountToken": true,
+        "securityContext": {
+          "runAsNonRoot": true
+        },
+        "containers": [
+          {
+            "name": "http",
+            "image": "registry.example/livro-m2@sha256:0000000000000000000000000000000000000000000000000000000000000001",
+            "securityContext": {
+              "runAsNonRoot": true,
+              "allowPrivilegeEscalation": false
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "labels": {
+          "app": "token-montado"
+        }
+      }
+    },
+    "selector": {
+      "matchLabels": {
+        "app": "token-montado"
+      }
+    }
+  }
+}
+---
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "com-escalada",
+    "namespace": "livro-m2"
+  },
+  "spec": {
+    "template": {
+      "spec": {
+        "automountServiceAccountToken": false,
+        "securityContext": {
+          "runAsNonRoot": true
+        },
+        "containers": [
+          {
+            "name": "http",
+            "image": "registry.example/livro-m2@sha256:0000000000000000000000000000000000000000000000000000000000000001",
+            "securityContext": {
+              "runAsNonRoot": true
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "labels": {
+          "app": "com-escalada"
+        }
+      }
+    },
+    "selector": {
+      "matchLabels": {
+        "app": "com-escalada"
+      }
+    }
+  }
+}

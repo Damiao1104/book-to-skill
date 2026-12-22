@@ -1,0 +1,61 @@
+openapi: 3.1.0
+info:
+  title: API didatica de pedidos (Modulo 3)
+  version: 1.0.0
+  description: >-
+    Contrato do laboratorio. Autenticacao por token de laboratorio (Bearer).
+    Nao use em producao.
+servers:
+  - url: http://127.0.0.1:18082
+components:
+  securitySchemes:
+    tokenLaboratorio:
+      type: http
+      scheme: bearer
+  schemas:
+    Erro:
+      type: object
+      properties:
+        erro: {type: string}
+    Pedido:
+      type: object
+      properties:
+        id: {type: integer}
+        descricao: {type: string}
+security:
+  - tokenLaboratorio: []
+paths:
+  /saude:
+    get:
+      security: []
+      summary: Sonda publica de disponibilidade
+      responses:
+        "200": {description: Servico ativo}
+  /pedidos/{pedido_id}:
+    get:
+      summary: Le um pedido do usuario autenticado
+      parameters:
+        - name: pedido_id
+          in: path
+          required: true
+          schema: {type: integer}
+      responses:
+        "200":
+          description: Pedido do proprio usuario
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Pedido"}
+        "401": {description: Sem identidade valida}
+        "404": {description: Inexistente OU de outro usuario (indistinguiveis)}
+  /pedidos:
+    get:
+      summary: Busca nos pedidos do usuario autenticado
+      parameters:
+        - name: termo
+          in: query
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 40}
+      responses:
+        "200": {description: Lista (possivelmente vazia)}
+        "400": {description: Termo ausente ou longo demais}
+        "401": {description: Sem identidade valida}

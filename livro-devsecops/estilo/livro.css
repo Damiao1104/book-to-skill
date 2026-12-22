@@ -1,0 +1,102 @@
+/* Miolo de impressão — 6.69 x 9.61 pol (169,93 x 244,09 mm), formato padrão da KDP */
+@font-face { font-family: "Source Serif"; src: url(fontes/SourceSerif4-400.ttf); font-weight: 400; }
+@font-face { font-family: "Source Serif"; src: url(fontes/SourceSerif4-400-italic.ttf); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Source Serif"; src: url(fontes/SourceSerif4-600.ttf); font-weight: 600; }
+@font-face { font-family: "Source Serif"; src: url(fontes/SourceSerif4-700.ttf); font-weight: 700; }
+@font-face { font-family: "Inter"; src: url(fontes/Inter-400.ttf); font-weight: 400; }
+@font-face { font-family: "Inter"; src: url(fontes/Inter-600.ttf); font-weight: 600; }
+@font-face { font-family: "Inter"; src: url(fontes/Inter-700.ttf); font-weight: 700; }
+@font-face { font-family: "Inter"; src: url(fontes/Inter-800.ttf); font-weight: 800; }
+@font-face { font-family: "JetBrains Mono"; src: url(fontes/JetBrainsMono-400.ttf); font-weight: 400; }
+@font-face { font-family: "JetBrains Mono"; src: url(fontes/JetBrainsMono-700.ttf); font-weight: 700; }
+
+:root { --tinta: #14202e; --azul: #12324f; --destaque: #c2571a; --cinza: #5b6672; --fundo: #f3f5f7; }
+
+@page {
+  size: 6.69in 9.61in;
+  margin: 20mm 17mm 22mm 19mm;
+  @bottom-center { content: counter(page); font: 8.5pt "Inter"; color: var(--cinza); }
+}
+@page :left { margin-left: 17mm; margin-right: 19mm;
+  @top-left { content: string(livro); font: 7.5pt "Inter"; color: var(--cinza); letter-spacing: .04em; } }
+@page :right {
+  @top-right { content: string(capitulo); font: 7.5pt "Inter"; color: var(--cinza); letter-spacing: .04em; } }
+@page inicial { @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
+@page pre { @top-left { content: none; } @top-right { content: none; }
+  @bottom-center { content: counter(page); font: 8.5pt "Inter"; color: var(--cinza); } }
+@page modulo { @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
+
+html { font-family: "Source Serif"; font-size: 10.3pt; line-height: 1.5; color: var(--tinta);
+  hyphens: auto; text-align: justify; }
+body { string-set: livro "DevSecOps em Profundidade"; }
+body { margin: 0; }
+
+.folha-rosto { page: inicial; break-after: page; text-align: left; padding-top: 45mm; }
+.fr-autor { font: 600 12pt "Inter"; color: var(--cinza); margin: 0 0 6mm; }
+.fr-titulo { font: 800 30pt/1.05 "Inter"; color: var(--azul); margin: 0 0 6mm; letter-spacing: -.01em; }
+.fr-sub { font: 400 13pt/1.35 "Source Serif"; color: var(--tinta); max-width: 110mm; text-align: left; }
+.fr-ed { font: 600 9pt "Inter"; color: var(--destaque); margin-top: 60mm; letter-spacing: .08em; text-transform: uppercase; }
+.creditos { page: inicial; break-after: page; font-size: 8.5pt; line-height: 1.45; padding-top: 110mm; text-align: left; color: var(--cinza); }
+
+#sumario { page: pre; break-after: page; }
+
+#sumario h1 { font: 800 20pt "Inter"; color: var(--azul); margin: 0 0 8mm; }
+#sumario ul { list-style: none; padding: 0; margin: 0; }
+#sumario li { font: 9pt/1.5 "Inter"; text-align: left; }
+#sumario li a { color: inherit; text-decoration: none; }
+#sumario li a::after { content: leader('.') target-counter(attr(href), page); color: var(--cinza); }
+#sumario li.toc-mod { font-weight: 700; color: var(--azul); margin-top: 3.5mm; font-size: 9.5pt; }
+#sumario li.toc-cap { padding-left: 5mm; }
+#sumario li.toc-pre { font-weight: 600; margin-top: 1.5mm; }
+
+main > section.pretextual:has(+ section.modulo) {}
+section.pretextual { break-before: page; }
+section.modulo { page: modulo; break-before: page; }
+section.modulo > h1 { break-after: avoid; font: 800 26pt/1.1 "Inter"; color: var(--azul); margin: 40mm 0 12mm;
+  padding-top: 6mm; border-top: 3pt solid var(--destaque); string-set: capitulo content(text); }
+section.capitulo { break-before: page; }
+
+h1 { font: 800 21pt/1.15 "Inter"; color: var(--azul); margin: 0 0 7mm; string-set: capitulo content(text); text-align: left; }
+h2 { font: 800 17pt/1.2 "Inter"; color: var(--azul); margin: 0 0 7mm; string-set: capitulo content(text); text-align: left; }
+h3 { font: 700 11.5pt/1.3 "Inter"; color: var(--azul); margin: 6.5mm 0 2mm; break-after: avoid; text-align: left; }
+h4 { font: 700 10pt/1.3 "Inter"; color: var(--tinta); margin: 5mm 0 1.5mm; break-after: avoid; }
+p { margin: 0 0 2.6mm; orphans: 2; widows: 2; }
+a { color: var(--azul); text-decoration: none; }
+strong { font-weight: 700; }
+ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+li { margin-bottom: 1mm; }
+
+code { font-family: "JetBrains Mono"; font-size: 8.4pt; background: var(--fundo); padding: 0 .6pt; border-radius: 1.5pt; hyphens: none; }
+pre { font-family: "JetBrains Mono"; font-size: 7.6pt; line-height: 1.42; background: var(--fundo);
+  border-left: 2.2pt solid var(--azul); padding: 2.6mm 3mm; margin: 2mm 0 4mm; white-space: pre-wrap;
+  text-align: left; hyphens: none; orphans: 3; widows: 3; }
+pre code { background: none; padding: 0; font-size: inherit; }
+
+table { border-collapse: collapse; width: 100%; margin: 3mm 0 1mm; font: 8.2pt/1.35 "Inter"; text-align: left; hyphens: auto; }
+thead { display: table-header-group; }
+th { background: var(--azul); color: #fff; font-weight: 600; padding: 1.6mm 2mm; vertical-align: bottom; }
+td { padding: 1.5mm 2mm; border-bottom: .5pt solid #d6dbe0; vertical-align: top; }
+tr { break-inside: avoid; }
+table caption { caption-side: bottom; font: 600 7.8pt "Inter"; color: var(--cinza); text-align: left; padding-top: 1.5mm; margin-bottom: 4mm; }
+
+figure { margin: 4mm 0 5mm; break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; max-height: 95mm; }
+figcaption { font: 7.8pt/1.4 "Inter"; color: var(--cinza); text-align: left; margin-top: 2mm; }
+
+div.dica, div.atencao, div.boas-praticas, div.erro-comum, div.registro, div.limite, div.caso {
+  font: 8.8pt/1.45 "Inter"; text-align: left; padding: 2.4mm 3mm; margin: 3mm 0; border-radius: 2pt; break-inside: avoid; }
+div.dica { background: #eef6f1; border-left: 2.5pt solid #1f7a4d; }
+div.atencao { background: #fdf3ea; border-left: 2.5pt solid var(--destaque); }
+div.boas-praticas { background: #eef3f8; border-left: 2.5pt solid var(--azul); }
+div.erro-comum { background: #fbeeee; border-left: 2.5pt solid #a23434; }
+div.registro { background: #f4f4f0; border-left: 2.5pt solid #6d6a52; }
+div.limite { background: #f6f4fa; border-left: 2.5pt solid #5b4a8a; }
+div.caso { background: #fff8ec; border-left: 2.5pt solid #b5791b; }
+div.dica p, div.atencao p, div.boas-praticas p, div.erro-comum p, div.registro p, div.limite p, div.caso p { margin: 0 0 1.2mm; }
+div.questoes { border-top: 1.2pt solid var(--azul); margin-top: 7mm; padding-top: 2mm; }
+div.questoes h3 { margin-top: 1mm; }
+blockquote { margin: 3mm 0; padding-left: 4mm; border-left: 1.5pt solid #c9d1d9; color: var(--cinza); }
+hr { border: 0; border-top: .6pt solid #d6dbe0; margin: 5mm 0; }
+
+/* Código em célula de tabela quebra em qualquer ponto: nomes de arquivo longos não podem invadir a margem (KDP exige 0,25 pol) */
+td code, th code { overflow-wrap: anywhere; word-break: break-all; hyphens: none; }

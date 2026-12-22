@@ -1,0 +1,16 @@
+{
+  "schema": "release-ia-v1",
+  "release": "assistente-pedidos-1.0.0",
+  "modelo": {"nome": "", "versao_ou_digest": "", "parametros": {"temperature": 0}},
+  "prompt_de_sistema_sha256": "",
+  "catalogo_ferramentas_sha256": "",
+  "politica_autorizacao_versao": "",
+  "indice_rag": {"fonte": "", "versao": "", "data": ""},
+  "avaliacao": {
+    "suite": "", "suite_sha256": "", "casos": 0, "resultado": "",
+    "conjunto_reservado_usado": false
+  },
+  "aprovado_por": "",
+  "data": "",
+  "criterio_de_reversao": ""
+}

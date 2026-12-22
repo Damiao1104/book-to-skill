@@ -1,0 +1,59 @@
+# Dois clientes nao privilegiados para testar a NetworkPolicy (capitulo 2.5).
+# "autorizado" tem o label acesso=saude; "nao-autorizado" nao tem.
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cliente-autorizado
+  namespace: livro-m2
+  labels:
+    acesso: saude
+spec:
+  automountServiceAccountToken: false
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: cliente
+      image: livro-m2:local
+      imagePullPolicy: Never
+      command: ["sleep", "3600"]
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop: [ALL]
+      resources:
+        limits:
+          cpu: 100m
+          memory: 64Mi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cliente-nao-autorizado
+  namespace: livro-m2
+spec:
+  automountServiceAccountToken: false
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: cliente
+      image: livro-m2:local
+      imagePullPolicy: Never
+      command: ["sleep", "3600"]
+      securityContext:
+        allowPrivilegeEscalation: false
+        readOnlyRootFilesystem: true
+        capabilities:
+          drop: [ALL]
+      resources:
+        limits:
+          cpu: 100m
+          memory: 64Mi

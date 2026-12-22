@@ -1,0 +1,21 @@
+{
+  "schema": "registro-riscos-v1",
+  "riscos": [
+    {
+      "id": "R-01",
+      "descricao": "Mudanca implantada sem revisao independente",
+      "causa": "Autoaprovacao permitida em situacoes urgentes",
+      "consequencia": "Defeito ou codigo malicioso chega a producao",
+      "probabilidade": "media",
+      "impacto": "alto",
+      "dono": "gerente-plataforma",
+      "tratamento": "mitigar",
+      "acoes": [
+        {"acao": "Exigir segundo revisor na protecao de branch", "responsavel": "dev-ana",
+         "prazo": "2026-12-15", "criterio_encerramento": "Configuracao exportada e testada"}
+      ],
+      "evidencias": ["relatorio.json M02"],
+      "revisado_em": "2026-10-22"
+    }
+  ]
+}

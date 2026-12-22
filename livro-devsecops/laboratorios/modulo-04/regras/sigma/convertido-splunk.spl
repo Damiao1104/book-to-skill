@@ -1,0 +1,15 @@
+| multisearch
+[ search event.kind="authentication_failure"
+
+| bin _time span=5m
+| stats count as event_count by _time service subject source_ip
+
+| search event_count >= 5 | eval event_type="livro_falhas_repetidas" ]
+[ search event.kind="authentication_success" | eval event_type="livro_sucesso_autenticacao" ]
+
+| eval _sigma_event_time=_time
+| bin _time span=5m
+| stats dc(event_type) as event_type_count min(eval(if(event_type="livro_falhas_repetidas",_sigma_event_time,null()))) as first_livro_falhas_repetidas min(eval(if(event_type="livro_sucesso_autenticacao",_sigma_event_time,null()))) as first_livro_sucesso_autenticacao by _time service subject source_ip
+
+| search event_type_count >= 2
+| where first_livro_falhas_repetidas < first_livro_sucesso_autenticacao

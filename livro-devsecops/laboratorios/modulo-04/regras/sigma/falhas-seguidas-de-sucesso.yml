@@ -1,0 +1,20 @@
+title: Falhas repetidas seguidas de sucesso
+id: 7c1f0b5e-2a64-4d0b-9a51-3f3b8f2a1c04
+status: experimental
+description: >
+  Ordem temporal: o episodio de falhas repetidas e depois um sucesso da
+  mesma chave dentro de 5 minutos. Equivale ao P1 didatico do replay.
+  A proximidade no tempo nao prova que o mesmo agente fez as duas coisas.
+correlation:
+  type: temporal_ordered
+  rules:
+    - livro_falhas_repetidas
+    - livro_sucesso_autenticacao
+  group-by:
+    - service
+    - subject
+    - source_ip
+  timespan: 5m
+falsepositives:
+  - Usuario legitimo que errou a senha e depois acertou
+level: high
