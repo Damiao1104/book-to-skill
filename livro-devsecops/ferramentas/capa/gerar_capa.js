@@ -24,17 +24,30 @@ const fontes = `
 @font-face{font-family:SSerif;src:url(${fonte('SourceSerif4-400.ttf')});font-weight:400}
 @font-face{font-family:JMono;src:url(${fonte('JetBrainsMono-400.ttf')});font-weight:400}`;
 
-// Motivo gráfico: o pipeline como trilha de estágios, cada um com um ponto de verificação.
+// Motivo gráfico (v2): escudo com verificação sobre o pipeline, cada estágio com seu ponto de verificação.
+function escudo() {
+  return `<svg viewBox="0 0 600 680" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gE" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f5585" stop-opacity=".55"/><stop offset="1" stop-color="#0d2238" stop-opacity=".15"/></linearGradient>
+    <filter id="brilho" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <path d="M300 30 L540 115 V330 C540 480 440 590 300 650 C160 590 60 480 60 330 V115 Z" fill="none" stroke="#3d7fb8" stroke-width="22" opacity=".45" filter="url(#brilho)"/>
+  <path d="M300 30 L540 115 V330 C540 480 440 590 300 650 C160 590 60 480 60 330 V115 Z" fill="url(#gE)" stroke="#7fb3d9" stroke-width="9"/>
+  <path d="M300 92 L486 158 V332 C486 450 408 536 300 584 C192 536 114 450 114 332 V158 Z" fill="none" stroke="#2f5d86" stroke-width="3"/>
+  <path d="M200 340 l70 78 l140 -160" fill="none" stroke="#e07a35" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+}
 function motivo(larg) {
   const est = ['código', 'build', 'artefato', 'implantação', 'execução', 'IA'];
   const passo = larg / (est.length - 1);
-  let s = `<svg viewBox="-40 -60 ${larg + 80} 160" xmlns="http://www.w3.org/2000/svg">`;
-  s += `<line x1="0" y1="20" x2="${larg}" y2="20" stroke="#2f5d86" stroke-width="3"/>`;
+  let s = `<svg viewBox="-70 -40 ${larg + 140} 140" xmlns="http://www.w3.org/2000/svg">`;
+  s += `<line x1="0" y1="20" x2="${larg}" y2="20" stroke="#3d6f9c" stroke-width="5"/>`;
   est.forEach((e, i) => {
-    const x = i * passo;
-    s += `<circle cx="${x}" cy="20" r="15" fill="#0d2238" stroke="${i === est.length - 1 ? '#e07a35' : '#7fb3d9'}" stroke-width="3"/>`;
-    s += `<path d="M${x - 6} 20 l4 5 l9 -10" fill="none" stroke="${i === est.length - 1 ? '#e07a35' : '#7fb3d9'}" stroke-width="3"/>`;
-    s += `<text x="${x}" y="68" fill="#9fb8cf" font-family="JMono" font-size="22" text-anchor="middle">${e}</text>`;
+    const x = i * passo, cor = i === est.length - 1 ? '#e07a35' : '#7fb3d9';
+    s += `<circle cx="${x}" cy="20" r="24" fill="#0d2238" stroke="${cor}" stroke-width="5"/>`;
+    s += `<path d="M${x - 10} 20 l7 8 l14 -16" fill="none" stroke="${cor}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+    s += `<text x="${x}" y="88" fill="#b9cde0" font-family="JMono" font-size="31" text-anchor="middle">${e}</text>`;
   });
   return s + '</svg>';
 }
@@ -45,8 +58,9 @@ const frente = (escala) => `
   <h1>DevSecOps<br>em Profundidade</h1>
   <div class="barra"></div>
   <p class="sub">Do pipeline seguro à IA confiável: proteja e comprove a segurança do seu software</p>
-  <div class="motivo">${motivo(900)}</div>
-  <p class="selo">Sete módulos · laboratórios executáveis · registro de validação</p>
+  <div class="escudo">${escudo()}</div>
+  <div class="motivo">${motivo(1000)}</div>
+  <div class="selo"><span>COM LABORATÓRIOS PRÁTICOS</span> sete módulos · código executável</div>
   <div class="autor">Damião dos Santos</div>
 </div>`;
 
@@ -56,12 +70,15 @@ body{background:#0d2238;color:#fff}
 .frente{position:relative;width:100%;height:100%;padding:9% 10% 8%;
   background:radial-gradient(120% 70% at 85% 10%,#1d4a72 0%,#0d2238 55%,#081626 100%);display:flex;flex-direction:column}
 .topo{font:600 1.05em Inter;letter-spacing:.22em;color:#e07a35}
-h1{font:800 6.2em/1.02 Inter;letter-spacing:-.02em;margin-top:1.1em;color:#fff}
+h1{font:800 6.2em/1.02 Inter;letter-spacing:-.02em;margin-top:.9em;color:#fff}
 .barra{width:22%;height:.32em;background:#e07a35;margin:1.2em 0 1.1em}
-.sub{font:400 1.75em/1.35 SSerif;color:#d6e3ee;max-width:88%}
-.motivo{margin-top:auto;margin-bottom:1.2em;opacity:.95}
+.sub{font:400 2.25em/1.3 SSerif;color:#e6eef6;max-width:96%}
+.escudo{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:1.4em 0 .6em}
+.escudo svg{height:100%;max-height:27em;display:block}
+.motivo{margin-bottom:1.6em}
 .motivo svg{width:100%;display:block}
-.selo{font:400 1.05em JMono;color:#9fb8cf;margin-bottom:2.2em}
+.selo{font:400 1.15em JMono;color:#b9cde0;margin-bottom:2em;display:flex;align-items:center;gap:1em}
+.selo span{font:800 1em Inter;letter-spacing:.08em;color:#0d2238;background:#e07a35;padding:.45em .8em;border-radius:.3em}
 .autor{font:600 2em Inter;color:#fff;border-top:1px solid #2f5d86;padding-top:.8em}
 `;
 
