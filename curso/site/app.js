@@ -186,7 +186,8 @@ addEventListener('keydown',e=>{
     else if('abcd'.includes(k)&&k.length===1)responde('abcd'.indexOf(k));
   }
 });
-$('sub').textContent=`${D.reduce((a,x)=>a+x.slides.length,0)} slides narrados, um jogo por disciplina, resumo e ${Q.length} questões comentadas.`;
+const tot=Object.values(AUD).reduce((a,x)=>a+x.fim,0)/60,hora=tot?` em ${Math.floor(tot/60)}h${String(Math.round(tot%60)).padStart(2,'0')}`:'';
+$('sub').textContent=`${D.reduce((a,x)=>a+x.slides.length,0)} slides narrados${hora}, um jogo por disciplina, resumo e ${Q.length} questões comentadas.`;
 /* usado por gravar_videos.py */
 window.cena=(d,ns,nf)=>{document.body.classList.add('gravar');if(st.d!==d||!$('corpo').firstChild)abre(d);s=ns;f=nf;desenha()};
 const mm=/^#aula-(\d+)$/.exec(location.hash);if(mm&&D[mm[1]-1])st.d=+mm[1];

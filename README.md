@@ -351,8 +351,20 @@ Abra o `index.html` no navegador. Cada disciplina tem slides narrados, figura,
 jogo e texto; há ainda resumo, treino com questões comentadas e a lista do que
 você errou. As figuras, os jogos e as questões ficam em `curso/site/`.
 
+Sem mais nada, a narração usa a voz do navegador. Para gravar a voz no próprio
+site e gerar um vídeo por disciplina (voz e instalação explicadas em
+`curso/gravar.py`; precisa de ffmpeg e, para os vídeos, de Node com Playwright):
+
+```bash
+python3 curso/gravar.py --voz pt_BR-faber-medium.onnx --saida site-curso
+python3 curso/gerar_site.py
+node curso/gravar_videos.js site-curso videos
+```
+
 ### Em mapa do MindManager
 
+> Atenção: há relato de que os mapas gerados não abrem no MindManager. O
+> professor consegue lê-los, mas a causa ainda não foi investigada.
 
 A pasta [`curso/`](curso/) tem um curso pronto a narrar: cada tópico do programa
 é um nó e a explicação vai na nota, que o professor lê em voz alta. Cada
