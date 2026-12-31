@@ -70,6 +70,16 @@
 - Casos práticos em ambientes com alta exigência de confiabilidade
   Em pagamentos ou saúde, o agente investiga e prepara, e a pessoa autoriza. Registre tudo para auditoria. E planeje para a própria IA estar fora do ar durante o incidente: o runbook manual precisa continuar funcionando.
 
+## Da última milha à infraestrutura como código
+- A última milha
+  É o trecho entre o código pronto e o código em produção: integração, homologação, migração de dados, ensaio de deploy. Se a IA acelera só a escrita, a fila cresce aqui. Meça esse trecho antes de comemorar a velocidade.
+- Provisionar, configurar e fazer deploy
+  São três coisas diferentes. Provisionar é criar a máquina ou o serviço. Configurar é deixá-lo no estado desejado. Deploy é colocar nele uma versão da aplicação. Pergunte à IA sobre uma de cada vez.
+- Infraestrutura como código com IA
+  O servidor passa a ser descrito em arquivos versionados, revisados e testados, e pode ser recriado. A IA escreve bem esses arquivos. Antes de aplicar, leia o plano de mudanças e procure o que será destruído.
+- Alertas que pedem ação
+  Um bom alerta exige que alguém faça algo agora e diz por onde começar. O resto vai para um painel. Alerta que todos ignoram esconde o verdadeiro, e resumir com IA um excesso de alertas não corrige o excesso.
+
 ## Prática e revisão
 - Exercício: simule um incidente
   Em um ambiente de teste, publique uma versão com erro. Use a IA para montar a linha do tempo, propor a mitigação e rascunhar o postmortem. Depois marque cada afirmação do rascunho como comprovada ou suposta.

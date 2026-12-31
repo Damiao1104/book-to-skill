@@ -36,6 +36,22 @@
 - Verificação de vulnerabilidades
   Combine analisadores estáticos e verificação de dependências com a revisão por IA, que entende melhor a lógica de autorização. Confira também se os pacotes sugeridos existem, porque nomes inventados podem ser registrados por atacantes.
 
+## TDD como guia para a IA
+- Vermelho, verde, refatorar
+  Escreva um teste que falha, faça o código mais simples que o deixa passar e depois melhore a estrutura. Com IA, o teste que falha é a sua especificação: ele diz ao agente quando parar.
+- Passos de bebê
+  Quanto menor o passo, mais fácil achar o que quebrou. Peça um comportamento por vez, rode os testes e só então siga. Um pedido grande gera uma mudança que ninguém revisa direito. Em trecho fácil e conhecido, o passo pode crescer.
+- O teste difícil é um aviso sobre o design
+  Se o teste precisa de muitos objetos simulados, a classe depende de coisas demais. Se precisa de muitos cenários, ela faz coisas demais. Antes de pedir à IA um teste mais esperto, melhore o código.
+
+## Segurança ao usar agentes de código
+- Por que o agente de código é um alvo
+  Ele lê arquivos, executa comandos e fala com servidores externos. Um arquivo de leitura, um comentário ou até uma imagem do repositório podem trazer instruções escondidas. Trate repositório desconhecido como entrada não confiável.
+- Cansaço de aprovação
+  Depois de dezenas de confirmações, a pessoa aprova sem ler. A saída não é desligar a confirmação, e sim liberar o que é seguro e repetido, para que a pergunta apareça só quando importa.
+- Onde rodar sem confirmações
+  Só em ambiente isolado e descartável, sem dados reais, sem credenciais e com rede limitada. Na sua máquina, mantenha as permissões por projeto, negue o que for perigoso e atualize a ferramenta.
+
 ## Prática e revisão
 - Exercício: uma correção guiada
   Pegue um defeito real. Escreva o arquivo de contexto do projeto, peça hipóteses, crie um teste que falha, corrija e confirme que o teste passa. No fim, transforme o que você precisou repetir em uma regra.

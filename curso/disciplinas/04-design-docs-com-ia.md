@@ -86,6 +86,16 @@
 - Manutenção e atualização de documentações com IA
   A cada pull request, um agente pode verificar quais documentos a mudança afeta e propor a atualização. Assim o documento muda junto com o código.
 
+## Requisitos que a IA consegue seguir
+- Por que a ambiguidade custa mais agora
+  O código não aceita ambiguidade: se o requisito deixa uma dúvida, alguém decide por você. Antes era o desenvolvedor, que podia perguntar. Agora pode ser um agente, que costuma escolher e seguir em frente.
+- Critérios de um bom requisito
+  A engenharia de requisitos pede que ele seja correto, completo, claro, consistente, modificável, priorizado, verificável e rastreável. Se só puder conferir um, confira o verificável: como você provaria que foi atendido?
+- Glossário do projeto
+  A mesma palavra muda de sentido entre áreas. Cliente pode ser quem paga ou quem usa. Um glossário curto no repositório resolve isso para o time e para a IA, que passa a dar às coisas o nome certo no código.
+- Quanto detalhe escrever
+  Depende do risco. Time interno, próximo e que conhece o negócio precisa de menos. Fornecedor externo, equipe dispersa ou regra crítica pedem mais. Para um agente, trate como alguém competente que chegou hoje.
+
 ## Prática e revisão
 - Exercício: do problema ao ADR
   Escolha uma feature real. Escreva um PRD de uma página com critérios de aceite, um FDD com um diagrama de sequência em Mermaid e um ADR para a decisão mais difícil de reverter. Entregue os três a um agente e anote o que ele ainda precisou perguntar.

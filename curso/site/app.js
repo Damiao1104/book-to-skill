@@ -99,6 +99,10 @@ function pintaLista(){
     return `<li><button data-d="${n}" aria-current="${n===st.d}"><b style="background:${cor(n)}">${n}</b><span>${esc(x.titulo)}<i role="img" aria-label="${p}% visto"><u style="width:${p}%"></u></i></span></button></li>`}).join('');
 }
 $('lista').onclick=e=>{const b=e.target.closest('[data-d]');if(b){abre(+b.dataset.d);location.hash='aula-'+b.dataset.d}};
+function acervo(n){
+  const l=CURSO.acervo?.[n];
+  return l?`<div class="cabec"><h2>Do seu acervo</h2></div><ul class="acervo">${l.map(([t,p,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a><span>${esc(p)}</span></li>`).join('')}</ul>`:'';
+}
 function abre(n){
   if(tocando)para();st.d=n;s=Math.min(st.pos[n]||0,slides().length-1);f=-2;salva();desenha();pintaLista();aviso();
   const x=D[n-1];
@@ -107,7 +111,7 @@ function abre(n){
   <p class="tip">${x.dica}</p>
   <div class="cabec"><h2>Jogo: ${esc(x.jogo.t)}</h2><span id="gs" class="small" aria-live="polite"></span></div><div class="game" id="game"></div>
   <div class="cabec"><h2>Texto da aula</h2><button class="b pri" id="treinar">Treinar esta disciplina</button></div>
-  <div class="texto" style="--cor:${cor(n)}">${x.secoes.map(c=>`<div class="sec">${c.t.map((t,i)=>`<div class="t">${i?'':`<h3>${esc(c.h)}</h3>`}<h4>${esc(t[0])}</h4><p>${esc(t[1])}</p></div>`).join('')}</div>`).join('')}</div>`;
+  <div class="texto" style="--cor:${cor(n)}">${x.secoes.map(c=>`<div class="sec">${c.t.map((t,i)=>`<div class="t">${i?'':`<h3>${esc(c.h)}</h3>`}<h4>${esc(t[0])}</h4><p>${esc(t[1])}</p></div>`).join('')}</div>`).join('')}</div>${acervo(n)}`;
   jogo(x.jogo);
   $('treinar').onclick=()=>{$('fDis').value=n;$('fSit').value='';$('fTipo').value='';filtra();location.hash='treino'};
 }

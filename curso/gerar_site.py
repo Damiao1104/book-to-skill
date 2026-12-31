@@ -8,6 +8,9 @@
 O texto vem de curso/disciplinas/; figuras, jogos e questoes, de curso/site/.
 Se PASTA/audio/tempos.json existir (ver curso/gravar.py), usa a voz gravada;
 sem ele, o site fala com a voz em portugues do navegador.
+Se PASTA/acervo.json existir ({"5": [["Titulo", "por que ler", "https://..."]]}),
+cada disciplina mostra a lista em "Do seu acervo". O ficheiro e pessoal: nao vai
+para o repositorio.
 """
 
 from __future__ import annotations
@@ -77,6 +80,10 @@ def gerar(saida: str) -> dict:
     if os.path.exists(tempos):
         with open(tempos, encoding="utf-8") as f:
             curso["audio"] = json.load(f)
+    acervo = os.path.join(saida, "acervo.json")
+    if os.path.exists(acervo):
+        with open(acervo, encoding="utf-8") as f:
+            curso["acervo"] = json.load(f)
     os.makedirs(saida, exist_ok=True)
     for nome in ("index.html", "app.js", "figuras.js"):
         shutil.copy(os.path.join(AQUI, "site", nome), os.path.join(saida, nome))

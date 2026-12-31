@@ -361,6 +361,17 @@ python3 curso/gerar_site.py
 node curso/gravar_videos.js site-curso videos
 ```
 
+Mudou só alguns textos? `gravar.py --disciplinas 5 9` regrava essas e mantém as
+outras; `gravar_videos.js site-curso videos 5` refaz um vídeo.
+
+Para mostrar em cada aula uma lista de materiais seus ("Do seu acervo"), crie
+`site-curso/acervo.json` e gere o site de novo. O arquivo é pessoal e fica fora
+do repositório:
+
+```json
+{"5": [["Título", "por que ler", "https://..."]]}
+```
+
 ### Em mapa do MindManager
 
 > Atenção: há relato de que os mapas gerados não abrem no MindManager. O

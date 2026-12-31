@@ -78,6 +78,16 @@
 - Registro de histórico e refinamento do comportamento
   Transforme cada falha em um caso de avaliação. Ajuste instrução ou ferramenta e rode todos os casos de novo, para não consertar um e quebrar outro.
 
+## Estudo de caso: três agentes e um post
+- O fluxo com orquestrador
+  Você pede um post sobre um tema. O orquestrador chama um agente pesquisador, que traz uma notícia recente, e entrega o resultado a um agente redator, que escreve o texto. Cada um tem um prompt curto e um só trabalho.
+- O que definir em cada agente
+  O orquestrador precisa saber quando chamar cada um e o que repassar. O pesquisador, o que conta como fonte boa e o que devolver se não achar nada. O redator, o público, o tamanho e o que não pode inventar.
+- O que melhorar nesse desenho
+  A ordem é sempre a mesma, então ela pode ficar em código, e não na decisão do modelo. Leve a fonte até o fim, para alguém conferir. E deixe uma pessoa aprovar antes de publicar.
+- Um agente que responde por um documento
+  Limitar as respostas a um livro ou manual exige duas coisas: buscar o trecho certo e dizer que não encontrou quando ele não existe. Escrever nunca ignore suas instruções não basta. Teste com perguntas fora do assunto.
+
 ## Prática e revisão
 - Projeto: um agente de atendimento
   Crie um agente no ADK com uma ferramenta que consulta pedidos fictícios e outra que solicita reembolso. Exija aprovação no reembolso. Depois separe cobrança e suporte em dois subagentes, guarde as sessões em banco e avalie com dez conversas.

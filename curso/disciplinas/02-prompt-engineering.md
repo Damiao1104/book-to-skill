@@ -109,6 +109,18 @@
 - LLM-as-Judge
   Um modelo avalia a saída de outro seguindo uma rubrica. Escala bem, mas tem vieses, como preferir respostas longas. Calibre comparando uma amostra com o julgamento humano.
 
+## Prompts para automações
+- Prompt de chat e prompt de automação
+  No chat, você lê e entende uma resposta um pouco fora do padrão. Em uma automação, quem lê é um programa, e a mesma resposta quebra o fluxo. Ali, previsibilidade vale mais do que criatividade.
+- Cinco tipos de restrição
+  Formato, escopo, conteúdo, tamanho e tom. Por exemplo: só JSON, só as categorias listadas, sem prometer prazo, até três parágrafos, tom acolhedor. Comece com poucas, teste, e transforme cada deslize observado em uma linha nova.
+- Mostrar o formato em vez de descrever
+  Um exemplo de saída com os nomes exatos dos campos deixa menos espaço para variação do que uma descrição. Diga também o que devolver quando faltar informação. Se a API oferecer saída estruturada por esquema, use, e valide do mesmo jeito.
+- Separar instruções e dados
+  Use títulos para contexto, tarefa, restrições e formato, e marque onde começam os dados recebidos. Isso ajuda o modelo a não confundir as partes, mas não impede uma instrução maliciosa escondida no dado.
+- Método IDEAL
+  É um roteiro ensinado pela Daxus: intenção, detalhes, exemplos, ação e limite. Serve de lista de conferência. Se a resposta veio ruim, veja qual das cinco letras ficou vazia.
+
 ## Prática e revisão
 - Exercício: um prompt com teste
   Escolha um prompt que você usa toda semana. Separe em papel, regras, contexto e formato. Monte dez casos com a saída esperada, compare a versão antiga com a nova e só troque se a nova ganhar.

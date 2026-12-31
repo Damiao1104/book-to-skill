@@ -38,6 +38,16 @@
 - Composição de agentes de frameworks diferentes
   Um agente em ADK pode delegar para outro em LangGraph, desde que os dois falem A2A. É útil entre times e empresas. Dentro do mesmo sistema, uma chamada de função costuma ser mais simples.
 
+## Conectar com segurança
+- Cada servidor é uma porta a mais
+  Um servidor MCP devolve texto que o modelo lê, e esse texto pode trazer instruções escondidas. Instale apenas os de origem conhecida, fixe a versão e leia as descrições das ferramentas antes de ativar.
+- Valide o que chega, de onde vier
+  A regra clássica da segurança na web vale aqui: todo dado de entrada é suspeito, mesmo o que vem do seu próprio servidor. Confira tipo, tamanho e valores permitidos nos dois lados da chamada.
+- Separe leitura e escrita
+  Comece com ferramentas de leitura. As que alteram algo ficam em outro grupo, com credencial própria e aprovação. Quem lê conteúdo externo não deveria ter, na mesma sessão, dados sigilosos e um canal para enviá-los.
+- MCP, API ou automação visual?
+  Se um programa chama sempre a mesma coisa, use a API. Se são etapas fixas entre serviços, uma ferramenta como o N8N resolve. MCP compensa quando o modelo precisa escolher, em tempo real, qual ferramenta usar.
+
 ## Prática e revisão
 - Exercício: seu servidor MCP
   Crie um servidor que busca em uma pasta de documentos em Markdown, com uma tool de busca e um resource por arquivo. Empacote em Docker, monte a pasta somente para leitura e confirme que ele não acessa nada fora dela.

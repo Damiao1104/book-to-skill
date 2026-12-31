@@ -46,6 +46,18 @@
 - Considerações finais: como aplicar o que aprendeu em sua jornada
   Escolha um projeto real e aplique nele uma ideia de cada disciplina. Conte a alguém o que vai fazer e até quando. O curso termina, mas a área muda todo mês: reserve um tempo fixo para continuar aprendendo.
 
+## Testar ideias e organizar o time
+- Construir, medir, aprender
+  É o ciclo central da startup enxuta, de Eric Ries. Você transforma a ideia em algo pequeno, mede a reação das pessoas e decide o próximo passo. O que conta é a velocidade da volta inteira, e não a de construir.
+- MVP: o mínimo para aprender
+  O produto mínimo viável é o menor experimento que testa a sua suposição mais arriscada. Pode ser uma página, uma planilha ou um atendimento manual. Com IA ficou fácil construir demais, então escreva antes o que quer descobrir.
+- Métricas de vaidade
+  São números que sobem e não ajudam a decidir, como o total de cadastros. Prefira os que mostram comportamento: quantos voltaram, quantos pagaram, por grupo de entrada. Pergunte o que você faria diferente se o número mudasse.
+- Pivotar ou perseverar
+  Pivotar é mudar a estratégia sem abandonar o que se aprendeu. Marque a data da decisão e o critério antes do teste. Decidir depois de ver o resultado abre espaço para se convencer do que você já queria.
+- Por que times pequenos andam mais rápido
+  Os canais de comunicação crescem depressa: cinco pessoas têm dez, e dez pessoas têm quarenta e cinco. O Scrum sugere cerca de sete pessoas. Colocar mais gente em um projeto atrasado costuma atrasá-lo ainda mais.
+
 ## Prática e revisão
 - Exercício: sua mensagem em três frases
   Escreva que problema você resolve, para quem, e uma prova concreta. Leia em voz alta para alguém de fora da área e reescreva até a pessoa conseguir repetir com as próprias palavras.

@@ -28,7 +28,7 @@ FALA = {
     "RAG": "régui", "SRE": "ésse érre é", "SLO": "ésse éle ó", "SLI": "ésse éle í", "LRU": "éle érre u",
     "LLMs": "éle éle emes", "PRDs": "pê érre dês", "PRs": "pê érres", "RFCs": "érre éfe cês", "APIs": "a pê ís",
     "SDKs": "ésse dê cás", "MCPs": "eme cê pês", "IDEs": "i dê és", "FIFO": "fifo", "OWASP": "ouáspi",
-    "YAML": "iâmel", "prompt.yaml": "prompt ponto iâmel", "SAST": "sást", "DAST": "dást", "LGPD": "éle gê pê dê",
+    "YAML": "iâmel", "prompt.yaml": "prompt ponto iâmel", "TDD": "tê dê dê", "MVP": "eme vê pê", "JSON": "djêison", "Scrum": "iscrâm", "N8N": "ene oito ene", "API": "a pê í", "Eric": "érric", "Ries": "ríis", "SAST": "sást", "DAST": "dást", "LGPD": "éle gê pê dê",
     "LLaMA": "lhama", "AI": "êi ái", "GenAI": "djen êi ái", "OpenAI": "oupen êi ái", "OpenAPI": "oupen a pê í",
     "CrewAI": "cru êi ái", "LiteLLM": "láite éle éle eme", "HyDE": "ráide", "ITER-RETGEN": "íter rétjen",
     "TypeORM": "táipe ó érre eme", "Query2Doc": "cuéri tu dóc", "E2E": "ponta a ponta", "UI": "u í",
@@ -87,13 +87,20 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description="Grava a narracao do site.")
     p.add_argument("--voz", required=True)
     p.add_argument("--saida", default="site-curso")
+    p.add_argument("--disciplinas", type=int, nargs="*", help="regrava so estas e mantem as outras")
     a = p.parse_args()
     pasta = os.path.join(a.saida, "audio")
     os.makedirs(pasta, exist_ok=True)
     voz = PiperVoice.load(a.voz)
-    ds = montar()["disciplinas"]
+    ds = dict(enumerate(montar()["disciplinas"], 1))
+    arquivo, tempos = os.path.join(pasta, "tempos.json"), {}
+    if a.disciplinas:
+        with open(arquivo, encoding="utf-8") as f:
+            tempos = json.load(f)
+    quais = a.disciplinas or list(ds)
     with ThreadPoolExecutor(2) as fila:
-        feitos = list(fila.map(lambda par: gravar(par[1], par[0], voz, pasta), enumerate(ds, 1)))
-    with open(os.path.join(pasta, "tempos.json"), "w", encoding="utf-8") as f:
-        json.dump({n: t for n, t in enumerate(feitos, 1)}, f)
-    print(f"{sum(t['fim'] for t in feitos) / 60:.0f} minutos")
+        feitos = fila.map(lambda n: gravar(ds[n], n, voz, pasta), quais)
+        tempos.update((str(n), t) for n, t in zip(quais, feitos))
+    with open(arquivo, "w", encoding="utf-8") as f:
+        json.dump(tempos, f)
+    print(f"{sum(t['fim'] for t in tempos.values()) / 60:.0f} minutos")

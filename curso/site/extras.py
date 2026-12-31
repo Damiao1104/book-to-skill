@@ -51,7 +51,8 @@ EXTRAS = {
  "Cache de prompt exige <b>começo idêntico</b>: estável no início, variável no fim.",
  "System prompt <b>não é cofre</b>: nada de segredos ali.",
  "<b>Precision</b>: dos apontados, quantos estavam certos. <b>Recall</b>: dos certos, quantos foram achados.",
- "HyDE busca pelo embedding de um <b>documento hipotético</b>; Query2Doc o <b>junta à consulta</b>."],
+ "HyDE busca pelo embedding de um <b>documento hipotético</b>; Query2Doc o <b>junta à consulta</b>.",
+ "Em automação, <b>mostre</b> o formato com um exemplo e diga o que devolver quando faltar dado."],
 "questoes": [
  ("e","Colocar a data e a hora no topo do prompt ajuda a aproveitar o prompt caching.","O cache depende de um começo idêntico. Uma data no topo muda o início a cada chamada."),
  ("e","Role prompting acrescenta ao modelo conhecimento que ele não tinha.","O papel orienta foco, vocabulário e tom. Não dá conhecimento novo."),
@@ -62,6 +63,8 @@ EXTRAS = {
  (["Precision baixa e recall alto","Precision alta e recall baixo","Precision e recall altos","Só o F1 está alto"],"Um detector encontra todas as falhas, mas dispara muitos alarmes falsos. Como estão as métricas?","Ele acha tudo, logo o recall é alto. Muitos apontamentos estão errados, logo a precision é baixa."),
  (["Tree of Thought","Skeleton of Thought","Zero-shot","Role prompting"],"Qual técnica explora vários caminhos, avalia e descarta os ruins?","Skeleton of Thought gera o esqueleto da resposta e expande os pontos em paralelo."),
  (["Alternar a ordem das respostas","Mostrar sempre a mais longa primeiro","Usar só uma resposta","Pedir nota de zero a mil"],"Em uma avaliação pairwise, o que reduz o viés de posição?","A posição influencia o julgamento, então a ordem deve variar."),
+ ("c", "Em uma automação, mostrar um exemplo da saída costuma deixar menos margem de variação do que apenas descrever o formato.", "O modelo copia a estrutura e os nomes de campo. Mesmo assim, valide a saída."),
+ (["Escopo", "Tom", "Tamanho", "Formato"], "\"Use apenas as categorias listadas e não crie novas.\" Que tipo de restrição é essa?", "Escopo diz o que está dentro e fora da tarefa."),
 ]},
 3: {
 "legenda": "O modelo é uma dependência externa, lenta e falível. O gateway concentra chaves, limites e o plano B.",
@@ -105,7 +108,8 @@ EXTRAS = {
  "ADR aceito <b>não se reescreve</b>: cria-se outro que o substitui.",
  "C4: <b>Contexto, Containers, Componentes, Código</b>. Os dois primeiros resolvem a maioria dos casos.",
  "Mermaid é <b>texto</b>: a IA gera e o Git versiona. Sempre renderize para validar.",
- "Documento desatualizado é <b>pior</b> do que nenhum."],
+ "Documento desatualizado é <b>pior</b> do que nenhum.",
+ "Requisito bom é <b>verificável</b>: dá para provar que foi atendido."],
 "questoes": [
  ("e","Quando uma decisão muda, o correto é editar o ADR antigo para refletir a nova decisão.","Marca-se o antigo como substituído e cria-se outro, com ligação entre os dois."),
  ("c","Uma RFC aprovada costuma dar origem a um ou mais ADRs.","A RFC discute antes; o ADR registra o que se decidiu."),
@@ -116,6 +120,7 @@ EXTRAS = {
  (["Exportar o relatório mensal em CSV, até dez mil linhas, em menos de cinco segundos, só para administradores","Exportar relatórios de forma rápida","Melhorar a experiência de exportação","Ter exportação moderna e intuitiva"],"Qual requisito já pode ser construído e testado?","Só ele traz formato, volume, tempo e permissão verificáveis."),
  (["Sequence","ER","State","Class"],"Qual diagrama Mermaid mostra a troca de mensagens entre serviços?","ER é para dados, State para ciclo de vida e Class para tipos."),
  (["As consequências, inclusive as ruins","O código completo da solução","A lista de presença da reunião","O cronograma do projeto"],"Além de título, status, contexto e decisão, o que o ADR clássico registra?","Esconder a consequência ruim tira do documento o que mais ajuda depois."),
+ ("c", "Um glossário no repositório ajuda também a IA, que passa a usar no código os termos do negócio.", "A mesma palavra pode ter sentidos diferentes entre áreas."),
 ]},
 5: {
 "legenda": "O ciclo do dia a dia. A verificação é o que separa velocidade de retrabalho.",
@@ -132,7 +137,9 @@ EXTRAS = {
  "<b>Rules</b> você escreve e versiona; <b>memories</b> a ferramenta guarda entre sessões.",
  "Teste nasce do <b>requisito</b>, não do código.",
  "No debugging, peça <b>hipóteses</b> antes da correção, e exija a causa.",
- "Confira se o <b>pacote sugerido existe</b>: nomes inventados podem ser registrados por atacantes."],
+ "Confira se o <b>pacote sugerido existe</b>: nomes inventados podem ser registrados por atacantes.",
+ "TDD: <b>vermelho, verde, refatorar</b>. O teste que falha diz ao agente quando parar.",
+ "Agente sem confirmações, só em ambiente <b>isolado e descartável</b>."],
 "questoes": [
  ("e","Pedir testes com base apenas no código garante que os defeitos serão encontrados.","O teste passa a descrever o que o código faz, inclusive o erro."),
  ("c","Pacotes sugeridos pela IA podem não existir, e um atacante pode registrar esse nome.","Por isso se verifica existência, dono e histórico antes de instalar."),
@@ -143,6 +150,8 @@ EXTRAS = {
  (["Definir arquitetura e padrões antes de gerar código","Deixar a IA escolher tudo","Pedir que copie um padrão que ainda não existe","Começar pelos testes de carga"],"Em um projeto novo, qual é o principal cuidado?","Sem direção, a IA decide tudo por você. No projeto existente, o risco é o contrário: ignorar o que já há."),
  (["Quando o mesmo erro se repete","Antes de escrever qualquer código","Uma por arquivo do projeto","Sempre que o modelo acertar"],"Quando criar uma rule?","Regras demais ocupam contexto e perdem força."),
  (["Curto, dizendo como rodar e testar e apontando para os detalhes","Com toda a documentação colada","Com as senhas do ambiente","Vazio, para economizar tokens"],"Como deve ser o arquivo de entrada de contexto do repositório?","O agente lê o resto quando precisar."),
+ (["A classe depende de coisas demais", "A linguagem é lenta", "Faltam comentários", "O teste deveria ser apagado"], "Um teste exige simular oito objetos. O que isso costuma indicar?", "O teste difícil é um aviso sobre o design: o acoplamento está alto."),
+ ("e", "Para evitar o cansaço de aprovação, o melhor é desligar todas as confirmações do agente na sua máquina.", "Libere só o que é seguro e repetido. Sem confirmações, apenas em ambiente isolado e descartável."),
 ]},
 6: {
 "legenda": "Cada camada contém a anterior: o que você pede, o que o modelo vê e o sistema em que ele trabalha.",
@@ -212,7 +221,8 @@ EXTRAS = {
  "LangGraph é <b>grafo com estado</b>; CrewAI, <b>papéis</b>; ADK, <b>hierarquia</b> de agentes.",
  "Runtime do ADK: a <b>sessão</b> guarda, o <b>app</b> reúne, o <b>runner</b> executa.",
  "Output schema garante o <b>formato</b>, não a verdade do conteúdo.",
- "Cada falha vira um <b>caso de avaliação</b>."],
+ "Cada falha vira um <b>caso de avaliação</b>.",
+ "Ordem sempre igual? Deixe em <b>código</b>. O modelo decide só o que varia."],
 "questoes": [
  ("e","Em uma chamada de ferramenta, é o modelo que executa a função.","O modelo devolve nome e argumentos. Quem valida e executa é a aplicação."),
  ("c","Quando os passos são conhecidos e fixos, um fluxo em código costuma ser melhor do que um agente.","É mais barato, rápido e testável."),
@@ -223,6 +233,7 @@ EXTRAS = {
  (["Runner","Sessão","App","Tool"],"No runtime do ADK, quem recebe a mensagem, executa o agente e grava os eventos?","A sessão guarda os eventos e o estado; o app reúne o agente e as configurações."),
  (["LangGraph","CrewAI","ADK Web","Hugging Face"],"O fluxo tem desvios, pausas e retomada. Qual ferramenta combina mais?","Ele modela o fluxo como um grafo com estado. CrewAI combina com equipes de papéis claros."),
  (["Mostrar a ação exata e os dados e pedir confirmação","Confiar na instrução do prompt","Avisar depois por e-mail","Aumentar a temperatura"],"O agente vai fazer um reembolso. Qual controle faz sentido?","Aprovar sem ver não protege nada."),
+ ("e", "Se a sequência pesquisar e depois escrever nunca muda, o ideal é deixar o modelo decidir a ordem a cada vez.", "Ordem fixa fica em código, mais barata e previsível."),
 ]},
 9: {
 "legenda": "Para baixo, o agente alcança ferramentas e dados por MCP. Para o lado, fala com outro agente por A2A.",
@@ -239,7 +250,8 @@ EXTRAS = {
  "A2A: <b>Agent Card</b> apresenta, <b>task</b> é o trabalho, <b>artifact</b> é o resultado.",
  "Task que pede informação está <b>pausada</b>, não com erro.",
  "O nome atual do cartão é <b>agent-card.json</b>; agent.json é o antigo.",
- "Segredos entram na <b>execução</b>, nunca na imagem Docker."],
+ "Segredos entram na <b>execução</b>, nunca na imagem Docker.",
+ "Todo dado de entrada é <b>suspeito</b>, até o do seu próprio servidor."],
 "questoes": [
  ("e","Uma task do A2A que pede mais informação terminou com falha.","É um estado de pausa. O cliente responde na mesma task e o trabalho continua."),
  ("c","No A2A, um agente pede trabalho a outro sem conhecer os prompts ou ferramentas internas dele.","O outro agente continua uma caixa fechada."),
@@ -250,6 +262,8 @@ EXTRAS = {
  (["Artifact","Agent Card","Message","Part"],"No A2A, como se chama o resultado produzido por uma task, como um relatório?","Part é um pedaço de conteúdo; Message é uma troca na conversa."),
  (["Uma ferramenta só de leitura, com descrição precisa e resposta curta","A API inteira, uma tool por endpoint","A exclusão de registros","Um servidor sem descrições"],"Como começar um servidor MCP próprio?","Depois, teste com o MCP Inspector e agrupe chamadas em tarefas que façam sentido."),
  (["Dados estruturados","Texto livre","Imagem do resultado","Áudio"],"Outro programa vai ler a resposta do agente. Qual tipo de parte preferir?","E valide antes de usar."),
+ (["Quando o modelo precisa escolher, em tempo real, qual ferramenta usar", "Quando um programa chama sempre o mesmo endereço", "Quando as etapas são fixas", "Quando não há nenhum modelo envolvido"], "Quando o MCP compensa mais?", "Chamada fixa pede API. Etapas fixas pedem automação."),
+ ("c", "O texto devolvido por um servidor MCP pode conter instruções maliciosas.", "O modelo lê esse texto. Por isso, prefira origem conhecida e permissões mínimas."),
 ]},
 10: {
 "legenda": "Autonomia se conquista em degraus. Cada um exige histórico medido no anterior, e um botão de desligar.",
@@ -266,7 +280,8 @@ EXTRAS = {
  "<b>SAST</b> lê o código parado; <b>DAST</b> testa a aplicação rodando.",
  "Quatro sinais de ouro: <b>latência, tráfego, erros, saturação</b>.",
  "Duas coisas juntas são <b>pista</b>, não causa.",
- "O runbook manual precisa funcionar com a <b>IA fora do ar</b>."],
+ "O runbook manual precisa funcionar com a <b>IA fora do ar</b>.",
+ "<b>Provisionar</b> cria, <b>configurar</b> ajusta, <b>deploy</b> coloca a versão no ar."],
 "questoes": [
  ("e","SAST testa a aplicação em execução, e DAST analisa o código sem executar.","É o contrário: SAST é estático e DAST é dinâmico."),
  ("c","Durante um incidente, mitigar o impacto vem antes de descobrir a causa.","Preserve as evidências e investigue depois."),
@@ -277,6 +292,7 @@ EXTRAS = {
  (["Cerca de 43 minutos","Cerca de 4 minutos","Cerca de 7 horas","Nenhum"],"O SLO é de 99,9% em 30 dias. Quanto tempo de falha é permitido?","30 dias têm 43.200 minutos, e o error budget é um milésimo disso."),
  (["Só leitura, sugestão, execução com aprovação, autonomia em baixo risco","Autonomia total desde o primeiro dia","Execução com aprovação, só leitura, sugestão","Sugestão, autonomia total, só leitura"],"Qual é a ordem segura para adotar um agente operacional?","Cada degrau exige um histórico medido no anterior."),
  (["Métodos estatísticos detectam e o modelo de linguagem explica","O modelo de linguagem lê toda a telemetria o tempo todo","Só alertas manuais","Um painel sem pergunta definida"],"Qual divisão de trabalho é mais barata e confiável para anomalias?","Detecção estatística é barata e constante; a explicação é onde o modelo ajuda."),
+ ("e", "Se a IA dobra a velocidade de escrever código, a entrega ao usuário dobra junto.", "A última milha, com integração, homologação e deploy, pode virar o gargalo."),
 ]},
 11: {
 "legenda": "Cada passagem muda de onde vem o seu resultado, e exige abandonar hábitos que davam certo antes.",
@@ -292,7 +308,9 @@ EXTRAS = {
  "Rede se constrói <b>antes</b> de precisar dela.",
  "Comunique assim: <b>conclusão, motivo, detalhe</b>.",
  "Critique o <b>trabalho</b>, não a pessoa.",
- "Se ninguém <b>volta</b>, atrair mais gente só acelera o desperdício."],
+ "Se ninguém <b>volta</b>, atrair mais gente só acelera o desperdício.",
+ "<b>MVP</b> é o menor teste da suposição mais arriscada, não um produto ruim.",
+ "Canais de comunicação: <b>n × (n − 1) ÷ 2</b>."],
 "questoes": [
  ("c","Avisar cedo sobre um atraso costuma preservar mais confiança do que uma entrega brilhante de vez em quando.","Reputação depende também da previsibilidade."),
  ("e","Delegar um resultado é dizer exatamente como cada passo deve ser feito.","Isso é delegar tarefa. No resultado, definem-se o esperado e os limites."),
@@ -303,6 +321,8 @@ EXTRAS = {
  (["Conclusão, motivo e detalhe","Detalhe, motivo e conclusão","Histórico completo e, no fim, o pedido","Só o detalhe técnico"],"Qual ordem deixa a comunicação mais clara?","Quem ouve entende logo o que importa e decide quanto detalhe quer."),
  (["Um problema de processo ou de incentivo","Falta de talento","Excesso de comunicação","Má sorte"],"Muitos conflitos de pessoas parecem se repetir em times diferentes. O que investigar?","A visão sistêmica olha primeiro para o que produz o comportamento."),
  (["Conversar com pessoas que vivem o problema","Criar o logotipo","Escrever o código completo","Contratar uma equipe"],"No projeto final, o que vem logo depois de escolher o problema?","Depois se testa a menor solução possível."),
+ (["45", "10", "20", "90"], "Quantos canais de comunicação existem em um time de dez pessoas?", "Dez vezes nove, dividido por dois. Com cinco pessoas, são dez."),
+ (["Total de cadastros desde o lançamento", "Clientes que voltaram na segunda semana", "Taxa de pagamento por grupo de entrada", "Cancelamentos no mês"], "Qual destas é uma métrica de vaidade?", "O total só cresce e não ajuda a decidir."),
 ]},
 }
 
@@ -317,5 +337,6 @@ PARES = [
  ("Rules", "você escreve e versiona", "Memories", "a ferramenta guarda entre sessões"),
  ("Runbook", "passo a passo de uma operação", "Playbook", "orienta a resposta a um tipo de situação"),
  ("SAST", "código parado", "DAST", "aplicação rodando"),
+ ("Provisionar", "cria a máquina ou o serviço", "Deploy", "coloca nele uma versão da aplicação"),
  ("Copiloto", "sugere, e a pessoa executa", "Agente", "executa dentro de limites"),
 ]
