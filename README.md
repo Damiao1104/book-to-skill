@@ -341,6 +341,19 @@ sua 13.1 (incluindo passar a usar AppleScript directo, se a versão o expuser).
 
 ## Curso: Engenharia de Software com IA
 
+### Em site, com slides narrados
+
+```bash
+python3 curso/gerar_site.py     # -> site-curso/index.html
+```
+
+Abra o `index.html` no navegador. Cada disciplina tem slides narrados, figura,
+jogo e texto; há ainda resumo, treino com questões comentadas e a lista do que
+você errou. As figuras, os jogos e as questões ficam em `curso/site/`.
+
+### Em mapa do MindManager
+
+
 A pasta [`curso/`](curso/) tem um curso pronto a narrar: cada tópico do programa
 é um nó e a explicação vai na nota, que o professor lê em voz alta. Cada
 disciplina termina com exercícios e perguntas de revisão.

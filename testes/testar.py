@@ -17,6 +17,7 @@ sys.path.insert(0, os.path.join(RAIZ, "mac"))
 sys.path.insert(0, os.path.join(RAIZ, "curso"))
 
 import gerar_mapa  # noqa: E402
+import gerar_site  # noqa: E402
 import professor  # noqa: E402
 from professor import (  # noqa: E402
     KEY_DOWN,
@@ -354,6 +355,24 @@ def testar_curso(pasta: str) -> None:
     verificar(ler_mapa(solto).notas == "so previa", "nota so com PreviewPlainText")
 
 
+def testar_site(pasta: str) -> None:
+    print("site do curso:")
+    c = gerar_site.gerar(os.path.join(pasta, "site"))
+    ds = c["disciplinas"]
+    verificar(len(ds) == 11, "uma pagina de aula por disciplina")
+    esperado = [t for d in ds for s in d["secoes"] for t in s["t"]]
+    slides = [s for d in ds for s in d["slides"] if s["k"] in ("top", "per")]
+    verificar([" ".join(s["f"]) for s in slides] == [nota for _, nota in esperado],
+              "os slides dizem o texto inteiro da aula")
+    ids = [q["id"] for q in c["questoes"]]
+    verificar(len(ids) == len(set(ids)), "questoes com identificador unico")
+    ruins = [q["id"] for q in c["questoes"]
+             if not (q.get("g") in ("c", "e") or len(set(q.get("o", []))) == 4)]
+    verificar(not ruins, f"toda questao tem gabarito ou quatro opcoes {ruins or ''}")
+    fora = [i[0] for d in ds for i in d["jogo"]["i"] if not 0 <= i[1] < len(d["jogo"]["b"])]
+    verificar(not fora, f"todo item de jogo aponta para um botao {fora or ''}")
+
+
 def main() -> int:
     import tempfile
 
@@ -362,6 +381,7 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         testar_leitura_mmap(tmp)
         testar_curso(tmp)
+        testar_site(tmp)
     testar_cores()
     testar_escolha_de_voz()
     testar_vozes_repetidas()

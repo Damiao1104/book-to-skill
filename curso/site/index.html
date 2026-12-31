@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engenharia com IA · Curso</title>
+<meta name="claude:search" content="Curso em português de Engenharia de Software com IA, em 11 disciplinas. A pessoa assiste a slides narrados, lê o texto da aula, joga, revisa o resumo e treina com questões comentadas. Visual de sala de estudo em cinza-aço e preto, com abas no topo. Também: videoaula, apostila, simulado, plataforma de curso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f3,#16191c);--panel:light-dark(#fff,#1f2327);--steel:light-dark(#d5dbe0,#2a3036);--ink:light-dark(#111416,#eceff1);--mut:light-dark(#555d64,#9aa3ab);--line:light-dark(#cfd6dc,#343b42);--red:#e8251a;--ok:light-dark(#16804a,#36c27a);--okbg:light-dark(#e3f5ea,#123222);--errbg:light-dark(#fde6e4,#3a1714);--k1:#2563d9;--k2:#177a4d;--k3:#b45309;--k4:#7c3aed;--k5:#5b6169;--tit:"Inter Tight",Inter,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:#111416;color:#eef1f3;padding:18px max(3vw,16px,calc((100vw - 1240px)/2 + 3vw)) 0}
+header h1{font:700 clamp(24px,3.4vw,36px)/1.08 var(--tit);margin:0 0 6px;text-wrap:balance}
+header p{margin:0 0 14px;color:#c3cad0;font-size:15px;max-width:74ch}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{flex:none;background:none;color:inherit;border:0;border-radius:8px 8px 0 0;padding:12px 16px;font:600 15px Inter,sans-serif;cursor:pointer;opacity:.8;min-height:44px}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+main{max-width:1240px;margin:0 auto;padding:clamp(16px,2.4vw,30px) max(3vw,16px) 60px}
+section[hidden]{display:none}
+h2{font:700 clamp(22px,2.6vw,30px)/1.15 var(--tit);margin:0 0 10px;text-wrap:balance}
+h3{font:700 19px/1.3 var(--tit);margin:28px 0 8px}h4{font:700 16px/1.35 var(--tit);margin:16px 0 2px}
+.lead{font-size:17px;max-width:70ch;margin:0 0 20px}.small{font-size:13.5px;color:var(--mut)}
+button.b,select{font:500 15px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px}
+select{font-size:16px;max-width:100%}button.b{cursor:pointer}button.b:hover{border-color:var(--mut)}button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+:focus-visible{outline:2px solid #2f6fed;outline-offset:2px}
+.card,.bloco{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,2.4vw,26px)}
+/* sala de aula */
+.sala{display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:18px;align-items:start}
+.lista{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.lista button{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;width:100%;text-align:left;font:500 14.5px/1.25 Inter,sans-serif;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-height:46px;cursor:pointer}
+.lista button b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font:700 14px var(--tit)}
+.lista button:hover{border-color:var(--mut)}.lista button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lista i{display:block;height:4px;border-radius:2px;background:light-dark(#d5dbe0,#3a4249);margin-top:5px;overflow:hidden}.lista i u{display:block;height:100%;background:var(--ok)}
+.palco{container-type:inline-size;border-radius:12px;overflow:hidden;background:#111416}
+.slide{position:relative;aspect-ratio:16/9;background:#f7f8f9;color:#111416;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;color-scheme:light;font-size:2.55cqw;line-height:1.42}
+.slide .topo{display:flex;justify-content:space-between;gap:2cqw;background:var(--cor);color:#fff;padding:1.3cqw 3.6cqw;font-size:1.75cqw;font-weight:600}
+.slide .corpo{padding:2.6cqw 3.6cqw 1.4cqw;display:flex;flex-direction:column;justify-content:center}
+.slide h3{font:700 4.5cqw/1.1 var(--tit);margin:0 0 2cqw;text-wrap:balance}
+.slide p{margin:0 0 1.15cqw;transition:opacity .25s}.slide ul{margin:0;padding-left:1.1em}.slide li{margin:0 0 .9cqw;transition:opacity .25s}
+.slide.longo{font-size:2.22cqw}.slide.longo h3{font-size:3.9cqw;margin-bottom:1.6cqw}
+.slide.fala [data-f]{opacity:.3}.slide.fala [data-f].foi{opacity:.72}.slide.fala [data-f].ja{opacity:1}
+.slide.duas .corpo{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:3cqw;align-items:center}
+.slide.capa h3{font-size:5.2cqw}.slide.capa{font-size:2.15cqw}
+.slide.sec{background:var(--cor);color:#fff}.slide.sec h3{font-size:6cqw}.slide.sec .topo{background:none}.slide.sec li{font-size:2.35cqw}.slide.sec.longo h3{font-size:4.6cqw}.slide.sec.longo li{font-size:2.15cqw;margin-bottom:.6cqw}.slide.capa.longo h3{font-size:4.1cqw}
+.slide.per .resp{background:#e3f5ea;border-radius:1.2cqw;padding:1.6cqw 2.2cqw;margin-top:1cqw}.slide.per .resp p:last-child{margin:0}
+.slide .pe{padding:0 3.6cqw 1.5cqw;font-size:1.45cqw;opacity:.75}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;color:#eef1f3}
+.ctrl button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #4a525a;background:#22272c;color:#fff;cursor:pointer}
+.ctrl button:hover{border-color:#9aa3ab}.ctrl .play{background:#fff;color:#111416;border-color:#fff;min-width:118px}
+.ctrl select{min-height:44px;background:#22272c;color:#fff;border-color:#4a525a}.ctrl .pos{font-size:14px;font-variant-numeric:tabular-nums;margin-left:auto}
+.ctrl input{flex:1 1 100%;accent-color:#fff;height:24px;margin:0;cursor:pointer}
+.aviso{font-size:14px;margin:8px 0 0;color:var(--mut)}
+.palco:fullscreen{display:grid;align-content:center;background:#000;border-radius:0;height:100%}.palco:fullscreen .slide{width:min(100vw,calc((100vh - 116px)*16/9));margin:auto}
+.conteudo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:18px;align-items:start}
+.pic{margin:0}.pic svg,.slide svg{width:100%;height:auto;display:block}.pic figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+svg text{font:600 12.5px Inter,sans-serif;text-anchor:middle;fill:currentColor}svg .lb{font-size:15px;font-weight:700}svg .sm{font-size:12px}svg .lt{fill:#fff}svg .dir{text-anchor:end;font-size:14px}svg .esq{text-anchor:start}
+svg .k1{fill:var(--k1)}svg .k2{fill:var(--k2)}svg .k3{fill:var(--k3)}svg .k4{fill:var(--k4)}svg .k5{fill:var(--k5)}
+svg .cx{fill:light-dark(#fff,#2a3036);stroke:currentColor;stroke-width:1.5}svg .ar{stroke:currentColor;stroke-width:2.2;fill:none}svg .ar2{stroke:currentColor;stroke-width:1.6;fill:none}svg .dash{stroke-dasharray:5 4}svg .tri{fill:currentColor}
+.tip{background:light-dark(#fff6df,#2e2610);border-radius:8px;padding:12px 16px;margin:14px 0 0}
+.obj{margin:0;padding-left:20px}.obj li{margin:5px 0}
+.game{display:grid;gap:8px}
+.grow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.grow .gb{display:flex;gap:6px;flex-wrap:wrap}.grow button{font:600 14px Inter,sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 12px;min-height:44px;cursor:pointer}
+.grow.ok{border-color:var(--ok);background:var(--okbg)}.grow.bad{border-color:var(--red);background:var(--errbg)}.grow .why{grid-column:1/-1;font-size:14.5px}
+.texto{margin-top:18px;columns:2 420px;column-gap:40px}.texto .sec{break-inside:auto;margin-bottom:20px}.texto h3{margin:0 0 6px;padding-top:8px;border-top:3px solid var(--cor)}.texto p{margin:0 0 6px}.texto .t{break-inside:avoid}
+.cabec{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:end;margin:30px 0 10px}.cabec h2{margin:0}
+/* resumo */
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}.res h3{margin:0 0 8px;color:light-dark(var(--cor),var(--ink))}.res ul{margin:0;padding-left:20px}.res li{margin:5px 0}
+.par{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:8px;margin-bottom:28px}.par>div{display:grid;grid-template-columns:1fr 1fr;border-radius:10px;overflow:hidden;font-size:15px}.par b{display:block;font:700 17px var(--tit)}.par span{padding:10px 14px;color:#fff;background:var(--k1)}.par span+span{background:#22272c}
+/* treino */
+.train{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;align-items:start}.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.qtext{font-size:18px;margin:6px 0 16px}.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:2em 1fr;gap:6px;text-align:left;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
+.ce{grid-template-columns:1fr 1fr}.ce .opt{grid-template-columns:1fr;text-align:center;font-weight:700}.opt:hover:not(:disabled){border-color:var(--ink)}.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.bad{background:var(--errbg);border-color:var(--red)}.opt:disabled{cursor:default}
+.fb{margin-top:16px;padding:14px 16px;border-radius:10px;border:1px solid var(--line)}.fb.ok{background:var(--okbg);border-color:var(--ok)}.fb.bad{background:var(--errbg);border-color:var(--red)}.fb strong{display:block}
+.nav2{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.big{font:700 clamp(44px,6vw,64px)/1 var(--tit)}
+.score dl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:12px 0;font-size:15px}.score dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.revlist{display:grid;gap:10px}.revlist p{margin:6px 0}
+footer{max-width:1240px;margin:0 auto;padding:0 max(3vw,16px) 40px;font-size:14px;color:var(--mut)}
+@media(max-width:940px){.sala,.conteudo,.train{grid-template-columns:minmax(0,1fr)}.lista{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}}
+@media(max-width:560px){.grow{grid-template-columns:minmax(0,1fr)}.slide{aspect-ratio:auto;min-height:118cqw;font-size:4.3cqw}.slide.longo{font-size:4cqw}.slide h3,.slide.longo h3{font-size:6.6cqw;margin-bottom:3cqw}.slide.capa,.slide.sec li{font-size:4.1cqw}.slide.capa h3,.slide.sec h3{font-size:7.6cqw}.slide.duas .corpo{grid-template-columns:minmax(0,1fr)}.slide .topo{font-size:3.4cqw;padding:2.6cqw 4cqw}.slide .corpo{padding:4cqw}.slide .pe{font-size:3.3cqw;padding:0 4cqw 3cqw}.slide li,.slide p{margin-bottom:2cqw}.ctrl .pos{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* gravacao dos videos: so o palco, em 1280x720 */
+body.gravar>*:not(main),body.gravar .ctrl,body.gravar .lateral,body.gravar .aviso,body.gravar #corpo{display:none}body.gravar main{padding:0;max-width:none}body.gravar .sala{display:block}body.gravar .palco{border-radius:0;width:100vw}body.gravar .slide *{transition:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>Engenharia de Software com IA: 11 disciplinas para assistir, jogar e treinar</h1>
+  <p id="sub"></p>
+  <nav role="tablist" aria-label="Partes do curso">
+    <button role="tab" data-tab="aula" aria-selected="true">Aulas</button>
+    <button role="tab" data-tab="resumo" aria-selected="false">Resumo</button>
+    <button role="tab" data-tab="treino" aria-selected="false">Treinar</button>
+    <button role="tab" data-tab="erros" aria-selected="false">Meus erros</button>
+  </nav>
+</header>
+<main>
+<section id="aula">
+  <div class="sala">
+    <div>
+      <div class="palco" id="palco">
+        <div class="slide" id="slide" aria-live="off"></div>
+        <div class="ctrl">
+          <input type="range" id="barra" min="0" value="0" aria-label="Posição na aula">
+          <button class="play" id="play">▶ Assistir</button>
+          <button id="ant" aria-label="Slide anterior">Anterior</button>
+          <button id="prox" aria-label="Próximo slide">Próximo</button>
+          <select id="vel" aria-label="Velocidade"><option value="0.8">0,8×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select>
+          <button id="cheia">Tela cheia</button>
+          <span class="pos" id="pos"></span>
+        </div>
+      </div>
+      <p class="aviso" id="aviso"></p>
+    </div>
+    <div class="lateral"><ol class="lista" id="lista"></ol></div>
+  </div>
+  <div id="corpo"></div>
+</section>
+<section id="resumo" hidden>
+  <h2>Pares que confundem</h2>
+  <p class="lead">Se você explica a diferença entre os dois lados de cada linha, já domina boa parte do vocabulário do curso.</p>
+  <div class="par" id="pares"></div>
+  <h2>O essencial de cada disciplina</h2>
+  <p class="lead">Para ler antes de treinar ou na véspera de uma conversa técnica.</p>
+  <div class="res" id="res"></div>
+</section>
+<section id="treino" hidden>
+  <h2>Treino comentado</h2>
+  <p class="lead">Responda, leia o comentário e siga. Seu progresso fica salvo só neste navegador.</p>
+  <div class="filters">
+    <select id="fDis" aria-label="Disciplina"></select>
+    <select id="fTipo" aria-label="Formato"><option value="">Todos os formatos</option><option value="ce">Só Certo/Errado</option><option value="me">Só múltipla escolha</option></select>
+    <select id="fSit" aria-label="Situação"><option value="">Todas</option><option value="novas">Ainda não respondidas</option><option value="erradas">Que errei</option></select>
+    <button class="b" id="shuf">Embaralhar</button>
+  </div>
+  <div class="train">
+    <div class="card" id="qcard"></div>
+    <aside class="card score" aria-live="polite">
+      <div class="small">Aproveitamento</div><div class="big" id="sPct">–</div>
+      <dl><dt>Respondidas</dt><dd id="sResp"></dd><dt>Acertos</dt><dd id="sAc"></dd><dt>Erros</dt><dd id="sEr"></dd></dl>
+      <p class="small">Atalhos: C e E no Certo/Errado, A a D nas alternativas, Enter para a próxima.</p>
+      <button class="b" id="zerar">Zerar meu progresso</button>
+    </aside>
+  </div>
+</section>
+<section id="erros" hidden>
+  <h2>Questões que você errou</h2>
+  <p class="lead">Acertou ao refazer, ela sai daqui.</p>
+  <p><button class="b pri" id="refazer">Refazer só estas</button></p>
+  <div class="revlist" id="revlist"></div>
+</section>
+</main>
+<footer>Tópicos e objetivos vêm dos slides do programa do MBA. Explicações, exercícios, jogos e questões foram escritos para este curso e não são material oficial.</footer>
+<audio id="som" preload="none"></audio>
+<script src="dados.js"></script>
+<script src="figuras.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
