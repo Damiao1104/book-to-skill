@@ -1,0 +1,163 @@
+# 03 Arquitetura na era da IA
+> Os fundamentos de arquitetura continuam valendo. O que muda é conviver com um componente lento, caro por chamada e que não responde sempre igual. Esta disciplina mostra como desenhar em volta disso.
+
+## Objetivos
+- Entender os limites da arquitetura tradicional
+- Compreender o impacto da IA nas decisões arquiteturais
+- Atualizar seu entendimento sobre o papel do arquiteto de software
+- Medir estabilidade e acoplamento com mais clareza
+- Entender como IA e agentes influenciam a estrutura dos sistemas
+
+## Arquitetura de Software e Solução na era da IA
+- O mundo da Arquitetura antes e depois da IA
+  Antes, a mesma entrada dava a mesma saída, e o custo de uma chamada era quase irrelevante. Com modelos, a saída varia, cada chamada tem preço e a latência é de segundos. Avaliação e controle de custo entram no desenho desde o início.
+- O novo perfil de desenvolvedor
+  Escreve menos código à mão e passa mais tempo especificando, dividindo o trabalho, revisando e verificando. O conhecimento técnico continua necessário, porque é ele que permite reconhecer uma resposta errada.
+- O novo papel do arquiteto
+  Além de definir estruturas, define limites para os agentes: o que podem acessar, como são avaliados e quem responde pelo resultado. Também registra decisões de um jeito que pessoas e IA consigam usar.
+- A nova geração de aplicações orientadas à IA
+  São sistemas em que o modelo decide parte do fluxo, e não só responde em uma caixa de chat. Mantenha as regras críticas em código e use o modelo onde há linguagem e ambiguidade.
+
+## Acoplamento e Saúde da Aplicação ao Longo do Tempo
+- Tipos de acoplamento e quando ele vira dor arquitetural
+  Há acoplamento por conteúdo, por dados compartilhados, por controle e por tempo, entre outros. Ele dói quando uma mudança simples obriga a mexer em muitos módulos. Com IA há mais um: o acoplamento a um modelo ou a um prompt específico.
+- Main Sequence e as zonas de acoplamento
+  É um conceito de Robert Martin, que relaciona abstração e instabilidade. Na zona da dor ficam módulos concretos de que todos dependem. Na zona da inutilidade ficam abstrações que ninguém usa. O equilíbrio está na linha entre as duas.
+- Cálculo e visualização de acoplamento
+  Instabilidade é o acoplamento de saída dividido pela soma do acoplamento de entrada e de saída. Vai de zero, muito estável, a um, muito instável. Somando a abstração e subtraindo um, o valor absoluto dá a distância até a linha ideal.
+- Planejamento e execução de refatoração
+  Priorize módulos muito acoplados que também mudam muito. Garanta testes, avance em passos pequenos e meça de novo. Módulo feio que ninguém toca pode esperar.
+- Refatoração guiada por agentes de IA
+  Agentes são bons em mudanças mecânicas e repetidas. Dê a eles a meta em forma de métrica, os testes como barreira e um módulo por vez. A revisão humana fica nas fronteiras entre módulos.
+
+## Agentes de IA e Protocolos de Comunicação
+- Software, Microservices vs Agentes de IA
+  Um microserviço cumpre um contrato fixo. Um agente recebe um objetivo e escolhe os passos. Se você consegue desenhar o fluxograma, provavelmente não precisa de um agente.
+- Arquiteturas de Agentes de IA
+  O básico é modelo, ferramentas, memória e um laço de execução. A partir daí surgem o agente único, o supervisor com especialistas e os pipelines. Comece com um só agente.
+- Orquestração de Agentes
+  É decidir quem faz o quê, em que ordem e com que contexto. Um coordenador central é mais fácil de depurar. Agentes que conversam livremente gastam mais e falham de formas difíceis de rastrear.
+- MCP (Model Context Protocol) e meios de transporte
+  MCP é um protocolo aberto, criado pela Anthropic, para ligar aplicações de IA a ferramentas e dados. Usa entrada e saída padrão para servidores locais e HTTP para servidores remotos. Um servidor MCP roda com permissões reais, então trate como qualquer dependência.
+- A2A (Agent to Agent)
+  Protocolo aberto, iniciado pelo Google, para agentes de sistemas diferentes se descobrirem e trocarem tarefas. MCP liga o agente a ferramentas. A2A liga um agente a outro.
+- Iniciativas de novos protocolos
+  A área ainda está em movimento, e há propostas concorrentes. Isole o protocolo atrás de uma interface sua, para trocar sem reescrever a aplicação.
+- Evaluation de agentes e protocolos
+  Avalie o resultado final e também o caminho: ferramentas certas, número de passos e custo. Um agente pode chegar à resposta correta por um caminho perigoso.
+
+## Design Patterns com IA
+- Design Patterns para desenvolvimento de sistemas e agentes
+  Os mais úteis são encadear etapas, rotear por tipo de pedido, paralelizar, orquestrar com trabalhadores e usar um avaliador que devolve para correção. Combine poucos. Cada um acrescenta chamadas.
+- Design Patterns para segurança
+  Menor privilégio, aprovação humana para ações irreversíveis, execução isolada e separação entre quem lê conteúdo não confiável e quem tem poder de agir.
+- 12 Factors Agents
+  É um guia da comunidade inspirado no Twelve-Factor App. Defende, entre outras coisas, ser dono dos seus prompts e do seu contexto, manter agentes pequenos e focados e deixar o fluxo de controle no seu código.
+
+## Caching
+- Conceitos básicos de caching
+  Cache guarda um resultado para não refazer o trabalho. Com IA, o ganho é duplo, em tempo e em dinheiro. A pergunta central é sempre a mesma: por quanto tempo essa resposta continua válida?
+- Formas de invalidação (TTL, Cache-aside, Write-through)
+  TTL faz o item expirar depois de um tempo. Em cache-aside, a aplicação consulta o cache e, se faltar, busca na origem e guarda. Em write-through, a escrita vai ao cache e à origem juntos. A rigor, só o TTL é invalidação. Os outros dois são estratégias de leitura e escrita.
+- Eviction Policies: LRU, LFU, FIFO, MRU, Random
+  Definem quem sai quando o cache enche. LRU remove o usado há mais tempo. LFU, o menos usado. FIFO, o mais antigo. MRU, o usado mais recentemente. Random sorteia. LRU é um bom ponto de partida.
+- Caching de tokens em LLMs (OpenAI, Gemini, Claude)
+  Os três oferecem desconto para prefixos repetidos, com regras próprias de ativação, tamanho mínimo e duração. Alguns ativam sozinhos, outros pedem marcação no prompt. Confira a documentação atual e acompanhe os tokens em cache na resposta.
+- Caching de contexto e embeddings em aplicações com RAG
+  Guarde o embedding de cada trecho pela impressão digital do texto, e só recalcule se o texto mudar. Inclua o nome do modelo na chave. Ao guardar respostas, respeite as permissões: a resposta de um usuário pode não servir a outro.
+- Cache-aware prompts e fingerprints
+  Ordene o prompt do mais estável para o mais variável. O fingerprint é um hash do conteúdo, usado como chave e para descobrir por que o cache deixou de funcionar.
+
+## Context Engineering e Prompt Engineering
+- Prompt Engineering
+  Cuida de como você formula a instrução. Dentro da arquitetura, o prompt é um componente com versão, dono e teste.
+- Context Engineering para aplicações de grande porte
+  Cuida de tudo o que entra na janela: instruções, documentos, ferramentas, histórico e resultados. O objetivo é o menor conjunto de informações que permite acertar. Mais contexto nem sempre melhora.
+- Versionamento de prompts e histórico de iterações
+  Guarde cada versão com o resultado da avaliação e o motivo da mudança. Assim você consegue voltar atrás quando a qualidade cai.
+
+## Segurança
+- Jailbreaking
+  É convencer o modelo a ignorar as próprias regras, geralmente pelo próprio usuário. Não dependa só do modelo: valide a saída e limite o que ele consegue fazer.
+- Prompt Injection
+  Instruções maliciosas chegam escondidas em dados, como um e-mail ou uma página que o agente lê. Não existe hoje uma defesa completa. A proteção mais forte é garantir que quem lê conteúdo não confiável não tenha poder para causar dano.
+- Guardrails
+  São verificações na entrada e na saída: filtros, validação de formato, limites de ação. Prefira os determinísticos quando possível, e trate os baseados em modelo como uma camada a mais.
+- Proteção de dados sensíveis
+  Envie só o necessário, mascare dados pessoais e cuide também dos registros. Verifique retenção e uso para treino no contrato do provedor, e as exigências da LGPD.
+- OWASP Top 10 LLM e Gen AI
+  É a lista de referência dos principais riscos em aplicações com modelos de linguagem, como injeção de prompt, vazamento de informação e excesso de autonomia. Use como roteiro de revisão, consultando a edição mais recente.
+
+## System Design e Sistemas distribuídos com IA
+- Princípios de System Design com IA
+  Trate o modelo como uma dependência externa, lenta e falível. Defina o que acontece quando ele demora, erra ou fica fora do ar.
+- Escala: performance, custo e qualidade
+  Melhorar um costuma piorar outro. Defina o mínimo aceitável de qualidade, e depois otimize custo e tempo sem passar abaixo dele.
+- Pipelines, mensageria e streaming
+  Filas absorvem picos e respeitam os limites de uso do provedor. Torne os consumidores idempotentes, para que uma repetição não cobre nem execute duas vezes.
+- Bancos de dados vetoriais (ex: Pinecone)
+  Guardam embeddings e buscam os vizinhos mais próximos, em geral de forma aproximada. Pinecone é um serviço gerenciado. Se você já usa PostgreSQL, a extensão pgvector pode bastar no começo.
+- Compatibilidade entre versões de embeddings
+  Vetores de modelos diferentes não são comparáveis. Trocar de modelo exige reindexar tudo. Guarde a versão junto do vetor e migre com um índice paralelo.
+- Arquitetura RAG
+  Tem duas partes. Na ingestão, você limpa, divide, gera embeddings e indexa. Na consulta, você busca, reordena, monta o contexto e gera. Quando a resposta é ruim, verifique primeiro se o trecho certo foi recuperado.
+- Cloud Providers e serviços-chave
+  Os grandes provedores oferecem modelos por API dentro da própria nuvem, como Amazon Bedrock, os serviços da Microsoft no Azure e os do Google Cloud. A vantagem é usar a mesma rede, identidade e contrato que você já tem.
+- Observabilidade
+  Além de erro e latência, registre modelo, versão do prompt, tokens, custo e chamadas de ferramenta. Sem o rastro completo, não dá para explicar uma resposta ruim.
+
+## Testes e Qualidade em Sistemas com IA
+- Testes de prompts e contextos (Prompt Testing)
+  Rode os casos conhecidos a cada mudança de prompt, modelo ou fonte de contexto. Trate queda de qualidade como regressão.
+- Avaliação de agentes com datasets reais e sintéticos
+  Os reais mostram o que acontece de fato. Os sintéticos cobrem situações raras. Anonimize os reais e revise os sintéticos, que tendem a ser fáceis demais.
+- Snapshot testing para validação de respostas
+  Compara a saída com uma versão aprovada. Com texto livre, a comparação exata quebra à toa. Aplique à estrutura e aos campos estáveis.
+- Testes determinísticos e estratégias para LLMs
+  Substitua o modelo por respostas gravadas para testar o código em volta. Para o modelo em si, verifique propriedades e aceite uma taxa mínima de acerto em várias execuções.
+- Principais ferramentas (ex: LangSmith)
+  LangSmith reúne rastreamento, datasets e avaliações. Existem alternativas de código aberto. Mais importante do que a ferramenta é ter o conjunto de casos.
+
+## Controle de Custos em Arquiteturas com IA
+- Input tokens, output tokens e limites por modelo
+  O custo é a soma dos tokens de entrada e de saída, cada um com o seu preço. Os provedores também limitam requisições e tokens por minuto, e esse limite pode parar o sistema antes do orçamento.
+- Estratégias de caching para reduzir chamadas repetidas
+  Use cache exato para perguntas idênticas e cache de prefixo para instruções longas. O cache semântico, por similaridade, economiza mais, mas pode devolver a resposta de outra pergunta.
+- Calculadoras e ferramentas de estimativa de custo
+  Faça a conta antes de construir: chamadas por usuário, tokens por chamada, usuários por mês. Refaça com o pior caso, porque agentes multiplicam chamadas.
+- Logging e monitoramento do uso de IA
+  Atribua o custo por funcionalidade e por cliente, e crie alertas. Sem isso, você descobre o problema na fatura.
+- Otimização de prompts e truncamento inteligente
+  Remova instruções redundantes, resuma o histórico e envie só os trechos relevantes. Meça a qualidade depois de cada corte.
+- Escolha de modelos: custo x qualidade x latência
+  Use o menor modelo que passa na sua avaliação. Um roteador pode mandar o simples para o barato e o difícil para o mais capaz.
+
+## Fluxos de Chamada
+- Chamadas síncronas vs assíncronas em aplicações com IA
+  Na síncrona, o usuário espera a resposta. Na assíncrona, a tarefa vai para uma fila e o resultado chega depois. O tempo de espera tolerável é o que decide.
+- Streaming e latência percebida
+  Mostrar o texto conforme ele é gerado não reduz o tempo total, mas reduz a sensação de espera. O cuidado é que não dá para validar a resposta inteira antes de exibir.
+- Quando transformar IA em processamento assíncrono
+  Quando a tarefa leva mais do que alguns segundos, envolve vários passos ou muitos itens, ou precisa resistir a falhas. Ofereça andamento e forma de cancelar.
+
+## AI Gateways
+- Integração com múltiplos provedores (OpenAI, Anthropic)
+  O gateway fica entre a aplicação e os provedores, com uma interface única. Trocar de modelo vira configuração, mas prompts e comportamento ainda precisam ser reavaliados.
+- Compatibilidade e LiteLLM
+  LiteLLM é um projeto de código aberto que expõe muitos provedores em um formato parecido com o da OpenAI. Recursos exclusivos de cada provedor podem se perder nessa tradução.
+- LiteLLM como Proxy e Router
+  Como proxy, é um serviço central por onde passam as chamadas. Como router, distribui entre modelos e contas. Por concentrar as chaves e o tráfego, precisa de alta disponibilidade e proteção.
+- Governança: acesso, custo e limites
+  Dê uma chave a cada time, com orçamento e modelos permitidos. As chaves reais dos provedores ficam só no gateway.
+- Resiliência: timeout, retry e fallback
+  Defina tempo máximo, repita com espera crescente e aleatória só em erros temporários, e tenha um modelo alternativo já testado. Repetição sem limite transforma uma lentidão em queda.
+
+## Prática e revisão
+- Exercício: desenhe um assistente com RAG
+  Projete um assistente que responde sobre documentos internos. Desenhe ingestão e consulta, indique onde há cache, o que acontece se o provedor cair e como impedir que alguém receba trechos sem permissão. Estime o custo mensal.
+- Exercício: meça o acoplamento
+  Escolha três módulos de um projeto seu. Conte dependências de entrada e de saída, calcule a instabilidade e veja se os mais instáveis dependem dos mais estáveis, como deveria ser.
+- Pergunta: qual a diferença entre MCP e A2A?
+  MCP conecta um agente a ferramentas e dados. A2A conecta agentes entre si.
+- Pergunta: um módulo tem três dependências de entrada e uma de saída. Qual a instabilidade?
+  Um dividido por quatro, ou seja, zero vírgula vinte e cinco. É um módulo relativamente estável.

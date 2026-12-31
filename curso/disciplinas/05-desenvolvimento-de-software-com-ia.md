@@ -1,0 +1,45 @@
+# 05 Desenvolvimento de Software com IA
+> Fazer a IA escrever código é fácil. Difícil é fazer com que ela escreva o que você precisa. Esta disciplina trata do ambiente, do contexto e do fluxo do dia a dia.
+
+## Objetivos
+- Estruturar um fluxo de desenvolvimento orientado por IA
+- Reduzir erros com geração automatizada de testes e refatorações
+- Usar IA para debugging, análise de logs e identificação de falhas
+- Criar rules, contextos e memories que guiam a IA com precisão
+- Integrar ferramentas como Cursor, Copilot e servidores MCP no seu dia a dia
+
+## Preparar o ambiente e o contexto
+- Fundamentos do desenvolvimento IA Driven
+  O ciclo é especificar, planejar, gerar, verificar e corrigir. Você continua responsável pelo código entregue. A regra prática é não aceitar o que não consegue explicar.
+- Comparativo entre ferramentas: Cursor, Windsurf e GitHub Copilot
+  Cursor e Windsurf são editores construídos em torno da IA. O Copilot se integra a editores existentes e ao GitHub. Os recursos mudam rápido e se aproximam, então compare com uma tarefa do seu projeto, e não com uma tabela.
+- Estruturação de documentação para Contexto
+  Mantenha no repositório um arquivo de entrada curto, que diz como rodar e testar e aponta para os documentos detalhados. O agente lê o resto quando precisar.
+- Geração de Rules e Memories
+  Rules são instruções que você escreve e versiona. Memories são fatos que a ferramenta guarda entre sessões. Crie uma regra quando o mesmo erro acontecer pela segunda vez, e apague as que deixaram de valer.
+- Servidores MCP para Desenvolvimento e Docker Catalog
+  Servidores MCP dão ao agente acesso a banco, navegador ou documentação. O Docker oferece um catálogo de servidores empacotados em containers, o que ajuda no isolamento. Ative só os que usa, porque cada ferramenta ocupa contexto.
+- Biblioteca de prompts para desenvolvimento
+  Guarde no repositório os prompts que deram certo para tarefas repetidas, como criar um endpoint ou revisar uma migração. Todo o time passa a partir do mesmo ponto.
+
+## Construir, testar e manter
+- Novas Aplicações vs Aplicações Existentes
+  No projeto novo, o risco é a IA escolher tudo por você, então defina arquitetura e padrões antes. No existente, o risco é ela ignorar o que já há, então peça que localize algo parecido e siga o mesmo padrão.
+- Testes automatizados e detecção de Edge Cases
+  A IA é boa em listar casos esquecidos: vazio, nulo, limite, concorrência, fuso horário. Defina o resultado esperado a partir do requisito. Se ela o deduzir do código, o teste só confirma o defeito.
+- Boas práticas de Refactoring
+  Refatorar é mudar a estrutura sem mudar o comportamento. Tenha testes antes, faça um tipo de mudança por commit e não misture com função nova.
+- Processos de debugging otimizados
+  Dê à IA o erro completo, os passos para reproduzir e o que já foi descartado. Peça hipóteses e como testar cada uma, antes de qualquer correção. Exija a causa, e não apenas o sintoma sumir.
+- Análise automatizada de logs e debugging
+  Filtre antes por período e por identificador da requisição, remova dados pessoais e só então envie. A IA ajuda a agrupar erros e a montar a linha do tempo. Correlação ainda precisa ser confirmada.
+- Verificação de vulnerabilidades
+  Combine analisadores estáticos e verificação de dependências com a revisão por IA, que entende melhor a lógica de autorização. Confira também se os pacotes sugeridos existem, porque nomes inventados podem ser registrados por atacantes.
+
+## Prática e revisão
+- Exercício: uma correção guiada
+  Pegue um defeito real. Escreva o arquivo de contexto do projeto, peça hipóteses, crie um teste que falha, corrija e confirme que o teste passa. No fim, transforme o que você precisou repetir em uma regra.
+- Pergunta: por que não pedir testes só com base no código?
+  Porque o teste passa a descrever o que o código faz, inclusive os erros, e não o que ele deveria fazer.
+- Pergunta: quando criar uma rule?
+  Quando um erro se repete. Regras demais ocupam contexto e perdem força.

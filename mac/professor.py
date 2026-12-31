@@ -71,7 +71,9 @@ def _texto_do_topico(topico) -> str:
 
 def _notas_do_topico(topico) -> str:
     for filho in topico:
-        if _tag(filho) != "Notes":
+        # O MindManager grava <NotesGroup><NotesXhtmlData>; <Notes> e a forma
+        # simplificada do mapa de exemplo.
+        if _tag(filho) not in ("NotesGroup", "Notes"):
             continue
         partes: list[str] = []
         for no in filho.iter():
@@ -79,7 +81,12 @@ def _notas_do_topico(topico) -> str:
                 partes.append(no.text)
             if no.tail:
                 partes.append(no.tail)
-        return _limpar(html.unescape(" ".join(partes)))
+        texto = _limpar(html.unescape(" ".join(partes)))
+        if texto:
+            return texto
+        for no in filho.iter():
+            if no.attrib.get("PreviewPlainText"):
+                return _limpar(no.attrib["PreviewPlainText"])
     return ""
 
 

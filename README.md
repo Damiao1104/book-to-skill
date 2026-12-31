@@ -339,6 +339,40 @@ sua 13.1 (incluindo passar a usar AppleScript directo, se a versão o expuser).
 
 ---
 
+## Curso: Engenharia de Software com IA
+
+A pasta [`curso/`](curso/) tem um curso pronto a narrar: cada tópico do programa
+é um nó e a explicação vai na nota, que o professor lê em voz alta. Cada
+disciplina termina com exercícios e perguntas de revisão.
+
+```bash
+python3 curso/gerar_mapa.py                  # tudo -> curso.mmap
+python3 curso/gerar_mapa.py --disciplina 3   # só uma -> disciplina-03.mmap
+```
+
+Abra o ficheiro gerado no MindManager e corra `bash mac/aula.sh`.
+
+| Nº | Disciplina |
+|---|---|
+| 1 | Fundamentos de IA Generativa |
+| 2 | Prompt Engineering |
+| 3 | Arquitetura na era da IA |
+| 4 | Design Docs com IA |
+| 5 | Desenvolvimento de Software com IA |
+| 6 | Desenvolvimento em modo Agente |
+| 7 | Desenvolvimento de aplicações com IA |
+| 8 | Desenvolvimento de Agentes |
+| 9 | Protocolos de comunicação |
+| 10 | DevOps e SRE com IA |
+| 11 | Marketing Pessoal, Trabalho em Equipe e Empreendedorismo |
+
+Os tópicos vêm do programa do curso; as explicações, os exercícios e as
+perguntas foram escritos para este repositório e não são material oficial. Para
+corrigir ou acrescentar, edite os textos em `curso/disciplinas/` (o formato está
+no topo do `gerar_mapa.py`) e gere de novo.
+
+---
+
 ## Windows
 
 Para quem usar o MindManager em Windows, a macro `windows/ProfessorMapa.mmbas`
@@ -357,7 +391,8 @@ python3 testes/testar.py
 
 Correm sem MindManager e cobrem o tratamento das maiúsculas, a leitura de
 `.mmap` (ordem, níveis, caminhos, notas de várias linhas), as teclas entre nós
-do motor de teclado (300 árvores aleatórias) e a conversão de cores do realce.
+do motor de teclado (300 árvores aleatórias) a conversão de cores do realce
+e o mapa do curso.
 
 ## O que foi verificado
 

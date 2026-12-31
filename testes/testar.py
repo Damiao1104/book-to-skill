@@ -14,7 +14,9 @@ import zipfile
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(RAIZ, "mac"))
+sys.path.insert(0, os.path.join(RAIZ, "curso"))
 
+import gerar_mapa  # noqa: E402
 import professor  # noqa: E402
 from professor import (  # noqa: E402
     KEY_DOWN,
@@ -306,6 +308,43 @@ def testar_guiao_applescript() -> None:
     )
 
 
+def testar_curso(pasta: str) -> None:
+    print("mapa do curso:")
+    destino = os.path.join(pasta, "curso.mmap")
+    gerar_mapa.main(["--saida", destino])
+    nos = em_profundidade(ler_mapa(destino))
+
+    # O que esta nos textos tem de sair igual pela leitura do professor.
+    esperado = [(gerar_mapa.TITULO, "")]
+    pasta_md = gerar_mapa.PASTA
+    disciplinas = [
+        gerar_mapa.ler_disciplina(os.path.join(pasta_md, f))
+        for f in sorted(os.listdir(pasta_md))
+    ]
+    sem_nota = []
+    for d in disciplinas:
+        esperado.append((d.texto, d.nota))
+        for s in d.filhos:
+            esperado.append((s.texto, s.nota))
+            for t in s.filhos:
+                esperado.append((t.texto, t.nota))
+                if not t.nota and s.texto != "Objetivos":
+                    sem_nota.append(t.texto)
+    verificar([(n.texto, n.notas) for n in nos] == esperado,
+              "textos e notas chegam intactos ao professor")
+    verificar(not sem_nota, f"todos os topicos tem explicacao {sem_nota or ''}")
+    verificar([d.numero for d in disciplinas] == list(range(1, len(disciplinas) + 1)),
+              "disciplinas numeradas em sequencia")
+
+    # Sem corpo XHTML, vale a versao em texto simples que o MindManager guarda.
+    solto = os.path.join(pasta, "previa.xml")
+    with open(solto, "w", encoding="utf-8") as f:
+        f.write(f'<ap:Map xmlns:ap="{gerar_mapa.NS}"><ap:Topic><ap:Text PlainText="x"/>'
+                '<ap:NotesGroup><ap:NotesXhtmlData PreviewPlainText="so previa"/>'
+                "</ap:NotesGroup></ap:Topic></ap:Map>")
+    verificar(ler_mapa(solto).notas == "so previa", "nota so com PreviewPlainText")
+
+
 def main() -> int:
     import tempfile
 
@@ -313,6 +352,7 @@ def main() -> int:
     testar_navegacao_por_teclas()
     with tempfile.TemporaryDirectory() as tmp:
         testar_leitura_mmap(tmp)
+        testar_curso(tmp)
     testar_cores()
     testar_escolha_de_voz()
     testar_vozes_repetidas()
