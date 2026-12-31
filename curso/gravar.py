@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Grava a narracao do site com uma voz neural em portugues (Piper).
+"""Grava a narracao do curso com uma voz neural em portugues (Kokoro).
 
-    pip install piper-tts        # e ffmpeg instalado
-    python3 curso/gravar.py --voz pt_BR-faber-medium.onnx --saida site-curso
+    pip install kokoro-onnx        # e ffmpeg instalado
+    python3 curso/gravar.py --modelo kokoro-v1.0.onnx --vozes voices-v1.0.bin --saida site-curso
     python3 curso/gerar_site.py --saida site-curso
 
-Voz: https://huggingface.co/rhasspy/piper-voices (pt/pt_BR/faber/medium).
+Modelo e vozes: https://github.com/thewh1teagle/kokoro-onnx/releases
 Cria audio/NN.mp3 por disciplina e audio/tempos.json, com o inicio (em
 segundos) de cada frase de cada slide: e o que mantem slide e voz juntos.
+E a voz dos videos; o site usa a voz do Claude e so recorre a esta gravacao
+quando nem ela nem a voz do aparelho estao disponiveis.
 """
 
 from __future__ import annotations
@@ -18,7 +20,7 @@ import json
 import os
 import re
 import subprocess
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 
 from gerar_site import montar
 
@@ -50,6 +52,7 @@ FALA = {
     "Software": "sóftuer", "shadcn": "chéd cê ene", "pgvector": "pê gê véctor", "tmux": "tê múks", "React": "riéct",
     "ReAct": "riéct", "vs": "versus", "vs.": "versus", "x": "versus", "ex": "por exemplo", "Tokens": "tôkens",
 }
+TAXA = 24000
 PADRAO = re.compile(r"(?<![\w.-])(" + "|".join(sorted(map(re.escape, FALA), key=len, reverse=True)) + r")(?![\w-])")
 
 
@@ -60,47 +63,66 @@ def falar(texto: str) -> str:
     return texto if texto[-1] in ".?!:" else texto + "."
 
 
-def gravar(disciplina: dict, numero: int, voz, pasta: str) -> dict:
-    taxa = voz.config.sample_rate
+class Voz:
+    """Kokoro com um fio so: quem roda em paralelo sao os processos."""
+
+    def __init__(self, modelo: str, vozes: str, nome: str):
+        import onnxruntime
+        from kokoro_onnx import Kokoro
+        o = onnxruntime.SessionOptions()
+        o.intra_op_num_threads = 1
+        self.nome = nome
+        self.motor = Kokoro.from_session(onnxruntime.InferenceSession(modelo, o, providers=["CPUExecutionProvider"]), vozes)
+
+    def pcm(self, texto: str) -> bytes:
+        som, taxa = self.motor.create(falar(texto), voice=self.nome, lang="pt-br")
+        assert taxa == TAXA
+        return (som.clip(-1, 1) * 32767).astype("<i2").tobytes()
+
+
+def gravar(disciplina: dict, numero: int, voz: tuple, pasta: str) -> dict:
+    taxa, voz = TAXA, Voz(*voz)
     pcm, tempos = bytearray(), []
     silencio = lambda s: pcm.extend(bytes(2 * int(taxa * s)))  # noqa: E731
     for slide in disciplina["slides"]:
         inicios = []
         for i, frase in enumerate([slide["h"], *slide["f"]]):
             inicios.append(round(len(pcm) / 2 / taxa, 2))
-            for bloco in voz.synthesize(falar(frase)):
-                pcm.extend(bloco.audio_int16_bytes)
+            pcm.extend(voz.pcm(frase))
             # Depois de uma pergunta de revisao, tempo para pensar.
             silencio(3 if slide["k"] == "per" and i == 0 else 0.6 if i == 0 else 0.35)
         silencio(0.6)
         tempos.append(inicios)
     destino = os.path.join(pasta, f"{numero:02d}.mp3")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(taxa), "-ac", "1", "-i", "-",
-                    "-af", "loudnorm=I=-17:TP=-1.5", "-ar", "22050", "-b:a", "48k", destino], input=bytes(pcm), check=True)
+                    "-af", "loudnorm=I=-17:TP=-1.5", "-ar", "24000", "-b:a", "64k", destino], input=bytes(pcm), check=True)
     print(destino, flush=True)
     return {"t": tempos, "fim": round(len(pcm) / 2 / taxa, 2)}
 
 
 if __name__ == "__main__":
-    from piper_tts import PiperVoice
-
     p = argparse.ArgumentParser(description="Grava a narracao do site.")
-    p.add_argument("--voz", required=True)
+    p.add_argument("--modelo", required=True)
+    p.add_argument("--vozes", required=True)
+    p.add_argument("--voz", default="pm_alex")
+    p.add_argument("--processos", type=int, default=os.cpu_count())
     p.add_argument("--saida", default="site-curso")
     p.add_argument("--disciplinas", type=int, nargs="*", help="regrava so estas e mantem as outras")
     a = p.parse_args()
     pasta = os.path.join(a.saida, "audio")
     os.makedirs(pasta, exist_ok=True)
-    voz = PiperVoice.load(a.voz)
+    voz = (a.modelo, a.vozes, a.voz)
     ds = dict(enumerate(montar()["disciplinas"], 1))
     arquivo, tempos = os.path.join(pasta, "tempos.json"), {}
     if a.disciplinas:
         with open(arquivo, encoding="utf-8") as f:
             tempos = json.load(f)
-    quais = a.disciplinas or list(ds)
-    with ThreadPoolExecutor(2) as fila:
-        feitos = fila.map(lambda n: gravar(ds[n], n, voz, pasta), quais)
-        tempos.update((str(n), t) for n, t in zip(quais, feitos))
+    # As mais longas primeiro, para os processos terminarem juntos.
+    quais = sorted(a.disciplinas or ds, key=lambda n: -sum(len(f) for x in ds[n]["slides"] for f in x["f"]))
+    with ProcessPoolExecutor(a.processos) as fila:
+        feitos = {fila.submit(gravar, ds[n], n, voz, pasta): n for n in quais}
+        for f in as_completed(feitos):
+            tempos[str(feitos[f])] = f.result()
     with open(arquivo, "w", encoding="utf-8") as f:
-        json.dump(tempos, f)
+        json.dump(dict(sorted(tempos.items(), key=lambda x: int(x[0]))), f)
     print(f"{sum(t['fim'] for t in tempos.values()) / 60:.0f} minutos")
