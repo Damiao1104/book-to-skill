@@ -1,4 +1,4 @@
-/* Gerador de prompts (disciplina 2). Pede ao Claude, com a conta de quem usa a pagina,
+/* Gerador de prompts, com exemplos e criterios de cada disciplina. Pede ao Claude, com a conta de quem usa a pagina,
    que escreva um prompt pronto. Sem o Claude, monta um rascunho pelo metodo IDEAL. */
 const gerador=(()=>{
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -7,11 +7,64 @@ const DESTINOS={
   codigo:['Agente de código (Claude Code, Codex, Cursor)','um agente de código que lê o repositório, edita arquivos e roda comandos. Peça que ele leia o projeto antes, apresente um plano, trabalhe em etapas pequenas, rode os testes e mostre a saída como prova. Diga o que exige aprovação humana.'],
   chat:['Chat (Claude, ChatGPT, Gemini)','um chat em que a pessoa conversa e pode responder perguntas. O prompt pode pedir que a IA faça até três perguntas antes de começar.'],
   auto:['Automação (n8n, API)','uma automação em que ninguém lê antes do próximo passo. Exija formato de saída fixo, diga o que devolver quando faltar um dado e separe instruções de dados. A IA não pode fazer perguntas.']};
-const EXEMPLOS=[
+/* por disciplina: o que o prompt precisa cobrar, e exemplos [nome, destino, pedido, detalhes] */
+const TEMAS={
+1:['Fundamentos de IA generativa. Peça que a IA separe fato de suposição, diga o que não sabe e indique como conferir cada afirmação.',[
+  ['Explicar um conceito','chat','Explicar o que são tokens, embeddings e janela de contexto para quem está começando.','Um exemplo do dia a dia para cada conceito e três perguntas no fim para eu testar se entendi.'],
+  ['Escolher um modelo','chat','Comparar opções de modelo de IA para uma tarefa minha e recomendar uma.','Critérios: qualidade em português, custo, velocidade e privacidade dos dados.'],
+  ['Conferir um texto da IA','chat','Revisar um texto escrito por IA e apontar afirmações que podem ser inventadas.','Quero uma tabela: afirmação, risco e como conferir.'],
+  ['Plano de estudo','chat','Montar um plano de estudo de quatro semanas sobre IA generativa.','Tenho uma hora por dia. Quero um exercício prático por semana.']]],
+2:['Prompt engineering. Cuide de clareza, exemplos coerentes com as regras, saída permitida para dado ausente e critério de sucesso.',[
   ['Esteira DevSecOps','codigo','Montar uma esteira de DevSecOps para o desenvolvimento do meu software, do commit até a produção.','GitHub Actions, aplicação web com API em Docker, time pequeno. Verificações de segredo, dependência, código e imagem.'],
+  ['Melhorar um prompt','chat','Revisar um prompt que eu já uso, apontar contradições e lacunas e devolver uma versão melhor.','Vou colar o prompt e um exemplo de resposta que veio ruim.'],
+  ['Classificar e-mails','auto','Classificar e-mails de clientes por assunto e urgência e devolver só JSON.','Categorias: acesso, cobrança, defeito, outros. Urgência de 1 a 3.'],
+  ['Testar um prompt','chat','Criar casos de teste para avaliar um prompt, incluindo casos difíceis.','Dez casos, com a resposta esperada e o critério para dizer se passou.']]],
+3:['Arquitetura de software com IA. Peça alternativas com prós e contras, custo, falhas possíveis, segurança e o motivo da escolha.',[
+  ['Desenhar um RAG','chat','Desenhar a arquitetura de um assistente que responde com base nos documentos da empresa.','Documentos em PDF que mudam toda semana. A resposta precisa citar a fonte e respeitar a permissão de cada usuário.'],
+  ['Avaliar arquitetura','codigo','Avaliar a arquitetura deste repositório e apontar acoplamento e pontos únicos de falha.','Quero os cinco problemas mais importantes, com o arquivo onde aparecem. Sem alterar nada.'],
+  ['Cortar custo de IA','chat','Reduzir o custo de uso de modelos de IA em uma aplicação sem perder qualidade.','Considerar cache, modelo menor para tarefa simples e limite por usuário.'],
+  ['Escolher o banco','chat','Comparar opções de banco de dados para o meu sistema e recomendar uma.','Critérios: volume, tipo de consulta, custo, equipe e facilidade de voltar atrás.']]],
+4:['Documentos de design. Peça requisito com número, o que fica fora do escopo, alternativas descartadas, ameaças, plano para voltar atrás e métrica de sucesso.',[
   ['Documento de design','chat','Escrever o documento de design de uma funcionalidade nova, com requisitos, riscos e plano para voltar atrás.',''],
+  ['PRD','chat','Escrever o PRD de um produto a partir das minhas anotações.','Separar problema, usuários, requisitos por prioridade, o que fica fora e como medir o sucesso.'],
+  ['ADR','codigo','Registrar uma decisão de arquitetura já tomada neste repositório em um ADR.','Contexto, decisão, alternativas descartadas e consequências. Uma página.'],
+  ['Diagrama C4','codigo','Gerar diagramas C4 de contexto e de contêineres deste sistema em Mermaid.','Usar só o que existir no código e marcar as fronteiras de confiança.']]],
+5:['Desenvolvimento de software com IA. Peça leitura do projeto antes de editar, mudança pequena, teste escrito primeiro e saída dos testes como prova.',[
   ['Revisão de código','codigo','Revisar o código de um pull request procurando defeitos, falhas de segurança e testes que faltam.',''],
-  ['Classificar e-mails','auto','Classificar e-mails de clientes por assunto e urgência e devolver só JSON.','Categorias: acesso, cobrança, defeito, outros. Urgência de 1 a 3.']];
+  ['Corrigir um defeito','codigo','Encontrar a causa de um defeito e corrigir com a menor mudança possível.','Primeiro escrever um teste que reproduza o defeito.'],
+  ['TDD','codigo','Implementar uma funcionalidade com TDD, um teste por vez.','Mostrar o teste falhando antes de escrever o código.'],
+  ['Dockerizar','codigo','Criar o Dockerfile e o Compose desta aplicação para desenvolvimento e produção.','Imagem pequena, usuário sem privilégio de administrador e nenhum segredo na imagem.']]],
+6:['Desenvolvimento em modo agente. Peça especificação antes do código, tarefas pequenas com dono e critério de aceite, verificação automática e limites claros de autonomia.',[
+  ['Especificação (SDD)','codigo','Escrever a especificação de uma funcionalidade antes de implementar, para outro agente executar.','Requisitos, critérios de aceite, tarefas pequenas e o que não fazer.'],
+  ['Arquivo de instruções','codigo','Criar o arquivo AGENTS.md deste repositório.','Curto: comandos para rodar e testar, convenções e o que nunca fazer.'],
+  ['Dividir entre agentes','codigo','Dividir uma entrega grande entre agentes que trabalham em paralelo sem mexer nos mesmos arquivos.','Quero dependências, ordem de junção e como conferir cada parte.'],
+  ['Criar uma skill','codigo','Transformar um procedimento que repito em uma skill reutilizável.','Dizer quando usar, os passos e como conferir o resultado.']]],
+7:['Desenvolvimento de aplicações com IA. Peça pesquisa, plano e implementação em etapas, validação no servidor, estados de erro e de carregamento e acessibilidade.',[
+  ['App do zero','codigo','Criar uma aplicação web simples do zero, começando por um plano.','Cadastro, login e uma tela de lista. Entregar uma fatia que funcione por vez.'],
+  ['Criar uma API','codigo','Criar os endpoints de um cadastro com validação, permissões e testes.','Cada usuário só pode ver e alterar o que é dele.'],
+  ['Tela a partir do design','codigo','Construir uma tela a partir de uma imagem do design, usando os componentes que já existem.','Incluir os estados vazio, carregando e erro, e a versão para celular.'],
+  ['Protótipo para produto','codigo','Avaliar o que falta para um protótipo virar produto e montar um plano por prioridade.','Olhar segurança, dados, erros, testes e observabilidade.']]],
+8:['Desenvolvimento de agentes. Cobre ferramentas com quando usar, confirmação antes de alterar dados, identidade vinda do sistema, limite de passos e casos de abuso.',[
+  ['Prompt de um agente','auto','Escrever as instruções de um agente que atende clientes e consulta pedidos.','Ferramentas: consultar pedido e abrir chamado. Abrir chamado exige confirmação do cliente.'],
+  ['Projetar um agente','chat','Projetar um agente: objetivo, ferramentas, memória, limites e o que exige aprovação humana.','Começar pela pergunta: isso precisa mesmo de um agente?'],
+  ['Descrever ferramentas','codigo','Escrever a descrição e o esquema das ferramentas de um agente a partir do código.','Dizer quando usar, quando não usar e o que cada erro significa.'],
+  ['Testar um agente','chat','Criar casos de teste para um agente, incluindo tentativas de abuso.','Conferir as ações executadas, e não só o texto da resposta.']]],
+9:['Protocolos de comunicação: MCP, A2A e APIs. Cobre contrato claro, autenticação, menor permissão, tratamento de erro e desconfiança do conteúdo recebido.',[
+  ['Servidor MCP','codigo','Criar um servidor MCP que dê a um agente acesso de leitura a um sistema interno.','Poucas ferramentas, bem descritas, com permissão mínima e registro de uso.'],
+  ['MCP ou API?','chat','Ajudar a decidir entre MCP, A2A e uma API comum para integrar dois sistemas.','Quero a recomendação, o motivo e quando eu deveria mudar de ideia.'],
+  ['Contrato de API','codigo','Escrever o contrato OpenAPI de uma API antes de implementar.','Incluir erros, paginação, limites de uso e exemplos.'],
+  ['Revisar segurança','codigo','Revisar a segurança de uma API procurando falhas de autorização.','Principal dúvida: um usuário consegue ver dados de outro?']]],
+10:['DevOps, SRE e DevSecOps. Cobre menor permissão, aprovação humana antes da produção, como voltar atrás, tempo máximo e prova de que cada bloqueio funciona.',[
+  ['Esteira DevSecOps','codigo','Montar uma esteira de DevSecOps para o desenvolvimento do meu software, do commit até a produção.','GitHub Actions, aplicação web com API em Docker, time pequeno. Verificações de segredo, dependência, código e imagem.'],
+  ['Investigar incidente','chat','Ajudar a investigar um incidente em produção a partir de registros e métricas.','Levantar hipóteses com evidência. Não executar nenhuma ação sem a minha aprovação.'],
+  ['Infraestrutura como código','codigo','Escrever a infraestrutura de uma aplicação como código, com homologação e produção separadas.','Mostrar o plano de mudanças antes de aplicar. Quero estimativa de custo.'],
+  ['Metas e alertas','chat','Definir SLOs e alertas para um serviço, sem encher o time de avisos.','Todo alerta precisa de uma ação clara para quem recebe.']]],
+11:['Marketing pessoal, equipe e empreendedorismo. Use só fatos reais da pessoa, sem inflar resultados, com números que ela possa comprovar e linguagem natural.',[
+  ['Perfil no LinkedIn','chat','Reescrever o resumo do meu perfil profissional para a área de software com IA.','Usar só o que eu informar. Tom direto, sem clichês.'],
+  ['Estudo de caso','chat','Transformar um projeto meu em um estudo de caso para o portfólio.','Problema, decisões, resultado e o que eu faria diferente.'],
+  ['Treinar entrevista','chat','Simular uma entrevista técnica, uma pergunta por vez, e comentar cada resposta.','Vaga de engenharia de software com IA.'],
+  ['Validar uma ideia','chat','Planejar um teste rápido e barato para validar uma ideia de produto.','Definir antes o resultado que me faria desistir.']]]};
+const tema=n=>TEMAS[n]||TEMAS[2], PRONTO_EM=[2,10], ESTEIRA=TEMAS[2][1][0];
 const PRONTO=`# Papel
 Você é responsável por montar a esteira de DevSecOps deste repositório. Trabalhe como quem vai mantê-la depois: simples, rápida e fácil de entender.
 
@@ -57,16 +110,24 @@ Depois da aprovação do pull request:
 - Se não conseguir executar alguma verificação, diga qual e por quê.`;
 const NOTAS_PRONTO=['Troque o contexto pelo do seu projeto: é a parte que mais muda o resultado.','O plano vem antes dos arquivos, para você corrigir o rumo quando ainda é barato.','A regra de bloqueio é curta de propósito. Esteira que barra tudo acaba desligada.','O teste com um segredo falso prova que a esteira bloqueia, e não só que ela passa.'];
 
-let est={pedido:'',det:'',dest:'codigo',saida:'',notas:[],hist:[]}, ctl=null, sample=null;
-try{est={...est,...JSON.parse(localStorage.getItem(CHAVE)||'{}')}}catch{}
-if(!DESTINOS[est.dest])est.dest='codigo';
-const salva=()=>{try{localStorage.setItem(CHAVE,JSON.stringify(est))}catch{}};
+/* cada disciplina guarda o seu pedido e o seu prompt; o historico e um so */
+let tudo={d:{},hist:[]}, atual=2, est, ctl=null, onde=0, sample=null;
+try{const v=JSON.parse(localStorage.getItem(CHAVE)||'{}');
+  tudo=v.d?{d:v.d,hist:v.hist||[]}:{d:v.pedido||v.saida?{2:{pedido:v.pedido,det:v.det,dest:v.dest,saida:v.saida,notas:v.notas}}:{},hist:v.hist||[]}}catch{}
+function escolhe(n){
+  atual=n;est=tudo.d[n]={pedido:'',det:'',dest:tema(n)[1][0][1],saida:'',notas:[],...tudo.d[n]};
+  if(!DESTINOS[est.dest])est.dest='codigo';
+}
+const nome=n=>CURSO.disciplinas[n-1].titulo;
+const salva=()=>{try{localStorage.setItem(CHAVE,JSON.stringify(tudo))}catch{}};
 const pronto=window.claude?.use?window.claude.use('sample').then(f=>{sample=f||null;modo()}).catch(()=>{}):Promise.resolve();
 
 function instrucao(ajuste){
   return `Você escreve prompts. Escreva, em português do Brasil, UM prompt pronto para copiar e usar. NÃO execute a tarefa: a sua resposta é o prompt que outra IA vai receber.
 
 O prompt será usado em ${DESTINOS[est.dest][1]}
+
+Assunto da aula em que a pessoa está: ${tema(atual)[0]} Aplique esses cuidados onde couberem no pedido. Se o pedido for de outro assunto, siga o pedido.
 
 Como escrever:
 - Comece pelo papel e pelo objetivo. Depois contexto, tarefa em etapas, regras, formato da entrega e como saber que terminou. Omita a parte que não servir.
@@ -106,7 +167,7 @@ function separa(t){
   return[p,i<0?[]:t.slice(i+MARCA.length).split('\n').map(x=>x.replace(/^\s*[-*•]\s*/,'').trim()).filter(Boolean).slice(0,6)];
 }
 /* rascunho sem IA: as cinco partes do metodo IDEAL, com lacunas para preencher */
-function rascunho(){
+function rascunho(est){
   const fim={codigo:'Antes de editar, leia o projeto, apresente um plano e espere a minha aprovação. Trabalhe em etapas pequenas e mostre a saída dos testes.',chat:'Se faltar algo importante, faça até três perguntas antes de começar.',auto:'Responda somente no formato pedido. Se faltar um dado, devolva o campo com o valor "não informado".'}[est.dest];
   return[`# Intenção\n${est.pedido.trim()}\n\n# Detalhes\n${est.det.trim()||'[tecnologias, público, limites e o que já existe]'}\n\n# Exemplo\n[cole um exemplo de resultado bom]\n\n# Ação\n1. Liste o que entendeu e o que falta.\n2. Faça a tarefa em etapas.\n3. Confira o resultado com os critérios abaixo.\n${fim}\n\n# Limite\n- Não invente dados. Se não souber, escreva "não informado".\n- Peça confirmação antes de alterar, publicar ou apagar algo.\n- Está pronto quando: [critério que dê para verificar].`,
   ['Este é um rascunho montado sem IA. Preencha os campos entre colchetes.','O exemplo é a parte que mais melhora a resposta. Não o deixe em branco.']];
@@ -117,56 +178,54 @@ const diz=t=>{const e=$('gpAviso');if(e)e.textContent=t};
 function modo(){if($('gpModo'))$('gpModo').textContent=sample?'Quem escreve é o Claude, usando a sua conta. Na primeira vez, ele pede a sua autorização.':'O Claude não está disponível aqui. O botão monta um rascunho com lacunas para você completar.'}
 function mostra(){
   if(!$('gp'))return;
-  $('gpRes').hidden=!est.saida&&!ctl;
+  const aqui=!!ctl&&onde===atual;
+  $('gpRes').hidden=!est.saida&&!aqui;
   if($('gpSaida').value!==est.saida)$('gpSaida').value=est.saida;
   $('gpNotas').innerHTML=est.notas.map(x=>`<li>${esc(x)}</li>`).join('');$('gpNotasT').hidden=!est.notas.length;
-  $('gpGerar').hidden=!!ctl;$('gpParar').hidden=!ctl;$('gpSaida').readOnly=!!ctl;$('gpAjustar').disabled=$('gpCopiar').disabled=!!ctl;
-  $('gpHist').innerHTML=est.hist.map((h,i)=>`<li><button class="b" data-h="${i}">${esc(h.pedido.slice(0,80))}</button></li>`).join('');$('gpHistT').hidden=!est.hist.length;
-}
-function guarda(){
-  const h={pedido:est.pedido,det:est.det,dest:est.dest,saida:est.saida,notas:est.notas};
-  est.hist=[h,...est.hist.filter(x=>x.pedido!==h.pedido||x.dest!==h.dest)].slice(0,8);salva();
+  $('gpGerar').hidden=aqui;$('gpParar').hidden=!aqui;$('gpSaida').readOnly=aqui;$('gpAjustar').disabled=$('gpCopiar').disabled=aqui;
+  $('gpHist').innerHTML=tudo.hist.map((h,i)=>`<li><button class="b" data-h="${i}">${esc(h.pedido.slice(0,80))}<span class="small"> · ${esc(nome(h.n||2))}</span></button></li>`).join('');$('gpHistT').hidden=!tudo.hist.length;
 }
 async function gera(ajuste){
-  if(ctl)return;
+  if(ctl){diz(`Um prompt ainda está sendo escrito em ${nome(onde)}. Espere terminar.`);return}
   if(!est.pedido.trim()){diz('Escreva primeiro o que você quer que a IA faça.');$('gpPedido').focus();return}
-  const antes=[est.saida,est.notas],meu=ctl=new AbortController();
-  diz('Preparando…');mostra();
-  await Promise.race([pronto,new Promise(r=>setTimeout(r,8000))]);
-  if(meu.signal.aborted){ctl=null;diz(ERROS.cancelled);mostra();return}
-  if(!sample){
-    ctl=null;
-    if(ajuste)diz('Sem o Claude, ajuste direto no texto do prompt.');
-    else{[est.saida,est.notas]=rascunho();guarda();diz('Rascunho pronto. Complete as lacunas.')}
-    mostra();return;
-  }
-  diz('Pensando… pode levar até um minuto.');
-  const pinta=t=>{[est.saida,est.notas]=separa(t);mostra()};
+  /* a pessoa pode trocar de disciplina no meio: o resultado volta para onde foi pedido */
+  const n=atual,e=est,antes=[e.saida,e.notas],meu=ctl=new AbortController(),texto=instrucao(ajuste),fala=t=>{if(atual===n)diz(t)};
+  onde=n;
+  const poe=([p,q])=>{e.saida=p;e.notas=q;mostra()};
+  const guarda=()=>{const h={n,pedido:e.pedido,det:e.det,dest:e.dest,saida:e.saida,notas:e.notas};
+    tudo.hist=[h,...tudo.hist.filter(x=>x.pedido!==h.pedido||x.dest!==h.dest)].slice(0,12);salva()};
+  fala('Preparando…');mostra();
   try{
-    const r=await sample(instrucao(ajuste),{signal:meu.signal,cache:false,onText:({text})=>{diz('Escrevendo…');pinta(text)}});
-    pinta(r.text);guarda();
-    diz(r.truncated?'A resposta foi cortada no fim. Peça um prompt mais curto no ajuste.':'Prompt pronto. Leia antes de usar.');
-    if(ajuste&&$('gpAj'))$('gpAj').value='';
-  }catch(e){
-    const c=e?.code;
-    if(SEMPRE.includes(c)){
-      sample=null;modo();
-      if(ajuste)[est.saida,est.notas]=antes;else{[est.saida,est.notas]=rascunho();guarda()}
-    }else if(!e?.text||ajuste)[est.saida,est.notas]=antes;
-    salva();diz(ERROS[c]||(SEMPRE.includes(c)?'O Claude não está disponível nesta conta.'+(ajuste?'':' Montei um rascunho para você completar.'):'Algo falhou no caminho. Tente de novo.'));
-  }finally{ctl=null;mostra()}
+    await Promise.race([pronto,new Promise(r=>setTimeout(r,8000))]);
+    if(meu.signal.aborted){fala(ERROS.cancelled);return}
+    if(!sample){
+      if(ajuste)fala('Sem o Claude, ajuste direto no texto do prompt.');
+      else{poe(rascunho(e));guarda();fala('Rascunho pronto. Complete as lacunas.')}
+      return;
+    }
+    fala('Pensando… pode levar até um minuto.');
+    const r=await sample(texto,{signal:meu.signal,cache:false,onText:({text})=>{fala('Escrevendo…');poe(separa(text))}});
+    poe(separa(r.text));guarda();
+    fala(r.truncated?'A resposta foi cortada no fim. Peça um prompt mais curto no ajuste.':'Prompt pronto. Leia antes de usar.');
+    if(ajuste&&atual===n)$('gpAj').value='';
+  }catch(x){
+    const c=x?.code,nunca=SEMPRE.includes(c);
+    if(nunca){sample=null;modo();if(ajuste)poe(antes);else{poe(rascunho(e));guarda()}}
+    else if(!x?.text||ajuste)poe(antes);
+    salva();fala(ERROS[c]||(nunca?'O Claude não está disponível nesta conta.'+(ajuste?'':' Montei um rascunho para você completar.'):'Algo falhou no caminho. Tente de novo.'));
+  }finally{ctl=null;onde=0;mostra()}
 }
-function carrega(h){est={...est,pedido:h.pedido,det:h.det,dest:h.dest,saida:h.saida||'',notas:h.notas||[]};salva();$('gpPedido').value=est.pedido;$('gpDet').value=est.det;$('gpDest').value=est.dest;mostra()}
+function carrega(h){Object.assign(est,{pedido:h.pedido,det:h.det,dest:h.dest,saida:h.saida||'',notas:h.notas||[]});salva();$('gpPedido').value=est.pedido;$('gpDet').value=est.det;$('gpDest').value=est.dest;mostra()}
 const html=()=>`<div class="cabec" id="gp"><h2>Gerador de prompts</h2></div><div class="card gp">
-  <p>Diga o que você quer que a IA faça. Você recebe um prompt pronto para copiar, escrito com as técnicas desta disciplina.</p>
-  <div class="chips">${EXEMPLOS.map((x,i)=>`<button class="b" data-x="${i}">${esc(x[0])}</button>`).join('')}</div>
+  <p>Diga o que você quer que a IA faça. Você recebe um prompt pronto para copiar, com os cuidados desta disciplina. Comece por um exemplo ou escreva o seu pedido.</p>
+  <div class="chips">${tema(atual)[1].map((x,i)=>`<button class="b" data-x="${i}">${esc(x[0])}</button>`).join('')}</div>
   <label for="gpPedido">O que você quer que a IA faça?</label>
-  <textarea id="gpPedido" rows="3" maxlength="4000" placeholder="Ex.: montar uma esteira de DevSecOps para o meu software">${esc(est.pedido)}</textarea>
+  <textarea id="gpPedido" rows="3" maxlength="4000" placeholder="Ex.: ${esc(tema(atual)[1][0][2])}">${esc(est.pedido)}</textarea>
   <label for="gpDet">Detalhes que ajudam (opcional)</label>
   <textarea id="gpDet" rows="3" maxlength="4000" placeholder="Tecnologias, tamanho do time, limites, o que já existe. Não escreva senhas nem chaves.">${esc(est.det)}</textarea>
   <label for="gpDest">Onde você vai usar o prompt?</label>
   <select id="gpDest">${Object.entries(DESTINOS).map(([k,v])=>`<option value="${k}"${k===est.dest?' selected':''}>${esc(v[0])}</option>`).join('')}</select>
-  <div class="nav2"><button class="b pri" id="gpGerar">Gerar prompt</button><button class="b" id="gpParar" hidden>Parar</button><button class="b" id="gpPronto">Ver exemplo pronto: esteira DevSecOps</button></div>
+  <div class="nav2"><button class="b pri" id="gpGerar">Gerar prompt</button><button class="b" id="gpParar" hidden>Parar</button>${PRONTO_EM.includes(atual)?'<button class="b" id="gpPronto">Ver exemplo pronto: esteira DevSecOps</button>':''}</div>
   <p class="small" id="gpModo"></p><p id="gpAviso" role="status"></p>
   <div id="gpRes" hidden>
     <label for="gpSaida">Seu prompt (você pode editar)</label>
@@ -178,17 +237,17 @@ const html=()=>`<div class="cabec" id="gp"><h2>Gerador de prompts</h2></div><div
   </div>
   <div id="gpHistT" hidden><h3>Seus últimos prompts</h3><p class="small">Ficam salvos só neste navegador.</p><ul class="hist" id="gpHist"></ul></div></div>`;
 function liga(){
-  const parado=()=>{if(ctl){diz('Espere terminar ou toque em Parar.');return false}return true};
+  const parado=()=>{if(ctl&&onde===atual){diz('Espere terminar ou toque em Parar.');return false}return true};
   $('gpPedido').oninput=e=>{est.pedido=e.target.value;salva()};$('gpDet').oninput=e=>{est.det=e.target.value;salva()};
   $('gpDest').onchange=e=>{est.dest=e.target.value;salva()};$('gpSaida').oninput=e=>{est.saida=e.target.value;salva()};
-  document.querySelector('.gp .chips').onclick=e=>{const b=e.target.closest('[data-x]');if(!b||!parado())return;const x=EXEMPLOS[b.dataset.x];carrega({pedido:x[2],det:x[3],dest:x[1]});diz('Exemplo preenchido. Mude o que quiser e toque em Gerar prompt.')};
-  $('gpPronto').onclick=()=>{if(!parado())return;const x=EXEMPLOS[0];carrega({pedido:x[2],det:x[3],dest:x[1],saida:PRONTO,notas:NOTAS_PRONTO});diz('Exemplo pronto. Copie, edite ou peça um ajuste.')};
+  document.querySelector('.gp .chips').onclick=e=>{const b=e.target.closest('[data-x]');if(!b||!parado())return;const x=tema(atual)[1][b.dataset.x];carrega({pedido:x[2],det:x[3],dest:x[1]});diz('Exemplo preenchido. Mude o que quiser e toque em Gerar prompt.')};
+  if($('gpPronto'))$('gpPronto').onclick=()=>{if(!parado())return;const x=ESTEIRA;carrega({pedido:x[2],det:x[3],dest:x[1],saida:PRONTO,notas:NOTAS_PRONTO});diz('Exemplo pronto. Copie, edite ou peça um ajuste.')};
   $('gpGerar').onclick=()=>gera();$('gpParar').onclick=()=>ctl?.abort();
   const aj=()=>{const t=$('gpAj').value.trim();if(t)gera(t);else $('gpAj').focus()};
   $('gpAjustar').onclick=aj;$('gpAj').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();aj()}};
   $('gpCopiar').onclick=async()=>{const c=$('gpSaida');let ok=false;try{await navigator.clipboard.writeText(c.value);ok=true}catch{c.focus();c.select();try{ok=document.execCommand('copy')}catch{}}diz(ok?'Prompt copiado.':'Não consegui copiar. O texto está selecionado: use Ctrl+C ou Cmd+C.')};
-  $('gpHist').onclick=e=>{const b=e.target.closest('[data-h]');if(b&&parado()){carrega(est.hist[b.dataset.h]);diz('Prompt recuperado.')}};
+  $('gpHist').onclick=e=>{const b=e.target.closest('[data-h]');if(b&&parado()){carrega(tudo.hist[b.dataset.h]);diz('Prompt recuperado.')}};
   modo();mostra();
 }
-return{html:n=>n===2?html():'',liga:n=>{if(n===2)liga()}};
+return{html:n=>{escolhe(n);return html()},liga};
 })();
