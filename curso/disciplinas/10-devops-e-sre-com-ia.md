@@ -80,7 +80,37 @@
 - Alertas que pedem ação
   Um bom alerta exige que alguém faça algo agora e diz por onde começar. O resto vai para um painel. Alerta que todos ignoram esconde o verdadeiro, e resumir com IA um excesso de alertas não corrige o excesso.
 
+## DevSecOps além do scanner
+- Por que comprar um scanner não basta
+  O desenvolvedor é cobrado por velocidade, a operação por estabilidade e a segurança por reduzir risco. Com metas opostas, os alertas viram uma pilha que ninguém limpa. Antes da ferramenta, combine uma meta comum e um prazo de correção por gravidade.
+- Poucos especialistas para muito código
+  O levantamento BSIMM, em edições de anos atrás, encontrou por volta de um profissional de segurança para setenta e cinco desenvolvedores. Revisar tudo à mão não fecha a conta. A saída é automatizar o repetitivo e guardar as pessoas para as decisões de desenho.
+- Segurança em todas as etapas
+  Só empurrar testes para o início, o shift left, deixa a operação de fora. Shift everywhere cobre o ciclo inteiro: ameaças no planejamento, verificações na esteira e proteção em produção. O que a produção descobre volta para o próximo planejamento.
+- Modelagem de ameaças em quatro perguntas
+  O que estamos construindo? O que pode dar errado? O que vamos fazer a respeito? Fizemos um bom trabalho? Uma hora de conversa sobre o diagrama evita meses de retrabalho. A IA ajuda a listar ameaças, e o time decide quais importam.
+- Campeões de segurança e ambiente sem medo
+  Campeão é alguém do próprio time que recebe formação extra e faz a ponte com a segurança. Funciona se avisar de um risco não custar o emprego. Onde se procura culpado, o próximo problema fica escondido.
+- Contenção não é correção
+  Um firewall de aplicação ou uma regra na entrada do tráfego bloqueia um ataque em minutos, sem mexer no código. Use para ganhar tempo. A falha continua lá, então abra a tarefa de correção no mesmo dia, com dono e prazo.
+
+## A esteira segura, barreira por barreira
+- Primeira barreira: segredos
+  Procure senhas e chaves antes de qualquer outra etapa e, melhor ainda, antes de o código sair da máquina. Achou uma que já foi enviada? Apagar a linha não resolve, porque ela fica no histórico. Revogue a chave e gere outra.
+- Segunda e terceira: dependências e código
+  A análise de composição, ou SCA, compara as bibliotecas de terceiros com bases de falhas conhecidas. O SAST lê o código da própria equipe. Os dois apontam suspeitas. Alguém ainda precisa entender a falha e corrigir a causa.
+- Quarta: infraestrutura e imagem
+  Código bom em nuvem mal configurada continua exposto. Verifique os arquivos de infraestrutura atrás de portas abertas e permissões exageradas. Depois examine a imagem pronta, que traz pacotes do sistema que você nem escolheu.
+- Quinta: a aplicação viva
+  A esteira sobe a aplicação em um ambiente temporário, o DAST ataca de fora e o ambiente é destruído. Um teste curto cabe a cada mudança. A varredura completa demora e costuma rodar à noite. Só ataque o que é seu ou o que você tem autorização para testar.
+- O scanner também é um alvo
+  Em março de 2026, invasores alteraram a ação do Trivy no GitHub, um scanner muito usado, para roubar segredos das esteiras. Fixe cada ação pelo código completo do commit, e não pela etiqueta, que pode ser trocada. Dê ao scanner o mínimo de permissões.
+- Entrega contínua ou implantação contínua?
+  Na entrega contínua, a versão fica pronta e uma pessoa aprova a ida para produção. Na implantação contínua, passou nos testes, vai ao ar. A segunda só é segura com bons testes, publicação gradual e volta rápida à versão anterior.
+
 ## Prática e revisão
+- Exercício: monte a sua esteira segura
+  Em um repositório de estudo, coloque nesta ordem: segredos, dependências, análise do código e imagem. Plante uma chave falsa e uma biblioteca antiga com falha conhecida. Confirme que a esteira barra as duas, e só então corrija.
 - Exercício: simule um incidente
   Em um ambiente de teste, publique uma versão com erro. Use a IA para montar a linha do tempo, propor a mitigação e rascunhar o postmortem. Depois marque cada afirmação do rascunho como comprovada ou suposta.
 - Exercício: revise um pipeline

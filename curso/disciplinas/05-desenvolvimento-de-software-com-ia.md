@@ -52,6 +52,18 @@
 - Onde rodar sem confirmações
   Só em ambiente isolado e descartável, sem dados reais, sem credenciais e com rede limitada. Na sua máquina, mantenha as permissões por projeto, negue o que for perigoso e atualize a ferramenta.
 
+## Containers: o fim do "na minha máquina funciona"
+- Máquina virtual ou container?
+  A máquina virtual carrega um sistema operacional inteiro. O container é um processo isolado que usa o núcleo do sistema hospedeiro, por isso é leve e liga rápido. Em troca, o isolamento é menor. Para código em que você não confia, a máquina virtual protege mais.
+- Dockerfile, imagem e container
+  O Dockerfile é a receita, guardada junto com o código. A imagem é o pacote pronto, que não muda. O container é a imagem rodando. Se a versão nova falha, você volta para a imagem anterior e compara as receitas para ver o que mudou.
+- Portas e volumes
+  A página não abre? O container tem rede própria, e a porta precisa ser mapeada para a sua máquina. Os dados sumiram? O que é gravado só dentro dele se perde quando ele é removido. Banco e arquivos ficam em um volume.
+- Um arquivo para subir tudo
+  O Docker Compose descreve aplicação, banco, portas e volumes em um só arquivo, e um comando sobe o conjunto. É ótimo para dar ao agente de código um ambiente que ele pode ligar, testar e apagar. O Kubernetes só entra quando a escala pede.
+- A imagem que não liga no servidor
+  Um notebook com processador ARM gera, por padrão, uma imagem para ARM. Muitos servidores são de outra arquitetura, e ela falha ao iniciar. Informe a plataforma de destino na construção, ou deixe a esteira construir a imagem.
+
 ## Prática e revisão
 - Exercício: uma correção guiada
   Pegue um defeito real. Escreva o arquivo de contexto do projeto, peça hipóteses, crie um teste que falha, corrija e confirme que o teste passa. No fim, transforme o que você precisou repetir em uma regra.

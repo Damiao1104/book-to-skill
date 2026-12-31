@@ -58,6 +58,14 @@
 - Por que times pequenos andam mais rápido
   Os canais de comunicação crescem depressa: cinco pessoas têm dez, e dez pessoas têm quarenta e cinco. O Scrum sugere cerca de sete pessoas. Colocar mais gente em um projeto atrasado costuma atrasá-lo ainda mais.
 
+## Portfólio técnico que prova
+- Diploma abre a porta, prática sustenta a conversa
+  O certificado ajuda a passar pela triagem. Na entrevista técnica, contam as decisões que você sabe explicar. Mostre um projeto no ar, o que quebrou nele e como você resolveu.
+- Automatize a sua demonstração
+  Rodar uma ferramenta à mão e salvar o relatório mostra que você a conhece. Colocá-la em uma esteira que roda a cada mudança mostra que você sabe entregar. Prefira integrar as ferramentas que o mercado usa a escrever a sua do zero.
+- Laboratório barato e sem susto
+  Na nuvem, use um usuário comum em vez da conta principal, ative a verificação em duas etapas e crie um alerta de gasto. O alerta avisa, mas não interrompe a cobrança. Apague tudo ao terminar. As ofertas gratuitas mudam, então leia as regras do dia.
+
 ## Prática e revisão
 - Exercício: sua mensagem em três frases
   Escreva que problema você resolve, para quem, e uma prova concreta. Leia em voz alta para alguém de fora da área e reescreva até a pessoa conseguir repetir com as próprias palavras.

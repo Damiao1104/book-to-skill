@@ -28,7 +28,7 @@ FALA = {
     "RAG": "régui", "SRE": "ésse érre é", "SLO": "ésse éle ó", "SLI": "ésse éle í", "LRU": "éle érre u",
     "LLMs": "éle éle emes", "PRDs": "pê érre dês", "PRs": "pê érres", "RFCs": "érre éfe cês", "APIs": "a pê ís",
     "SDKs": "ésse dê cás", "MCPs": "eme cê pês", "IDEs": "i dê és", "FIFO": "fifo", "OWASP": "ouáspi",
-    "YAML": "iâmel", "prompt.yaml": "prompt ponto iâmel", "TDD": "tê dê dê", "MVP": "eme vê pê", "JSON": "djêison", "Scrum": "iscrâm", "N8N": "ene oito ene", "API": "a pê í", "Eric": "érric", "Ries": "ríis", "IaaS": "iás", "PaaS": "pás", "SaaS": "sás", "Strategy": "istrátedji", "fuzzy": "fâzi", "Supabase": "supabeise", "SAST": "sást", "DAST": "dást", "LGPD": "éle gê pê dê",
+    "YAML": "iâmel", "prompt.yaml": "prompt ponto iâmel", "TDD": "tê dê dê", "MVP": "eme vê pê", "JSON": "djêison", "Scrum": "iscrâm", "N8N": "ene oito ene", "API": "a pê í", "Eric": "érric", "Ries": "ríis", "IaaS": "iás", "PaaS": "pás", "SaaS": "sás", "Strategy": "istrátedji", "fuzzy": "fâzi", "Supabase": "supabeise", "DevSecOps": "dév séc óps", "SCA": "ésse cê á", "Dockerfile": "dóquer fáil", "Kubernetes": "cubernétis", "Compose": "compôuz", "Zero Trust": "zírou trâst", "Trust": "trâst", "VPN": "vê pê ene", "ARM": "arm", "Trivy": "trívi", "BSIMM": "bíssim", "scanner": "iscâner", "shift left": "chíft léft", "Shift everywhere": "chíft évriuer", "firewall": "fáiruol", "SAST": "sást", "DAST": "dást", "LGPD": "éle gê pê dê",
     "LLaMA": "lhama", "AI": "êi ái", "GenAI": "djen êi ái", "OpenAI": "oupen êi ái", "OpenAPI": "oupen a pê í",
     "CrewAI": "cru êi ái", "LiteLLM": "láite éle éle eme", "HyDE": "ráide", "ITER-RETGEN": "íter rétjen",
     "TypeORM": "táipe ó érre eme", "Query2Doc": "cuéri tu dóc", "E2E": "ponta a ponta", "UI": "u í",

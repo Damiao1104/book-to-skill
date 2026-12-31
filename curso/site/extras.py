@@ -149,7 +149,9 @@ EXTRAS = {
  "No debugging, peça <b>hipóteses</b> antes da correção, e exija a causa.",
  "Confira se o <b>pacote sugerido existe</b>: nomes inventados podem ser registrados por atacantes.",
  "TDD: <b>vermelho, verde, refatorar</b>. O teste que falha diz ao agente quando parar.",
- "Agente sem confirmações, só em ambiente <b>isolado e descartável</b>."],
+ "Agente sem confirmações, só em ambiente <b>isolado e descartável</b>.",
+ "<b>Dockerfile</b> é a receita, <b>imagem</b> é o pacote, <b>container</b> é a imagem rodando.",
+ "Dado que precisa durar fica em <b>volume</b>, fora do container."],
 "questoes": [
  ("e","Pedir testes com base apenas no código garante que os defeitos serão encontrados.","O teste passa a descrever o que o código faz, inclusive o erro."),
  ("c","Pacotes sugeridos pela IA podem não existir, e um atacante pode registrar esse nome.","Por isso se verifica existência, dono e histórico antes de instalar."),
@@ -162,6 +164,8 @@ EXTRAS = {
  (["Curto, dizendo como rodar e testar e apontando para os detalhes","Com toda a documentação colada","Com as senhas do ambiente","Vazio, para economizar tokens"],"Como deve ser o arquivo de entrada de contexto do repositório?","O agente lê o resto quando precisar."),
  (["A classe depende de coisas demais", "A linguagem é lenta", "Faltam comentários", "O teste deveria ser apagado"], "Um teste exige simular oito objetos. O que isso costuma indicar?", "O teste difícil é um aviso sobre o design: o acoplamento está alto."),
  ("e", "Para evitar o cansaço de aprovação, o melhor é desligar todas as confirmações do agente na sua máquina.", "Libere só o que é seguro e repetido. Sem confirmações, apenas em ambiente isolado e descartável."),
+ (["A porta não foi mapeada para a máquina", "A imagem não tem volume", "Falta o Kubernetes", "O Dockerfile está no repositório"], "A aplicação roda no container, mas o navegador do seu computador não abre a página. Qual é a causa mais provável?", "O container tem rede própria. É preciso mapear a porta para a máquina hospedeira."),
+ ("e", "Um container isola tanto quanto uma máquina virtual, porque também carrega um sistema operacional completo.", "O container compartilha o núcleo do hospedeiro. É mais leve, mas o isolamento é menor."),
 ]},
 6: {
 "legenda": "Cada camada contém a anterior: o que você pede, o que o modelo vê e o sistema em que ele trabalha.",
@@ -269,7 +273,9 @@ EXTRAS = {
  "Task que pede informação está <b>pausada</b>, não com erro.",
  "O nome atual do cartão é <b>agent-card.json</b>; agent.json é o antigo.",
  "Segredos entram na <b>execução</b>, nunca na imagem Docker.",
- "Todo dado de entrada é <b>suspeito</b>, até o do seu próprio servidor."],
+ "Todo dado de entrada é <b>suspeito</b>, até o do seu próprio servidor.",
+ "<b>Autenticar</b> é saber quem é; <b>autorizar</b> é checar o que pode, inclusive se é o <b>dono</b> do dado.",
+ "API sem inventário: a <b>versão antiga</b> continua sendo a porta de entrada."],
 "questoes": [
  ("e","Uma task do A2A que pede mais informação terminou com falha.","É um estado de pausa. O cliente responde na mesma task e o trabalho continua."),
  ("c","No A2A, um agente pede trabalho a outro sem conhecer os prompts ou ferramentas internas dele.","O outro agente continua uma caixa fechada."),
@@ -282,6 +288,9 @@ EXTRAS = {
  (["Dados estruturados","Texto livre","Imagem do resultado","Áudio"],"Outro programa vai ler a resposta do agente. Qual tipo de parte preferir?","E valide antes de usar."),
  (["Quando o modelo precisa escolher, em tempo real, qual ferramenta usar", "Quando um programa chama sempre o mesmo endereço", "Quando as etapas são fixas", "Quando não há nenhum modelo envolvido"], "Quando o MCP compensa mais?", "Chamada fixa pede API. Etapas fixas pedem automação."),
  ("c", "O texto devolvido por um servidor MCP pode conter instruções maliciosas.", "O modelo lê esse texto. Por isso, prefira origem conhecida e permissões mínimas."),
+ ("e", "Uma API que só existe na rede interna não precisa verificar quem a chama.", "Um invasor que entra por outro ponto alcança essa API. Cada chamada deve provar identidade e permissão."),
+ (["Desligar a versão 1", "Documentar melhor a versão 2", "Aumentar o limite de chamadas", "Trocar o nome da versão 2"], "A falha foi corrigida na versão 2 da API, mas o ataque continua. O que provavelmente faltou?", "Se a versão antiga segue no ar, a brecha segue com ela."),
+ ("e", "O mesmo usuário apareceu em dois países em poucos minutos. Isso prova que a credencial foi roubada.", "É um sinal forte, mas uma VPN produz o mesmo efeito. Peça nova confirmação."),
 ]},
 10: {
 "legenda": "Autonomia se conquista em degraus. Cada um exige histórico medido no anterior, e um botão de desligar.",
@@ -299,7 +308,10 @@ EXTRAS = {
  "Quatro sinais de ouro: <b>latência, tráfego, erros, saturação</b>.",
  "Duas coisas juntas são <b>pista</b>, não causa.",
  "O runbook manual precisa funcionar com a <b>IA fora do ar</b>.",
- "<b>Provisionar</b> cria, <b>configurar</b> ajusta, <b>deploy</b> coloca a versão no ar."],
+ "<b>Provisionar</b> cria, <b>configurar</b> ajusta, <b>deploy</b> coloca a versão no ar.",
+ "Chave vazada no repositório: <b>revogue</b>. Apagar a linha não basta.",
+ "Ordem da esteira: <b>segredos, dependências, código, infraestrutura e imagem, aplicação viva</b>.",
+ "Fixe ações de terceiros pelo <b>commit completo</b>, não pela etiqueta."],
 "questoes": [
  ("e","SAST testa a aplicação em execução, e DAST analisa o código sem executar.","É o contrário: SAST é estático e DAST é dinâmico."),
  ("c","Durante um incidente, mitigar o impacto vem antes de descobrir a causa.","Preserve as evidências e investigue depois."),
@@ -311,6 +323,11 @@ EXTRAS = {
  (["Só leitura, sugestão, execução com aprovação, autonomia em baixo risco","Autonomia total desde o primeiro dia","Execução com aprovação, só leitura, sugestão","Sugestão, autonomia total, só leitura"],"Qual é a ordem segura para adotar um agente operacional?","Cada degrau exige um histórico medido no anterior."),
  (["Métodos estatísticos detectam e o modelo de linguagem explica","O modelo de linguagem lê toda a telemetria o tempo todo","Só alertas manuais","Um painel sem pergunta definida"],"Qual divisão de trabalho é mais barata e confiável para anomalias?","Detecção estatística é barata e constante; a explicação é onde o modelo ajuda."),
  ("e", "Se a IA dobra a velocidade de escrever código, a entrega ao usuário dobra junto.", "A última milha, com integração, homologação e deploy, pode virar o gargalo."),
+ (["Revogar a chave e gerar outra", "Apagar a linha em um novo commit", "Tornar o repositório privado", "Renomear a variável"], "Uma chave de acesso foi enviada ao repositório. Qual é a primeira providência?", "A chave fica no histórico e pode já ter sido copiada. Só a revogação a torna inútil."),
+ (["SCA", "DAST", "SAST", "Varredura de segredos"], "Qual verificação compara as bibliotecas de terceiros com bases de falhas conhecidas?", "É a análise de composição de software."),
+ ("e", "Depois de bloquear o ataque no firewall de aplicação, a falha está corrigida.", "O firewall é contenção. A causa continua no código e precisa de correção."),
+ ("c", "Uma ferramenta de segurança usada na esteira também pode ser comprometida e roubar segredos.", "Aconteceu com a ação do Trivy em 2026. Fixe o commit e limite as permissões."),
+ (["Uma pessoa aprova a ida para produção", "Não há testes automáticos", "Tudo é feito à mão", "Só se publica uma vez por ano"], "O que diferencia a entrega contínua da implantação contínua?", "Na implantação contínua, o que passa nos testes vai direto ao ar."),
 ]},
 11: {
 "legenda": "Cada passagem muda de onde vem o seu resultado, e exige abandonar hábitos que davam certo antes.",
@@ -328,7 +345,8 @@ EXTRAS = {
  "Critique o <b>trabalho</b>, não a pessoa.",
  "Se ninguém <b>volta</b>, atrair mais gente só acelera o desperdício.",
  "<b>MVP</b> é o menor teste da suposição mais arriscada, não um produto ruim.",
- "Canais de comunicação: <b>n × (n − 1) ÷ 2</b>."],
+ "Canais de comunicação: <b>n × (n − 1) ÷ 2</b>.",
+ "No portfólio, a ferramenta rodando <b>em uma esteira</b> vale mais do que um relatório salvo à mão."],
 "questoes": [
  ("c","Avisar cedo sobre um atraso costuma preservar mais confiança do que uma entrega brilhante de vez em quando.","Reputação depende também da previsibilidade."),
  ("e","Delegar um resultado é dizer exatamente como cada passo deve ser feito.","Isso é delegar tarefa. No resultado, definem-se o esperado e os limites."),
@@ -341,6 +359,7 @@ EXTRAS = {
  (["Conversar com pessoas que vivem o problema","Criar o logotipo","Escrever o código completo","Contratar uma equipe"],"No projeto final, o que vem logo depois de escolher o problema?","Depois se testa a menor solução possível."),
  (["45", "10", "20", "90"], "Quantos canais de comunicação existem em um time de dez pessoas?", "Dez vezes nove, dividido por dois. Com cinco pessoas, são dez."),
  (["Total de cadastros desde o lançamento", "Clientes que voltaram na segunda semana", "Taxa de pagamento por grupo de entrada", "Cancelamentos no mês"], "Qual destas é uma métrica de vaidade?", "O total só cresce e não ajuda a decidir."),
+ ("e", "Um alerta de gasto na nuvem interrompe a cobrança quando o limite é atingido.", "O alerta apenas avisa. Desligar e apagar os recursos continua sendo tarefa sua."),
 ]},
 }
 

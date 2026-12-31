@@ -48,6 +48,18 @@
 - MCP, API ou automação visual?
   Se um programa chama sempre a mesma coisa, use a API. Se são etapas fixas entre serviços, uma ferramenta como o N8N resolve. MCP compensa quando o modelo precisa escolher, em tempo real, qual ferramenta usar.
 
+## APIs e confiança zero
+- A rede interna não é um muro
+  Quem entra por uma única fresta tenta passar de um serviço a outro: é o movimento lateral. APIs internas costumam ser as menos protegidas, porque alguém supôs que ninguém chegaria ali. Um servidor MCP interno tem o mesmo problema.
+- Zero Trust na prática
+  Estar dentro da rede não dá confiança a ninguém. Cada chamada prova quem é e o que pode fazer. Isso não impede toda invasão, mas limita o estrago ao que aquela identidade alcança. Por isso, dê a cada serviço uma credencial própria e mínima.
+- Autenticado não quer dizer autorizado
+  Saber quem é o usuário não basta. Se ele troca o número do pedido no endereço e vê o pedido de outra pessoa, falta checar o dono. Essa falha é a primeira da lista da OWASP para APIs, na edição de 2023.
+- Inventário: a versão 1 esquecida
+  Corrigir a falha na versão 2 e deixar a versão 1 no ar não resolve: o invasor só troca o número no endereço. Liste todas as APIs, com dono e data de fim. A OWASP trata a falta de inventário como risco próprio, o nono da lista.
+- Quando a credencial é verdadeira
+  Se roubaram uma chave válida, a senha confere. O que denuncia é o comportamento: dois países em poucos minutos, volume fora do comum. É sinal, e não prova, porque uma VPN produz o mesmo efeito. Peça nova confirmação antes de bloquear.
+
 ## Prática e revisão
 - Exercício: seu servidor MCP
   Crie um servidor que busca em uma pasta de documentos em Markdown, com uma tool de busca e um resource por arquivo. Empacote em Docker, monte a pasta somente para leitura e confirme que ele não acessa nada fora dela.
