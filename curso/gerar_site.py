@@ -85,7 +85,7 @@ def gerar(saida: str) -> dict:
         with open(acervo, encoding="utf-8") as f:
             curso["acervo"] = json.load(f)
     os.makedirs(saida, exist_ok=True)
-    for nome in ("index.html", "app.js", "figuras.js", "gerador.js"):
+    for nome in ("index.html", "app.js", "figuras.js", "gerador.js", "mapa.js"):
         shutil.copy(os.path.join(AQUI, "site", nome), os.path.join(saida, nome))
     with open(os.path.join(saida, "dados.js"), "w", encoding="utf-8") as f:
         f.write("window.CURSO=" + json.dumps(curso, ensure_ascii=False, indent=0) + ";\n")

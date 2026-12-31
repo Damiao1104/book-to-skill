@@ -154,11 +154,11 @@ function abre(n){
   const x=D[n-1];
   $('corpo').innerHTML=`<div class="conteudo"><div class="card"><h2>${esc(x.titulo)}</h2><p>${esc(x.intro)}</p><h3>Ao final, você deve conseguir</h3><ul class="obj">${x.objetivos.map(o=>`<li>${esc(o)}</li>`).join('')}</ul></div>
   <div class="card"><figure class="pic">${FIGURAS[n]}<figcaption>${esc(x.legenda)}</figcaption></figure></div></div>
-  <p class="tip">${x.dica}</p>${gerador.html(n)}
+  <p class="tip">${x.dica}</p><div class="gpSlot" id="gpAula"></div>
   <div class="cabec"><h2>Jogo: ${esc(x.jogo.t)}</h2><span id="gs" class="small" aria-live="polite"></span></div><div class="game" id="game"></div>
   <div class="cabec"><h2>Texto da aula</h2><button class="b pri" id="treinar">Treinar esta disciplina</button></div>
   <div class="texto" style="--cor:${cor(n)}">${x.secoes.map(c=>`<div class="sec">${c.t.map((t,i)=>`<div class="t">${i?'':`<h3>${esc(c.h)}</h3>`}<h4>${esc(t[0])}</h4><p>${esc(t[1])}</p></div>`).join('')}</div>`).join('')}</div>${acervo(n)}`;
-  jogo(x.jogo);gerador.liga();
+  jogo(x.jogo);
   $('treinar').onclick=()=>{$('fDis').value=n;$('fSit').value='';$('fTipo').value='';filtra();location.hash='treino'};
 }
 function jogo(j){
@@ -212,14 +212,18 @@ let certeza=0;$('zerar').onclick=()=>{if(!certeza){certeza=setTimeout(()=>{certe
 $('refazer').onclick=()=>{$('fDis').value='';$('fTipo').value='';$('fSit').value='erradas';filtra();location.hash='treino'};
 
 /* ---------- navegacao ---------- */
-let aba='aula';
+let aba='mapa';
+function verParte(d,sec){const h=D[d-1].secoes[sec].h,i=D[d-1].slides.findIndex(x=>x.k==='sec'&&x.h===h);if(tocando)para();st.pos[d]=Math.max(0,i);abre(d);location.hash='aula-'+d;scrollTo(0,0)}
 function rota(){
   const h=location.hash.slice(1),m=/^aula-(\d+)$/.exec(h);
-  aba=['resumo','treino','erros'].includes(h)?h:'aula';
+  const et=/^etapa-(\w+)$/.exec(h),k=et&&Object.hasOwn(ETAPAS,et[1])?et[1]:'';
+  aba=['resumo','treino','erros'].includes(h)?h:m?'aula':'mapa';
   if(aba!=='aula'&&tocando)para();
   if(m&&D[m[1]-1]&&+m[1]!==st.d)abre(+m[1]);
   for(const b of document.querySelectorAll('[role=tab]')){const on=b.dataset.tab===aba;b.setAttribute('aria-selected',on);$(b.dataset.tab).hidden=!on}
   if(aba==='erros')erros();
+  if(aba==='mapa'){const mudou=mapa.aberta()!==k;mapa.abre(k,verParte);if(k)gerador.monta($('gpMapa'),k);if(mudou)scrollTo(0,0)}
+  if(aba==='aula')gerador.monta($('gpAula'),st.d);
 }
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){location.hash=b.dataset.tab==='aula'?'aula-'+st.d:b.dataset.tab;scrollTo(0,0)}};
 addEventListener('hashchange',rota);
@@ -239,7 +243,7 @@ addEventListener('keydown',e=>{
 const tot=Object.values(AUD).reduce((a,x)=>a+x.fim,0)/60,hora=tot?` em ${Math.floor(tot/60)}h${String(Math.round(tot%60)).padStart(2,'0')}`:'';
 $('sub').textContent=`${D.reduce((a,x)=>a+x.slides.length,0)} slides narrados${hora}, um jogo por disciplina, resumo e ${Q.length} questões comentadas.`;
 /* usado por gravar_videos.py */
-window.cena=(d,ns,nf)=>{document.body.classList.add('gravar');if(st.d!==d||!$('corpo').firstChild)abre(d);s=ns;f=nf;desenha()};
+window.cena=(d,ns,nf)=>{document.body.classList.add('gravar');$('aula').hidden=false;$('mapa').hidden=true;if(st.d!==d||!$('corpo').firstChild)abre(d);s=ns;f=nf;desenha()};
 const mm=/^#aula-(\d+)$/.exec(location.hash);if(mm&&D[mm[1]-1])st.d=+mm[1];
 abre(st.d);filtra();erros();rota();
 if('speechSynthesis'in window)speechSynthesis.getVoices();

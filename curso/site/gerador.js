@@ -64,7 +64,42 @@ const TEMAS={
   ['Estudo de caso','chat','Transformar um projeto meu em um estudo de caso para o portfólio.','Problema, decisões, resultado e o que eu faria diferente.'],
   ['Treinar entrevista','chat','Simular uma entrevista técnica, uma pergunta por vez, e comentar cada resposta.','Vaga de engenharia de software com IA.'],
   ['Validar uma ideia','chat','Planejar um teste rápido e barato para validar uma ideia de produto.','Definir antes o resultado que me faria desistir.']]]};
-const tema=n=>TEMAS[n]||TEMAS[2], PRONTO_EM=[2,10], ESTEIRA=TEMAS[2][1][0];
+Object.assign(TEMAS,{dev:TEMAS[2],ops:TEMAS[10],
+planejar:['Planejamento de software seguro: requisitos, riscos, ameaças e decisões. Peça requisito com número, o que fica fora do escopo, ameaças com a resposta para cada uma, plano para voltar atrás e critério de aceite que dê para testar.',[
+  ['Planejar do zero','chat','Me ajudar a planejar um software do zero, dos requisitos à análise de riscos.','Fazer perguntas antes de escrever. No fim, quero requisitos por prioridade, riscos e os primeiros passos.'],
+  ['Análise de ameaças','chat','Fazer a análise de ameaças de uma funcionalidade nova.','Usar as quatro perguntas: o que construímos, o que pode dar errado, o que faremos e se foi suficiente.'],
+  ['PRD','chat','Escrever o PRD de um produto a partir das minhas anotações.','Separar problema, usuários, requisitos por prioridade, o que fica fora e como medir o sucesso.'],
+  ['Dividir em tarefas','codigo','Transformar uma especificação em tarefas pequenas, com ordem e critério de aceite.','Cada tarefa precisa caber em um pull request.']]],
+codigo:['Desenvolvimento seguro. Peça leitura do projeto antes de editar, mudança pequena, validação de entrada, conferência de permissão no servidor, nenhum segredo no código e testes como prova.',[
+  ['Implementar','codigo','Implementar uma funcionalidade a partir da especificação, em etapas pequenas.','Apresentar o plano antes. Um teste por critério de aceite.'],
+  ['Revisão segura','codigo','Revisar um pull request procurando falhas de segurança.','Permissão entre usuários, validação de entrada, segredos e dados pessoais em registros.'],
+  ['Refatorar','codigo','Refatorar um módulo sem mudar o comportamento.','Garantir testes antes de mexer. Uma mudança por commit.'],
+  ['Tratar achados do SAST','codigo','Analisar os achados da análise estática e separar falha real de alarme falso.','Tabela com achado, é real ou não, motivo e correção.']]],
+build:['Build automatizado e seguro. Cobre versões fixadas, análise de dependências, imagem pequena construída uma única vez, SBOM e regra clara do que bloqueia.',[
+  TEMAS[2][1][0],
+  ['Esteira de build','codigo','Criar a esteira que compila, testa e gera a imagem a cada pull request.','Até 10 minutos. Usar cache. Nenhum segredo nos registros.'],
+  ['Analisar dependências','codigo','Analisar as dependências do projeto e montar um plano de atualização.','Separar o que tem falha conhecida, o que está abandonado e o que pode ser removido.'],
+  ['Melhorar o Dockerfile','codigo','Melhorar o Dockerfile para ficar menor, mais rápido e mais seguro.','Mostrar o tamanho antes e depois. Usuário sem privilégio de administrador.']]],
+testes:['Testes e verificação de segurança. Cobre caminho triste, casos de borda, permissão entre usuários, resultado esperado explícito e proibição de desligar teste para passar.',[
+  ['Plano de testes','chat','Montar o plano de testes de uma funcionalidade a partir dos critérios de aceite.','Caminho feliz, caminho triste, casos de borda e permissões.'],
+  ['Escrever testes','codigo','Escrever os testes que faltam em um módulo, a partir da regra de negócio e não do código.','Cada teste deve falhar se a regra for quebrada.'],
+  ['Configurar o DAST','codigo','Configurar o teste dinâmico de segurança com OWASP ZAP em homologação.','Rodar só contra o meu ambiente de homologação. Nunca em produção.'],
+  ['Testar permissões','codigo','Criar testes que provem que um usuário não acessa dados de outro.','Cobrir leitura, alteração e exclusão em todos os endpoints.']]],
+deploy:['Deploy seguro em nuvem. Cobre mesma imagem em todos os ambientes, menor permissão, aprovação humana, liberação gradual, verificação de saúde e volta à versão anterior já ensaiada.',[
+  ['Esteira de deploy','codigo','Criar a etapa de deploy com homologação, aprovação e produção.','A mesma imagem nos dois ambientes. Voltar sozinho se a saúde falhar.'],
+  ['Terraform','codigo','Escrever a infraestrutura da minha aplicação em Terraform.','Mostrar o plano antes de aplicar. Estado remoto protegido e nenhum segredo no código.'],
+  ['Kubernetes','codigo','Escrever e revisar os manifestos de Kubernetes da aplicação.','Limites de recurso, verificação de saúde e contêiner sem privilégio de administrador.'],
+  ['Plano de volta','chat','Escrever o plano para voltar atrás em um deploy, incluindo o banco de dados.','Passos, quem decide, quanto tempo leva e como ensaiar.']]],
+operar:['Operação e monitoramento. Cobre SLO, alertas que pedem ação, evidência para cada hipótese, estabilizar antes de investigar, aprovação humana para agir e postmortem sem culpados.',[
+  TEMAS[10][1][1],TEMAS[10][1][3],
+  ['Runbook','chat','Escrever o runbook de um alerta, para quem está de plantão às três da manhã.','Como confirmar, como estabilizar, quando chamar outra pessoa.'],
+  ['Postmortem','chat','Escrever um postmortem a partir da linha do tempo de um incidente.','Sem apontar culpados. Ações com dono e prazo. Marcar o que ainda não se sabe.']]],
+sec:['Segurança em todo o ciclo. Só para sistemas da própria pessoa. Cobre ameaças, menor permissão, barreiras que bloqueiam pouco e certo, prazos por gravidade e prova de que cada barreira funciona.',[
+  TEMAS[2][1][0],
+  ['Diagnóstico','chat','Avaliar a maturidade de segurança do meu processo de desenvolvimento.','Perguntar uma etapa por vez e terminar com as três melhorias de maior retorno.'],
+  ['Priorizar falhas','chat','Priorizar uma lista de vulnerabilidades encontradas pelos scanners.','Considerar se é explorável, se está exposta e se já existe correção.'],
+  ['Segurança de IA','chat','Avaliar os riscos de uma aplicação que usa modelos de IA.','Injeção de prompt, vazamento de dados, ferramentas com poder demais e custo.']]]});
+const tema=n=>TEMAS[n]||TEMAS[2], PRONTO_EM=[2,10,'dev','ops','sec','build'], ESTEIRA=TEMAS[2][1][0];
 const PRONTO=`# Papel
 Você é responsável por montar a esteira de DevSecOps deste repositório. Trabalhe como quem vai mantê-la depois: simples, rápida e fácil de entender.
 
@@ -118,7 +153,7 @@ function escolhe(n){
   atual=n;est=tudo.d[n]={pedido:'',det:'',dest:tema(n)[1][0][1],saida:'',notas:[],...tudo.d[n]};
   if(!DESTINOS[est.dest])est.dest='codigo';
 }
-const nome=n=>CURSO.disciplinas[n-1].titulo;
+const nome=n=>ETAPAS[n]?.nl||CURSO.disciplinas[n-1]?.titulo||'Curso';
 const salva=()=>{try{localStorage.setItem(CHAVE,JSON.stringify(tudo))}catch{}};
 const pronto=window.claude?.use?window.claude.use('sample').then(f=>{sample=f||null;modo()}).catch(()=>{}):Promise.resolve();
 
@@ -217,7 +252,7 @@ async function gera(ajuste){
 }
 function carrega(h){Object.assign(est,{pedido:h.pedido,det:h.det,dest:h.dest,saida:h.saida||'',notas:h.notas||[]});salva();$('gpPedido').value=est.pedido;$('gpDet').value=est.det;$('gpDest').value=est.dest;mostra()}
 const html=()=>`<div class="cabec" id="gp"><h2>Gerador de prompts</h2></div><div class="card gp">
-  <p>Diga o que você quer que a IA faça. Você recebe um prompt pronto para copiar, com os cuidados desta disciplina. Comece por um exemplo ou escreva o seu pedido.</p>
+  <p>Diga o que você quer que a IA faça. Você recebe um prompt pronto para copiar, com os cuidados desta parte do curso. Comece por um exemplo ou escreva o seu pedido.</p>
   <div class="chips">${tema(atual)[1].map((x,i)=>`<button class="b" data-x="${i}">${esc(x[0])}</button>`).join('')}</div>
   <label for="gpPedido">O que você quer que a IA faça?</label>
   <textarea id="gpPedido" rows="3" maxlength="4000" placeholder="Ex.: ${esc(tema(atual)[1][0][2])}">${esc(est.pedido)}</textarea>
@@ -249,5 +284,7 @@ function liga(){
   $('gpHist').onclick=e=>{const b=e.target.closest('[data-h]');if(b&&parado()){carrega(tudo.hist[b.dataset.h]);diz('Prompt recuperado.')}};
   modo();mostra();
 }
-return{html:n=>{escolhe(n);return html()},liga};
+/* os campos tem id fixo: so existe um gerador na pagina por vez */
+function monta(el,n){if(!el||(atual===n&&el.firstChild))return;document.querySelectorAll('.gpSlot').forEach(x=>x.innerHTML='');escolhe(n);el.innerHTML=html();liga()}
+return{monta};
 })();
