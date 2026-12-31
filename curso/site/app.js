@@ -154,11 +154,11 @@ function abre(n){
   const x=D[n-1];
   $('corpo').innerHTML=`<div class="conteudo"><div class="card"><h2>${esc(x.titulo)}</h2><p>${esc(x.intro)}</p><h3>Ao final, você deve conseguir</h3><ul class="obj">${x.objetivos.map(o=>`<li>${esc(o)}</li>`).join('')}</ul></div>
   <div class="card"><figure class="pic">${FIGURAS[n]}<figcaption>${esc(x.legenda)}</figcaption></figure></div></div>
-  <p class="tip">${x.dica}</p>
+  <p class="tip">${x.dica}</p>${gerador.html(n)}
   <div class="cabec"><h2>Jogo: ${esc(x.jogo.t)}</h2><span id="gs" class="small" aria-live="polite"></span></div><div class="game" id="game"></div>
   <div class="cabec"><h2>Texto da aula</h2><button class="b pri" id="treinar">Treinar esta disciplina</button></div>
   <div class="texto" style="--cor:${cor(n)}">${x.secoes.map(c=>`<div class="sec">${c.t.map((t,i)=>`<div class="t">${i?'':`<h3>${esc(c.h)}</h3>`}<h4>${esc(t[0])}</h4><p>${esc(t[1])}</p></div>`).join('')}</div>`).join('')}</div>${acervo(n)}`;
-  jogo(x.jogo);
+  jogo(x.jogo);gerador.liga(n);
   $('treinar').onclick=()=>{$('fDis').value=n;$('fSit').value='';$('fTipo').value='';filtra();location.hash='treino'};
 }
 function jogo(j){

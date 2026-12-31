@@ -66,6 +66,8 @@ svg .cx{fill:light-dark(#fff,#2a3036);stroke:currentColor;stroke-width:1.5}svg .
 .grow .gb{display:flex;gap:6px;flex-wrap:wrap}.grow button{font:600 14px Inter,sans-serif;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 12px;min-height:44px;cursor:pointer}
 .grow.ok{border-color:var(--ok);background:var(--okbg)}.grow.bad{border-color:var(--red);background:var(--errbg)}.grow .why{grid-column:1/-1;font-size:14.5px}
 .acervo{list-style:none;margin:0;padding:0}.acervo li{padding:10px 0;border-top:1px solid var(--line)}.acervo a{color:inherit;font-weight:600;overflow-wrap:anywhere}.acervo span{display:block;color:var(--mut)}
+.gp label{display:block;font-weight:600;margin:16px 0 6px}.gp textarea,.gp input{width:100%;font:16px/1.5 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}.gp textarea{resize:vertical;display:block}.gp p{margin:0 0 10px;max-width:70ch}.gp #gpAviso:empty{display:none}.gp #gpAviso{font-weight:600}.gp .nav2{margin-bottom:12px}.chips{display:flex;flex-wrap:wrap;gap:8px}.aj{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.hist{list-style:none;margin:0;padding:0;display:grid;gap:6px}.hist button{width:100%;text-align:left;padding:8px 12px}
+.gp [hidden]{display:none!important}
 .texto{margin-top:18px;columns:2 420px;column-gap:40px}.texto .sec{break-inside:auto;margin-bottom:20px}.texto h3{margin:0 0 6px;padding-top:8px;border-top:3px solid var(--cor)}.texto p{margin:0 0 6px}.texto .t{break-inside:avoid}
 .cabec{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:end;margin:30px 0 10px}.cabec h2{margin:0}
 /* resumo */
@@ -159,6 +161,7 @@ body.gravar>*:not(main),body.gravar .ctrl,body.gravar .lateral,body.gravar .avis
 <audio id="som" preload="none"></audio>
 <script src="dados.js"></script>
 <script src="figuras.js"></script>
+<script src="gerador.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
