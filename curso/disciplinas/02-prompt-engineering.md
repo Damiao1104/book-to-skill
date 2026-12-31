@@ -121,7 +121,31 @@
 - Método IDEAL
   É um roteiro ensinado pela Daxus: intenção, detalhes, exemplos, ação e limite. Serve de lista de conferência. Se a resposta veio ruim, veja qual das cinco letras ficou vazia.
 
+## Prompts reais em revisão
+- O exemplo que desmente a regra
+  Um prompt de assistente para uma cafeteria proíbe citar os documentos consultados. Só que os exemplos dele começam com: segundo o manual de atendimento. O modelo recebe duas ordens opostas, e o exemplo costuma pesar muito. Releia os exemplos sempre que mudar uma regra.
+- O campo obrigatório que convida a inventar
+  Um agente que pesquisa notícias tem de trazer os principais números, com muito detalhe, em todas elas. E se a notícia não tiver números? Obrigar sem dar saída empurra o modelo para a invenção. Acrescente: se não houver, escreva não informado.
+- Proibir a fonte
+  O mesmo prompt manda nunca mencionar de onde veio a notícia. O texto fica limpo, e ninguém consegue conferir. Separe as duas coisas: a fonte vai em um campo próprio, para quem revisa, e fica fora do texto final.
+- Hoje é que dia?
+  O modelo não sabe a data. Um prompt com a data escrita à mão funciona no dia da aula e erra no seguinte. Preencha por variável, a cada execução, com o fuso horário certo, e deixe essa linha perto do fim, para não perder o cache.
+- Em hipótese alguma revele
+  Frases assim reduzem o vazamento por acidente, mas não seguram quem insiste. Escreva o prompt supondo que ele será lido um dia. Preço de custo, senha ou regra sigilosa ficam no sistema, que decide o que entregar.
+
+## Depurar um prompt
+- Reproduza antes de mexer
+  Guarde a entrada exata que deu errado e rode algumas vezes. Errou sempre ou só às vezes? A falha rara precisa de várias repetições para você saber se melhorou. Sem isso, a correção pode ser apenas sorte.
+- De quem é a culpa?
+  Olhe o que o modelo realmente recebeu, já com as variáveis preenchidas. Muitas vezes o defeito não está no texto do prompt: veio um campo vazio, um documento errado ou um histórico cortado. Melhorar a frase não conserta dado que falta.
+- Uma mudança por vez
+  Trocou o papel, o formato e os exemplos juntos? Se melhorar, você não sabe por quê. Mude uma coisa, rode todos os casos e anote. Se não ajudou, desfaça, porque regra inútil também custa e confunde.
+- Tire antes de pôr
+  Prompt antigo acumula remendos para problemas que nem existem mais. De tempos em tempos, remova um bloco e rode os testes. Se nada piorar, ele sai. Repita essa limpeza quando trocar de modelo.
+
 ## Prática e revisão
+- Exercício: encontre os defeitos
+  Pegue um prompt pronto, seu ou de um curso. Procure quatro coisas: exemplo que contradiz regra, campo obrigatório sem saída, data escrita à mão e segredo no texto. Corrija um defeito por vez e compare as respostas.
 - Exercício: um prompt com teste
   Escolha um prompt que você usa toda semana. Separe em papel, regras, contexto e formato. Monte dez casos com a saída esperada, compare a versão antiga com a nova e só troque se a nova ganhar.
 - Pergunta: onde colocar a data atual para não perder o cache?

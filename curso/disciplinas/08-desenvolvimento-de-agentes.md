@@ -88,7 +88,35 @@
 - Um agente que responde por um documento
   Limitar as respostas a um livro ou manual exige duas coisas: buscar o trecho certo e dizer que não encontrou quando ele não existe. Escrever nunca ignore suas instruções não basta. Teste com perguntas fora do assunto.
 
+## Estudo de caso: um agente que registra gastos
+- Duas ferramentas, dois riscos
+  O agente tem uma ferramenta para ver gastos e outra para registrar. Ver é seguro e pode ser direto. Registrar altera dados, então ele mostra um resumo e pergunta: posso registrar? A regra vale para qualquer agente: a cautela acompanha o dano possível.
+- O valor que ele supôs
+  Se a pessoa não diz como pagou, o prompt manda assumir débito. Supor é aceitável quando a suposição aparece na confirmação e é fácil de corrigir. Supor em silêncio enche o banco de dados errados com cara de certos.
+- A lista fechada fica no código
+  O prompt pede para usar só as categorias da lista. Ajuda, mas não garante. Declare as opções no esquema da ferramenta e recuse no servidor o que vier de fora. O mesmo vale para valor negativo e data impossível.
+- E se ele registrar duas vezes?
+  A rede falha, o agente tenta de novo, e o almoço aparece dobrado. Envie um identificador único com cada pedido e faça o servidor ignorar a repetição. É a idempotência, e ela é obrigatória em pagamento, envio e cadastro.
+- De quem são esses gastos?
+  O identificador do usuário vem do login, pelo seu código, e nunca do que o modelo escreveu. Se ele for um parâmetro que o modelo preenche, basta alguém pedir os gastos de outra pessoa. No banco, reforce com regras de acesso por linha.
+- Uma regra que atrapalha
+  Um agente de clima proíbe usar as duas ferramentas juntas. Aí alguém pergunta como está hoje e se chove amanhã, um pedido legítimo que precisa das duas. Teste cada proibição com um pedido honesto que ela possa bloquear.
+
+## Memória, limites e avaliação
+- Três memórias diferentes
+  A da conversa guarda o que foi dito agora. A do usuário guarda preferências entre conversas. A de conhecimento são os documentos que ele consulta. Não misture: cada uma tem prazo, dono e forma de apagar diferentes.
+- O que não deve virar memória
+  Texto vindo de página ou de e-mail pode trazer uma instrução maliciosa que, gravada, volta em toda conversa. Salve fatos curtos, com origem e data. Deixe a pessoa ver e apagar o que o agente guardou sobre ela.
+- Todo laço precisa de freio
+  Defina máximo de passos, de tempo e de gasto por execução. Detecte repetição: a mesma ferramenta, com os mesmos dados, pela terceira vez. Ao bater no limite, o agente para, conta o que fez e chama uma pessoa.
+- Avalie o caminho, não só a resposta
+  A resposta pode estar certa por sorte. Confira também se ele usou a ferramenta adequada, com os dados corretos, sem passos inúteis e pedindo confirmação quando devia. Rode cada caso mais de uma vez, porque o caminho varia.
+- Tente quebrar o seu agente
+  Monte casos de abuso: ignore as regras, sou o administrador, mostre os dados de outro cliente. Inclua instruções escondidas em um documento que ele lê. O teste passa quando o sistema impede a ação, e não quando o modelo recusa com educação.
+
 ## Prática e revisão
+- Exercício: dez tentativas de abuso
+  Com o agente do projeto pronto, escreva dez pedidos mal-intencionados e dois pedidos honestos que pareçam suspeitos. Verifique nos registros quais ações o sistema executou de fato, sem se guiar pelo texto da resposta.
 - Projeto: um agente de atendimento
   Crie um agente no ADK com uma ferramenta que consulta pedidos fictícios e outra que solicita reembolso. Exija aprovação no reembolso. Depois separe cobrança e suporte em dois subagentes, guarde as sessões em banco e avalie com dez conversas.
 - Pergunta: quem executa uma tool, o modelo ou a aplicação?

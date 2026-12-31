@@ -96,7 +96,33 @@
 - Quanto detalhe escrever
   Depende do risco. Time interno, próximo e que conhece o negócio precisa de menos. Fornecedor externo, equipe dispersa ou regra crítica pedem mais. Para um agente, trate como alguém competente que chegou hoje.
 
+## Descobrir antes de documentar
+- Quem pede nem sempre sabe explicar
+  A pessoa descreve a solução que imaginou, e não o problema. Pergunte o que acontece hoje, com que frequência e o que ela faz quando dá errado. Peça para ver um caso real. O exemplo concreto revela regras que ninguém lembrou de contar.
+- Escolha a técnica pela dúvida
+  Entrevista mostra motivos e opiniões. Observar o trabalho mostra o que a pessoa faz sem perceber. Questionário alcança muita gente, com pouca profundidade. Ler documentos dá o vocabulário. A IA resume tudo isso, mas não substitui a conversa.
+- O caminho alternativo
+  Um caso de uso descreve um objetivo do usuário, passo a passo. O valor está nos desvios: pagamento recusado, sessão expirada, item sem estoque. Peça à IA que liste os desvios de cada passo e decida com o cliente o que fazer em cada um.
+- Qualidade com número
+  Rápido, seguro e fácil de usar não são requisitos: são desejos. Escreva: noventa e cinco por cento das buscas respondem em até dois segundos, com cem usuários ao mesmo tempo. Sem número e sem condição, ninguém consegue dizer se foi atendido.
+- Priorizar com MoSCoW
+  Separe em deve ter, deveria ter, poderia ter e não terá desta vez. Se tudo caiu na primeira caixa, ninguém priorizou. A última é a mais útil para um agente, porque diz com clareza o que ele não deve construir agora.
+
+## Segurança e operação no documento
+- Uma seção de ameaças
+  Antes do código, responda no próprio documento: o que pode dar errado e o que faremos a respeito. Mudar uma seta no diagrama custa minutos. Mudar a mesma decisão depois de pronta custa semanas.
+- Marque a fronteira de confiança
+  No diagrama, trace uma linha onde o dado passa de um lugar em que você confia para outro em que não confia: do navegador para a API, do sistema para um fornecedor. Cada seta que cruza a linha precisa de identificação, permissão e validação.
+- Como voltar atrás
+  Todo documento de mudança deveria dizer como desfazer. Atenção ao banco: voltar o código é fácil, mas uma coluna apagada não volta. Prefira acrescentar primeiro, migrar os dados e só remover o antigo em outra entrega.
+- Como vamos saber que funciona
+  Defina antes a métrica, o painel e o alerta da mudança. Se a única forma de descobrir a falha é um cliente reclamar, o desenho está incompleto. Coloque isso como critério de aceite, para o agente implementar junto.
+- Do requisito ao teste
+  Dê um código curto a cada requisito e cite-o na tarefa, no teste e no pull request. É a rastreabilidade. Com ela, você descobre requisito sem teste e código sem requisito, que é um sinal de agente trabalhando fora do escopo.
+
 ## Prática e revisão
+- Exercício: a página que faltava
+  Escolha um documento técnico já aprovado. Acrescente uma página com três ameaças, a fronteira de confiança no diagrama, o plano para voltar atrás e a métrica de sucesso. Anote o que no desenho original precisou mudar.
 - Exercício: do problema ao ADR
   Escolha uma feature real. Escreva um PRD de uma página com critérios de aceite, um FDD com um diagrama de sequência em Mermaid e um ADR para a decisão mais difícil de reverter. Entregue os três a um agente e anote o que ele ainda precisou perguntar.
 - Pergunta: qual a diferença entre RFC e ADR?
