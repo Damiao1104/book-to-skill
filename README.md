@@ -348,6 +348,7 @@ disciplina termina com exercícios e perguntas de revisão.
 ```bash
 python3 curso/gerar_mapa.py                  # tudo -> curso.mmap
 python3 curso/gerar_mapa.py --disciplina 3   # só uma -> disciplina-03.mmap
+python3 curso/gerar_mapa.py --separados      # um mapa por disciplina
 ```
 
 Abra o ficheiro gerado no MindManager e corra `bash mac/aula.sh`.

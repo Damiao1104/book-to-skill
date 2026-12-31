@@ -4,6 +4,7 @@
 
     python3 curso/gerar_mapa.py                  # curso completo -> curso.mmap
     python3 curso/gerar_mapa.py --disciplina 3   # so a 3 -> disciplina-03.mmap
+    python3 curso/gerar_mapa.py --separados      # um mapa por disciplina
 
 Formato dos textos (para acrescentar uma disciplina basta criar o ficheiro):
 
@@ -108,13 +109,26 @@ def contar(t: Topico) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Gera o mapa .mmap do curso.")
-    p.add_argument("--disciplina", type=int, help="gerar so a disciplina N")
-    p.add_argument("--saida", help="ficheiro a escrever")
+    quais = p.add_mutually_exclusive_group()
+    quais.add_argument("--disciplina", type=int, help="gerar so a disciplina N")
+    quais.add_argument(
+        "--separados", action="store_true", help="gerar um mapa por disciplina"
+    )
+    p.add_argument("--saida", help="ficheiro a escrever (com --separados, a pasta)")
     cfg = p.parse_args(argv)
 
     disciplinas = [
         ler_disciplina(c) for c in sorted(glob.glob(os.path.join(PASTA, "*.md")))
     ]
+    if cfg.separados:
+        pasta = cfg.saida or "."
+        os.makedirs(pasta, exist_ok=True)
+        for d in disciplinas:
+            destino = os.path.join(pasta, f"disciplina-{d.numero:02d}.mmap")
+            escrever_mmap(d, destino)
+            print(f"Escrito {destino} — {contar(d)} nos.")
+        return 0
+
     if cfg.disciplina is not None:
         raiz = next((d for d in disciplinas if d.numero == cfg.disciplina), None)
         if raiz is None:

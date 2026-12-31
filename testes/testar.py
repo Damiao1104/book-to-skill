@@ -336,6 +336,15 @@ def testar_curso(pasta: str) -> None:
     verificar([d.numero for d in disciplinas] == list(range(1, len(disciplinas) + 1)),
               "disciplinas numeradas em sequencia")
 
+    separados = os.path.join(pasta, "separados")
+    gerar_mapa.main(["--separados", "--saida", separados])
+    lidos = [
+        [(n.texto, n.notas) for n in em_profundidade(ler_mapa(os.path.join(separados, f)))]
+        for f in sorted(os.listdir(separados))
+    ]
+    verificar(len(lidos) == len(disciplinas) and sum(lidos, []) == esperado[1:],
+              "os mapas separados, juntos, dao o curso completo")
+
     # Sem corpo XHTML, vale a versao em texto simples que o MindManager guarda.
     solto = os.path.join(pasta, "previa.xml")
     with open(solto, "w", encoding="utf-8") as f:
