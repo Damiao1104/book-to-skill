@@ -108,6 +108,24 @@
 - Planejamento de telas e implementação por fase
   Liste telas, estados e dados. Para cada tela, preveja carregando, vazio, erro e sucesso. Implemente primeiro a estrutura, depois os dados e por fim o refinamento visual.
 
+## Protótipo não é produto
+- Descartável ou evolutivo?
+  O protótipo descartável responde a uma pergunta e vai para o lixo. O evolutivo é refinado com o cliente até virar o sistema. Decida qual é antes de começar, porque com IA o descartável já nasce com cara de pronto.
+- Codificar e consertar
+  É o modelo mais antigo e mais informal: ir direto ao código e corrigir até funcionar. Serve para provas de conceito. Em sistema que vai durar, cada remendo deixa o próximo mais difícil, e a IA só faz isso acontecer mais depressa.
+- Comece pelo maior risco
+  O modelo espiral organiza o projeto em ciclos que atacam primeiro o que pode dar errado. Traga isso para a IA: antes das telas, prove a integração duvidosa, o desempenho ou a qualidade da resposta do modelo.
+- Se o tempo acabar
+  Ordene os requisitos para que, se o prazo estourar, o mais importante já esteja em uso. Entregue em estágios, cada um funcionando. Peça ao agente uma fatia completa por vez, e não todas as telas pela metade.
+
+## Padrões e dados no código gerado
+- Padrões como vocabulário
+  Dizer ao agente use Strategy para as regras de cálculo vale por um parágrafo de explicação. O nome carrega a estrutura, o contexto e as consequências. Confira se ele aplicou o padrão, e não só o nome da classe.
+- Strategy sem exagero
+  O padrão separa cada regra de cálculo em sua própria classe, trocável. Compensa quando há várias regras e elas mudam. Com uma regra só, é complicação sem ganho. A IA gosta de acrescentar camadas, então peça a justificativa de cada uma.
+- O esquema implícito
+  Um banco sem esquema não elimina o esquema: ele passa a morar no código, em suposições sobre nomes e tipos. Com vários agentes escrevendo, essas suposições divergem. Defina o formato em um só lugar e valide na entrada.
+
 ## Prática e revisão
 - Projeto: uma aplicação de ponta a ponta
   Construa um gerenciador simples de tarefas com Nest.js, PostgreSQL e Next.js. Siga o ciclo pesquisar, planejar e implementar, com OpenAPI como contrato e um teste de ponta a ponta para o fluxo principal. Depois acrescente uma função com IA que resume as tarefas da semana, citando de quais tarefas veio cada frase.

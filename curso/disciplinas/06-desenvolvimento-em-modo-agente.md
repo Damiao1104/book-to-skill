@@ -91,6 +91,22 @@
 - Multi-sessão na prática com tmux
   O tmux mantém várias sessões de terminal abertas, mesmo se a conexão cair. Use uma janela por agente, com nomes claros. O limite real é a sua capacidade de revisar, e não o número de janelas.
 
+## Times de agentes
+- Líder, colegas e lista de tarefas
+  Em um time de agentes, um líder planeja e divide, e cada colega trabalha com contexto próprio. Eles compartilham uma lista de tarefas e trocam mensagens. No fim, o líder reúne tudo. A diferença para o subagente é essa conversa entre pares.
+- Investigar com hipóteses em paralelo
+  Diante de um defeito difícil, cada agente assume uma causa possível e procura provas contra ela. Isso reduz a tendência de parar na primeira explicação razoável. No fim, compare as evidências, e não a segurança com que cada um fala.
+- Dividir por camada ou por arquivo
+  Em uma mudança grande, separe API, banco, testes e documentação, com donos diferentes para arquivos diferentes. Combine antes o contrato entre as camadas. Dois agentes no mesmo arquivo é receita para retrabalho.
+- Quando o time não compensa
+  Tarefa sequencial, pequena ou muito interligada anda melhor com um agente só. Cada colega gasta seus próprios tokens, e você ainda precisa revisar a soma. Comece com dois e aumente só se sobrar revisão.
+
+## Quem decide e quem executa
+- Separar decisão de execução
+  Escrever código, rodar testes e documentar podem ficar com os agentes. Arquitetura, prioridades, orçamento e revisão final pedem uma pessoa que responda pelo resultado. Escreva essa divisão, porque o que não está escrito vai sendo delegado sem querer.
+- Chat, assistente de arquivos ou agente de código
+  Para pensar e redigir, basta uma conversa. Para organizar documentos e planilhas, um assistente que acessa arquivos. Para mexer em repositório e rodar comandos, um agente de código. Dê a cada tarefa a ferramenta com o menor poder que resolva.
+
 ## Prática e revisão
 - Exercício: uma feature por especificação
   Escreva a especificação de uma feature pequena com cinco critérios de aceite. Peça o plano, aprove, deixe o agente implementar e use uma sessão nova para avaliar contra os critérios. Anote cada vez que precisou intervir.

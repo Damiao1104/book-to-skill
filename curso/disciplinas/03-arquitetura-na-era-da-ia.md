@@ -152,6 +152,28 @@
 - Resiliência: timeout, retry e fallback
   Defina tempo máximo, repita com espera crescente e aleatória só em erros temporários, e tenha um modelo alternativo já testado. Repetição sem limite transforma uma lentidão em queda.
 
+## Estudo de caso: um RAG do começo ao fim
+- O fluxo de ingestão
+  Um arquivo novo cai em uma pasta. O fluxo apaga os trechos antigos daquele arquivo, baixa, extrai o texto, classifica o assunto, gera os embeddings e grava em uma tabela com pgvector. Tudo sem ninguém apertar um botão.
+- Por que apagar antes de inserir
+  Sem isso, cada reenvio duplica os trechos, e a busca passa a misturar a versão velha com a nova. Guarde o identificador do arquivo nos metadados e use igualdade exata para apagar. Se a gravação falhar no meio, é preciso poder repetir.
+- Arquivo alterado não é arquivo novo
+  Um gatilho que só reage à criação ignora as edições e as exclusões. O documento muda, e o assistente segue citando o antigo. Trate os três casos: criou, alterou e removeu.
+- Metadado que ninguém usa
+  Gravar o assunto de cada trecho só ajuda se a consulta filtrar por ele. O mesmo vale para permissões: o filtro de quem pode ler o quê fica no banco ou no seu código, e nunca só no prompt.
+- O aviso que não se deve pular
+  No Supabase, criar a tabela sem segurança por linha pode deixar os documentos ao alcance de quem tiver a chave pública do projeto. Em um exercício, passa. Em produção, ative a proteção e escreva as políticas de acesso.
+
+## Escolhas de dados e de nuvem
+- Persistência poliglota
+  É usar bancos diferentes para necessidades diferentes no mesmo sistema: relacional para pedidos, chave-valor para sessões, grafo para relações. Cada banco a mais é mais um para operar, então só acrescente quando a dor for real.
+- Agregados: o que anda junto
+  Em bancos de documentos, junte o que é lido e gravado de uma vez, como o pedido com seus itens. Não há limite certo em geral: depende do acesso. Se você sempre precisa de relatórios que cruzam tudo, o relacional costuma ganhar.
+- IaaS, PaaS e SaaS
+  Na infraestrutura como serviço, você cuida do sistema operacional para cima. Na plataforma, só da aplicação e dos dados. No software pronto, você apenas usa. Uma API de modelo é um serviço pronto: o dado enviado ainda é responsabilidade sua.
+- Níveis de disponibilidade
+  Várias máquinas na mesma zona já cobrem a queda de uma delas. Várias zonas cobrem a queda de um centro de dados. Várias regiões custam bem mais. Escolha pelo prejuízo de ficar fora do ar, e lembre que o provedor do modelo também cai.
+
 ## Prática e revisão
 - Exercício: desenhe um assistente com RAG
   Projete um assistente que responde sobre documentos internos. Desenhe ingestão e consulta, indique onde há cache, o que acontece se o provedor cair e como impedir que alguém receba trechos sem permissão. Estime o custo mensal.

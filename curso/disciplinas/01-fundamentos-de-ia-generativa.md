@@ -76,6 +76,22 @@
 - Fine-tuning
   Continuar o treino com exemplos seus. Serve principalmente para fixar comportamento, formato e estilo. Não é a melhor forma de ensinar fatos que mudam, porque cada atualização exige treinar de novo.
 
+## O mapa maior da IA
+- Três formas de aprender com dados
+  No aprendizado supervisionado, cada exemplo vem com a resposta certa, como fotos já rotuladas. No não supervisionado, o sistema procura grupos sozinho. No aprendizado por reforço, ele age, recebe recompensa ou punição e se ajusta.
+- Onde os LLMs entram nesse mapa
+  O modelo de linguagem usa um pouco de cada ideia. No pré-treinamento, a resposta certa é o próprio token seguinte, sem ninguém rotular: chama-se aprendizado autossupervisionado. Depois vêm exemplos escritos por pessoas e ajustes por recompensa.
+- Nem tudo pede IA generativa
+  Regra fixa resolve cálculo de imposto. Classificador resolve triagem. Agrupamento separa perfis de clientes. Visão computacional lê imagens. Escolha a técnica mais simples que atende, porque ela é mais barata, mais rápida e mais fácil de explicar.
+
+## Ler com desconfiança um texto da IA
+- O texto que diz ter pesquisado
+  Peça um trabalho acadêmico, capítulo por capítulo, e o modelo pode escrever que consultou livros e artigos sem citar nenhum. Ele imita a forma de uma metodologia. Sem fonte que você consiga abrir, considere que não houve pesquisa.
+- Três sinais de alerta
+  Repetição da mesma ideia no resumo de cada parte, afirmações amplas sem número nem data e termos iguais tratados como diferentes. Exemplo real: listar lógica fuzzy e lógica difusa como duas técnicas. É a mesma, em inglês e em português.
+- Viés: o passado que se repete
+  O modelo aprende com dados históricos e pode repetir as injustiças que estão neles. Em seleção de pessoas, crédito ou justiça, compare os resultados entre grupos, mantenha uma pessoa responsável pela decisão e registre os motivos.
+
 ## Prática e revisão
 - Exercício: compare dois modelos
   Escolha dez perguntas do seu trabalho cuja resposta você conhece. Rode as dez em um modelo local e em um modelo na nuvem. Anote acerto, tempo e custo em uma tabela, e escreva em três linhas quando você usaria cada um.

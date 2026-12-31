@@ -24,7 +24,9 @@ EXTRAS = {
  "Janela de contexto soma <b>tudo</b>: instruções, histórico, documentos e resposta.",
  "BERT é <b>encoder</b> (classificar, buscar); GPT é <b>decoder</b> (gerar); T5 é <b>encoder-decoder</b>.",
  "Embedding <b>posiciona</b> o texto no espaço; não escreve nada.",
- "Hugging Face é <b>plataforma</b>; LLaMA e DeepSeek são <b>famílias de modelos</b>."],
+ "Hugging Face é <b>plataforma</b>; LLaMA e DeepSeek são <b>famílias de modelos</b>.",
+ "<b>Supervisionado</b> tem resposta certa; <b>não supervisionado</b> procura grupos; <b>por reforço</b> aprende com recompensa.",
+ "Metodologia sem fonte que se possa abrir <b>não é pesquisa</b>."],
 "questoes": [
  ("e","Com temperatura zero, o modelo deixa de alucinar, porque passa a escolher sempre a resposta verdadeira.","Temperatura zero torna a escolha mais previsível. Se o token mais provável estiver errado, o erro se repete de forma consistente."),
  ("c","A janela de contexto inclui instruções, histórico, documentos e também a resposta gerada.","Tudo divide o mesmo limite de tokens."),
@@ -35,6 +37,9 @@ EXTRAS = {
  (["Decoder-only","Encoder-only","Encoder-decoder","Rede adversária"],"Qual arquitetura gera texto da esquerda para a direita, como a família GPT?","O encoder-only, como o BERT, produz representações. O encoder-decoder, como o T5, lê uma sequência e escreve outra."),
  (["Limita a escolha ao menor grupo de tokens cuja soma de probabilidades atinge p","Limita a escolha aos p tokens mais prováveis","Define o tamanho máximo da resposta","Define quantas respostas são geradas"],"O que faz o parâmetro top-p?","Limitar a uma quantidade fixa de tokens é o top-k."),
  (["RAG, porque basta atualizar os documentos","Fine-tuning a cada mudança","Aumentar a temperatura","Trocar por um modelo maior"],"A tabela de preços muda toda semana e o assistente precisa acertá-la. Qual é a melhor estratégia?","O problema é de conhecimento que muda. Atualizar um documento é muito mais simples do que treinar de novo."),
+ (["Não supervisionado", "Supervisionado", "Por reforço", "Geração aumentada por busca"], "Separar clientes em grupos parecidos, sem rótulos prontos, é que tipo de aprendizado?", "Sem resposta certa nos dados, o sistema procura a estrutura sozinho."),
+ ("e", "Se um texto gerado por IA afirma ter consultado livros e artigos, a pesquisa foi feita.", "O modelo pode imitar a forma de uma metodologia. Confira se há fontes que você consegue abrir."),
+ ("c", "Um modelo treinado com decisões históricas injustas pode repetir essa injustiça.", "Por isso se comparam resultados entre grupos e se mantém uma pessoa responsável."),
 ]},
 2: {
 "legenda": "O que é estável fica no começo, para aproveitar o cache. O que muda a cada chamada, como a data, fica no fim.",
@@ -81,7 +86,9 @@ EXTRAS = {
  "Dá para desenhar o fluxograma? Provavelmente <b>não precisa de agente</b>.",
  "Vetores de modelos de embedding diferentes <b>não são comparáveis</b>: trocar exige reindexar.",
  "Resposta ruim no RAG: veja primeiro se o <b>trecho certo foi recuperado</b>.",
- "Streaming reduz a <b>sensação</b> de espera, não o tempo total."],
+ "Streaming reduz a <b>sensação</b> de espera, não o tempo total.",
+ "RAG: ao receber um arquivo de novo, <b>apague os trechos antigos</b> antes de inserir.",
+ "Permissão de leitura é filtro no <b>banco ou no código</b>, nunca só no prompt."],
 "questoes": [
  ("e","MCP é o protocolo que permite a um agente delegar tarefas a outro agente de outro sistema.","Isso é o A2A. O MCP liga aplicações de IA a ferramentas e dados."),
  ("c","Trocar o modelo de embeddings exige reindexar os documentos.","Vetores de modelos diferentes não são comparáveis entre si."),
@@ -92,6 +99,9 @@ EXTRAS = {
  (["0,25","0,75","4","3"],"Um módulo tem três dependências de entrada e uma de saída. Qual é a instabilidade?","Uma saída dividida por quatro dependências no total."),
  (["O usado há mais tempo","O usado menos vezes","O que entrou primeiro","Um item sorteado"],"Quando o cache enche, a política LRU remove qual item?","O menos usado é LFU. O que entrou primeiro é FIFO."),
  (["Tempo máximo, repetição limitada com espera crescente e um modelo alternativo já testado","Repetição imediata até dar certo","Aumentar a temperatura","Desligar o registro de chamadas"],"O provedor do modelo ficou lento. Qual combinação dá resiliência?","Repetição sem limite transforma lentidão em queda."),
+ (["A busca mistura trechos velhos e novos", "O modelo perde a memória", "Os embeddings param de funcionar", "A temperatura aumenta"], "Um documento é reenviado ao RAG e os trechos antigos não são apagados. O que acontece?", "Os dois conjuntos ficam no índice e podem ser recuperados juntos."),
+ ("e", "Um gatilho que reage só à criação de arquivos mantém o RAG atualizado.", "Edições e exclusões passam despercebidas. É preciso tratar os três casos."),
+ ("c", "Em um banco de documentos, convém guardar junto o que é lido e gravado junto.", "É a ideia de agregado. O limite certo depende de como os dados são acessados."),
 ]},
 4: {
 "legenda": "Produto diz o quê e por quê; projeto diz como; o ADR guarda a decisão e o motivo.",
@@ -168,7 +178,8 @@ EXTRAS = {
  "SDD: <b>spec-first</b> (pode descartar), <b>spec-anchored</b> (mantém junto), <b>spec-as-source</b> (o código sai dela).",
  "<b>Prompt ⊂ contexto ⊂ harness.</b>",
  "Quem implementa <b>não avalia</b>: use uma sessão limpa.",
- "Em paralelo: uma <b>git worktree por agente</b> e integração de um de cada vez."],
+ "Em paralelo: uma <b>git worktree por agente</b> e integração de um de cada vez.",
+ "Time de agentes: colegas <b>conversam entre si</b>; subagente só <b>responde a quem o chamou</b>."],
 "questoes": [
  ("c","Uma sessão separada avalia melhor porque não carrega as justificativas de quem implementou.","Ela julga só o resultado contra o critério."),
  ("e","Em spec-first, a especificação é a fonte permanente e o código é gerado a partir dela.","Isso é spec-as-source. Em spec-first ela vem antes e pode ser descartada depois."),
@@ -179,6 +190,8 @@ EXTRAS = {
  (["Tarefas sem dependência entre si, integradas e testadas antes da próxima","Uma sequência de commits do mesmo agente","Todas as tarefas do projeto ao mesmo tempo","Uma repetição da mesma tarefa"],"O que é uma onda (wave) na paralelização?","Assim o erro fica contido na onda."),
  (["A descrição","O tamanho do arquivo","A data de criação","O nome do autor"],"O que faz o agente decidir usar uma skill?","Por isso a descrição deve dizer quando a skill se aplica."),
  (["Na especificação","No tamanho do monitor","Na cor do terminal","No nome da branch"],"As voltas de correção não convergem. Onde costuma estar o problema?","Um erro na especificação se multiplica no código. Volte um passo."),
+ (["Cada agente testa uma causa diferente e tenta derrubá-la", "Todos editam o mesmo arquivo", "Todos procuram provas da mesma causa", "O mais confiante decide"], "Como usar vários agentes em um defeito difícil?", "Hipóteses em paralelo reduzem o risco de parar na primeira explicação razoável."),
+ ("e", "Um time de agentes é a melhor escolha para tarefas pequenas e sequenciais.", "Nesse caso, um agente só costuma ser mais rápido, mais barato e mais fácil de revisar."),
 ]},
 7: {
 "legenda": "Muitos testes rápidos na base, poucos de ponta a ponta no topo, só para os fluxos críticos.",
@@ -195,7 +208,9 @@ EXTRAS = {
  "MCP dá a <b>capacidade</b>; a skill ensina a <b>usá-la bem</b>.",
  "Cobertura mostra o que foi <b>executado</b>, não o que foi <b>verificado</b>.",
  "TypeORM em produção: <b>migrações</b>, nunca sincronização automática.",
- "OpenAPI é o <b>contrato</b> que deixa backend e frontend avançarem em paralelo."],
+ "OpenAPI é o <b>contrato</b> que deixa backend e frontend avançarem em paralelo.",
+ "Protótipo: decida <b>antes</b> se é descartável ou evolutivo.",
+ "Banco sem esquema tem <b>esquema implícito</b>, escondido no código."],
 "questoes": [
  ("e","Cem por cento de cobertura garante que o comportamento foi verificado.","Garante que as linhas foram executadas. Um teste sem verificação também conta."),
  ("c","Em uma skill, os arquivos de referência só são carregados quando necessários.","É a progressive disclosure: descrição, instruções e depois referências."),
@@ -206,6 +221,9 @@ EXTRAS = {
  (["Um fluxo fino que atravessa tela, API, banco, teste e deploy","Todas as telas, sem backend","O banco completo, sem telas","A documentação de todas as versões futuras"],"Em um projeto do zero, o que construir primeiro?","Ele revela cedo os problemas de integração e vira padrão para o resto."),
  (["Um usuário somente de leitura, fora de produção","O usuário administrador de produção","Qualquer usuário, desde que haja backup","A conta pessoal do desenvolvedor"],"Ao ligar o agente ao PostgreSQL por MCP, qual acesso usar?","Menor privilégio, e nunca o banco de produção."),
  (["Carregando, vazio, erro e sucesso","Claro e escuro","Rascunho e publicado","Antes e depois"],"Quais estados prever em cada tela?","A IA tende a fazer só o caminho feliz."),
+ (["O que tem maior risco", "A tela mais bonita", "O cadastro mais simples", "A documentação final"], "Segundo a ideia do modelo espiral, o que atacar primeiro?", "Descobrir cedo o que pode dar errado sai mais barato."),
+ ("e", "Um banco de dados sem esquema elimina a necessidade de definir o formato dos dados.", "O esquema passa a ser implícito, em suposições espalhadas pelo código."),
+ ("e", "Aplicar o padrão Strategy é sempre recomendável, mesmo com uma única regra que nunca muda.", "Sem variação, é complicação sem ganho."),
 ]},
 8: {
 "legenda": "O modelo pede, o seu código executa. O laço só termina com sucesso verificado, limite de passos ou pedido de ajuda.",
