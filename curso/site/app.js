@@ -28,9 +28,8 @@ function desenha(){
   marca();
   $('barra').max=slides().length-1;$('barra').value=s;
   $('barra').setAttribute('aria-valuetext',`Slide ${s+1} de ${slides().length}: ${sl.h}`);
-  $('pos').textContent=`${s+1} / ${slides().length}`+(AUD[st.d]?` · ${min(AUD[st.d].fim)}`:'');
+  $('pos').textContent=`${s+1} / ${slides().length}`+(AUD[st.d]?` · cerca de ${Math.round(AUD[st.d].fim/60)} min`:'');
 }
-const min=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 function marca(){
   const el=$('slide');el.classList.toggle('fala',f>-2);
   el.querySelectorAll('[data-f]').forEach(e=>{const i=+e.dataset.f;e.classList.toggle('ja',i===f);e.classList.toggle('foi',i<f)});
@@ -43,14 +42,61 @@ function voz(){const v=speechSynthesis.getVoices().filter(v=>/^pt/i.test(v.lang)
 const temVoz=()=>'speechSynthesis'in window&&!!voz();
 function botao(){$('play').textContent=tocando?'❚❚ Pausar':'▶ Assistir'}
 function para(){
-  tocando=false;vez++;clearTimeout(timer);som.pause();if('speechSynthesis'in window)speechSynthesis.cancel();
+  tocando=false;vez++;clearTimeout(timer);som.pause();if(lendo){lendo=false;tts?.stop().catch(()=>{})}if('speechSynthesis'in window)speechSynthesis.cancel();
   trava?.release?.().catch(()=>{});trava=null;f=-2;marca();botao();
 }
 async function toca(){
   tocando=true;botao();const v=++vez;
   try{trava=await navigator.wakeLock?.request('screen')}catch{}
   if(v!==vez)return;
-  if(AUD[st.d])tocaAudio(v);else diz(v,0);
+  if(!tts&&!semTts){aviso('Preparando a voz…');await Promise.race([ttsP,new Promise(r=>setTimeout(r,5000))]);if(v!==vez)return;aviso()}
+  if(tts)leTts(v);else reserva(v);
+}
+/* sem a voz do Claude: voz do aparelho; sem ela, a gravacao; sem nada, tempo de leitura */
+function reserva(v){if(!temVoz()&&AUD[st.d])tocaAudio(v);else diz(v,0)}
+
+/* voz do Claude (recurso tts do artefato), a mesma do curso de COBIT e ITIL.
+   Cada slide vai como um paragrafo, com o seguinte ja na fila. */
+let tts=null,semTts=!window.claude?.use,lendo=false,ritmo=62;
+const ttsP=semTts?Promise.resolve():window.claude.use('tts').then(t=>{tts=t||null;semTts=!t;if(t){t.onPosition(posicao);if(!tocando)aviso()}}).catch(()=>{semTts=true});
+const vel=()=>+$('vel').value, ponto=t=>/[.!?:…]$/.test(t)?t:t+'.';
+function linhas(n,v){
+  const fs=frases(slides()[n]).map(ponto),per=slides()[n].k==='per',ls=[];
+  fs.forEach((t,i)=>{const u=ls[ls.length-1];
+    if(u&&!(per&&i===1)&&u.text.length+t.length<1900)u.text+=' '+t;
+    else ls.push({text:t,language:'pt-BR',id:`${v}/${n}/${i}`,...(ls.length?{gapBeforeMs:per?2000:200}:n>s?{gapBeforeMs:450}:{})})});
+  return ls;
+}
+let linhaAtual='',msAtual=0,fila2=-1;
+function posicao({ms,id}){
+  const[v,n,i0]=String(id||'').split('/').map(Number);
+  if(!lendo||v!==vez||!(n>=0))return;
+  const l=linhas(n,v).find(x=>x.id===id);if(!l)return;
+  if(id!==linhaAtual){
+    if(linhaAtual){const a=linhas(+linhaAtual.split('/')[1],v).find(x=>x.id===linhaAtual);if(a&&a.text.length>60&&msAtual>1000)ritmo=Math.min(110,Math.max(40,msAtual*vel()/a.text.length))}
+    linhaAtual=id;if(n!==s){s=n;vai(n,true)}enfileira(v,n+1);
+  }
+  msAtual=ms;
+  const fs=frases(slides()[n]).map(ponto);let i=i0,c=0;
+  for(let j=i0;j<fs.length;j++){if(c*ritmo/vel()>ms||c>=l.text.length)break;i=j;c+=fs[j].length+1}
+  if(i!==f){f=i;marca()}
+}
+function leTts(v){lendo=true;linhaAtual='';fila2=s-1;f=0;marca();enfileira(v,s)}
+function enfileira(v,n){
+  if(n<=fila2||n>=slides().length)return;
+  const primeiro=n===s&&!linhaAtual;fila2=n;
+  tts[primeiro?'speak':'add'](linhas(n,v),{language:'pt-BR',rate:vel()}).then(()=>{
+    if(v===vez&&n===slides().length-1){lendo=false;fimDaAula()}
+  }).catch(e=>{
+    if(v!==vez||!lendo)return;
+    const c=e?.code;
+    if(['rate_limited','unavailable','upstream_error'].includes(c)){
+      lendo=false;tts.stop().catch(()=>{});f=-2;reserva(v);
+      aviso(c==='rate_limited'?'A voz do Claude atingiu o limite de uso por agora. A aula continua com outra voz.':'A voz do Claude falhou. A aula continua com outra voz.');return;
+    }
+    lendo=false;para();
+    aviso(c==='not_granted'?'A leitura em voz alta está desligada. Ligue de novo no menu de permissões do artefato.':c==='busy'?'O microfone está em uso. Tente de novo quando terminar.':c==='invalid_argument'?'Não consegui ler este slide.':'Leitura parada. Toque em Assistir para continuar deste slide.');
+  });
 }
 /* narracao gravada: um mp3 por disciplina, com o inicio de cada frase */
 function tocaAudio(v){
@@ -84,12 +130,12 @@ function diz(v,i){
   }else timer=setTimeout(depois,(900+fs[i].length*62)/+$('vel').value);
 }
 function fimDaAula(){para();aviso(st.d<D.length?`Fim da disciplina ${st.d}. Faça o jogo abaixo ou siga para a próxima.`:'Você chegou ao fim do curso.')}
-function aviso(t){$('aviso').textContent=t??(AUD[st.d]?'Narração gravada em português. Espaço toca e pausa; as setas trocam de slide.':'A narração usa a voz em português do seu aparelho. Se ele não tiver uma, os slides passam no ritmo da leitura.')}
+function aviso(t){$('aviso').textContent=t??(tts?'Narração com a voz do Claude, em português. Espaço toca e pausa; as setas trocam de slide.':!temVoz()&&AUD[st.d]?'Narração gravada em português. Espaço toca e pausa; as setas trocam de slide.':'A narração usa a voz em português do seu aparelho. Se ele não tiver uma, os slides passam no ritmo da leitura.')}
 const pula=n=>{const tc=tocando;if(tc)para();vai(n);if(tc)toca()};
 $('play').onclick=()=>tocando?para():toca();
 $('ant').onclick=()=>pula(s-1);$('prox').onclick=()=>pula(s+1);
 $('barra').oninput=e=>{if(tocando)para();vai(+e.target.value)};
-$('vel').onchange=()=>{som.playbackRate=+$('vel').value;if(tocando&&!AUD[st.d]){para();toca()}};
+$('vel').onchange=()=>{som.playbackRate=+$('vel').value;if(!tocando)return;if(lendo)tts.setRate?.(vel());else if(som.paused){para();toca()}};
 if(!$('palco').requestFullscreen)$('cheia').hidden=true;
 $('cheia').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():$('palco').requestFullscreen()).catch(()=>aviso('A tela cheia não está disponível aqui.'))};
 
