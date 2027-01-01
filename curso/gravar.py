@@ -131,6 +131,7 @@ if __name__ == "__main__":
         feitos = {fila.submit(gravar, ds[n], n, voz, pasta): n for n in quais}
         for f in as_completed(feitos):
             tempos[str(feitos[f])] = f.result()
-    with open(arquivo, "w", encoding="utf-8") as f:
-        json.dump(dict(sorted(tempos.items(), key=lambda x: int(x[0]))), f)
+            # Salva a cada disciplina: se a gravacao parar, o que ja saiu vale.
+            with open(arquivo, "w", encoding="utf-8") as g:
+                json.dump(dict(sorted(tempos.items(), key=lambda x: int(x[0]))), g)
     print(f"{sum(t['fim'] for t in tempos.values()) / 60:.0f} minutos")
