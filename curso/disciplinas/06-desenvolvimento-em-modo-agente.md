@@ -107,12 +107,30 @@
 - Chat, assistente de arquivos ou agente de código
   Para pensar e redigir, basta uma conversa. Para organizar documentos e planilhas, um assistente que acessa arquivos. Para mexer em repositório e rodar comandos, um agente de código. Dê a cada tarefa a ferramenta com o menor poder que resolva.
 
+## PRP: o pedido pronto para executar
+- O que é um PRP
+  A sigla vem do inglês Product Requirement Prompt. É um PRD somado a dois ingredientes: o que há de relevante no código e um roteiro de execução. A ideia é que um agente consiga entregar na primeira tentativa, sem perguntar o óbvio.
+- Contexto com motivo
+  Não despeje uma lista de arquivos. Para cada um, diga por que ler: este mostra o padrão de validação, aquele tem o erro que não queremos repetir. Inclua a árvore de pastas de hoje e a de depois. O motivo guia a leitura e economiza contexto.
+- As armadilhas conhecidas
+  Escreva o que já fez alguém perder uma tarde: a biblioteca que só aceita chamadas assíncronas, o limite de itens por gravação, a função antiga que não deve ser usada. São poucas linhas e evitam a maior parte das idas e vindas.
+- Validação em degraus
+  Primeiro, estilo e tipos, que rodam em segundos. Depois, os testes de unidade. Por último, a integração com o sistema ligado. O agente só sobe de degrau quando o anterior passa. Dê o comando exato de cada um, para ele se corrigir sozinho.
+- A nota de confiança
+  Peça ao agente que termine o PRP com uma nota de um a dez para a chance de acertar de primeira, e o motivo. A nota não é uma medida exata. O valor está no motivo: ele aponta o contexto que falta antes de você gastar uma execução.
+- Quando é demais
+  Para trocar um texto na tela, o PRP custa mais do que a mudança. Use quando a tarefa toca vários arquivos, segue padrões do projeto e pode ser verificada por comando. Se você não consegue dizer como verificar, volte para a especificação.
+
 ## Prática e revisão
 - Exercício: uma feature por especificação
   Escreva a especificação de uma feature pequena com cinco critérios de aceite. Peça o plano, aprove, deixe o agente implementar e use uma sessão nova para avaliar contra os critérios. Anote cada vez que precisou intervir.
 - Exercício: transforme um aviso em mecanismo
   Escolha uma regra que o agente costuma ignorar e troque o texto por um hook, um linter ou um teste. Confirme que a violação passa a ser bloqueada.
+- Exercício: escreva um PRP
+  Escolha uma tarefa que mexa em pelo menos três arquivos. Escreva o objetivo, o contexto com o motivo, as armadilhas e os três degraus de validação. Entregue a um agente e anote o que ele ainda precisou perguntar.
 - Pergunta: por que usar uma sessão separada para avaliar?
   Porque ela não carrega as justificativas de quem implementou, e julga só o resultado contra o critério.
 - Pergunta: o que o harness inclui além do contexto?
   Ferramentas, permissões, laço de execução e verificações, ou seja, o que o agente pode fazer e como é conferido.
+- Pergunta: o que o PRP tem que o PRD não tem?
+  O contexto do código, com arquivos, padrões e armadilhas, e um roteiro com comandos de validação. O PRD diz o que construir. O PRP dá ao agente o que ele precisa para construir neste repositório.

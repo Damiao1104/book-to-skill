@@ -60,12 +60,40 @@
 - Quando a credencial é verdadeira
   Se roubaram uma chave válida, a senha confere. O que denuncia é o comportamento: dois países em poucos minutos, volume fora do comum. É sinal, e não prova, porque uma VPN produz o mesmo efeito. Peça nova confirmação antes de bloquear.
 
+## Comunicação entre sistemas
+- Síncrono: a fila do mercado
+  Na chamada síncrona, quem pede espera a resposta, e os dois lados precisam estar no ar. É como o caixa do mercado: para atender mil pessoas ao mesmo tempo, você precisa de mil caixas. É simples de entender e fica caro no pico.
+- Assíncrono: a mensagem fica guardada
+  Quem pede entrega a mensagem e segue a vida. Ela espera em um lugar seguro até alguém processar. Se o serviço cai por dez minutos, o trabalho atrasa, mas não se perde. Em troca, a resposta não é imediata, e isso precisa aparecer na tela.
+- Quem decide é o negócio
+  Pergunte qual demora é aceitável. Em uma loja, o pedido é confirmado na hora, e o pagamento pode ser aprovado depois. Na venda de um lugar numerado, dois compradores não podem ficar com o mesmo assento, e a reserva precisa ser na hora. Sistemas reais misturam os dois jeitos.
+- Fila ou tópico?
+  Na fila, cada mensagem é tratada por um só consumidor e sai dela. No tópico, cada grupo interessado recebe a sua cópia: a compra aprovada avisa estoque, nota fiscal e entrega. O RabbitMQ distribui por regras entre filas. O Kafka guarda o histórico e permite ler de novo. Escolha também pelo que o time sabe operar.
+- A mensagem que chega duas vezes
+  Quase todo sistema de mensagens pode entregar a mesma mensagem mais de uma vez. Prepare quem recebe: guarde o identificador e ignore o repetido. Mensagem que falha sempre vai para uma fila separada, com alerta. Sem isso, ela trava as outras.
+
+## Formatos e conversas em tempo real
+- REST, gRPC ou GraphQL?
+  REST com JSON é fácil de ler e de testar, e serve bem para quem está fora da empresa. O gRPC usa HTTP/2 e dados binários: gasta menos entre serviços internos, mas é mais difícil de inspecionar. Com GraphQL, o cliente escolhe os campos, o que ajuda telas muito diferentes e complica cache e limites.
+- WebSocket ou SSE?
+  No WebSocket, os dois lados falam quando querem. Serve para chat e edição em conjunto, e pede cuidado com autenticação e reconexão. No SSE, só o servidor envia, por uma conexão HTTP comum. Basta para avisos, painéis e para a resposta da IA que aparece aos poucos. É mais simples e costuma ser esquecido.
+- Protobuf e FlatBuffers
+  No Protobuf, o contrato fica em um arquivo, e cada campo tem um número. Dá para acrescentar campos sem quebrar quem usa a versão antiga, desde que você nunca reutilize um número. O FlatBuffers lê um campo sem abrir a mensagem inteira. Interessa a jogos e a casos de latência muito baixa.
+- MCP local ou pela rede?
+  Com stdio, o servidor roda na sua máquina, como um processo da aplicação. É o caminho para começar. Por HTTP, ele atende muita gente, e passa a precisar de autenticação, limite de uso e registro. Não exponha na rede um servidor que foi pensado para uso local.
+- Uma porta para todos os servidores
+  Com dez servidores MCP, cada pessoa guarda dez credenciais. Um gateway concentra: ele conhece os servidores, guarda as chaves, libera só as ferramentas permitidas e registra cada chamada. É também o lugar para barrar um pedido estranho. Como tudo passa por ele, cuide para não virar ponto único de falha.
+
 ## Prática e revisão
 - Exercício: seu servidor MCP
   Crie um servidor que busca em uma pasta de documentos em Markdown, com uma tool de busca e um resource por arquivo. Empacote em Docker, monte a pasta somente para leitura e confirme que ele não acessa nada fora dela.
 - Exercício: dois agentes por A2A
   Publique um agente que resume textos e faça outro, em um framework diferente, descobri-lo pelo Agent Card e pedir um resumo. Teste também o que acontece quando falta informação.
+- Exercício: escolha a comunicação
+  Para uma loja, decida como cada parte conversa: confirmar o pedido, baixar o estoque, avisar o cliente, mostrar o andamento da entrega. Diga se é síncrono ou assíncrono, qual tecnologia e o que acontece se o outro lado estiver fora do ar.
 - Pergunta: qual a diferença entre uma tool e um resource no MCP?
   A tool é uma ação que o modelo decide chamar. O resource é um dado que a aplicação lê e fornece como contexto.
 - Pergunta: uma task pediu mais informação. Isso é um erro?
   Não. É um estado de pausa. O cliente responde na mesma task e o trabalho continua.
+- Pergunta: para mostrar a resposta da IA aos poucos, WebSocket ou SSE?
+  SSE costuma bastar, porque só o servidor envia. O WebSocket compensa quando os dois lados precisam falar ao mesmo tempo, como em uma conversa por voz.

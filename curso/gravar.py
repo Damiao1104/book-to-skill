@@ -51,6 +51,14 @@ FALA = {
     "ChatOps": "tchét óps", "merge": "mêrdj", "commit": "comít", "commits": "comíts", "software": "sóftuer",
     "Software": "sóftuer", "shadcn": "chéd cê ene", "pgvector": "pê gê véctor", "tmux": "tê múks", "React": "riéct",
     "ReAct": "riéct", "vs": "versus", "vs.": "versus", "x": "versus", "ex": "por exemplo", "Tokens": "tôkens",
+    "gRPC": "gê érre pê cê", "GraphQL": "gréf quiu él", "REST": "rést", "Kafka": "cáfca",
+    "RabbitMQ": "rébit ême quiu", "Redis": "rédis", "WebSocket": "uéb sóquet", "SSE": "ésse ésse é",
+    "Protobuf": "próto bâf", "FlatBuffers": "flét bâfers", "HTTP/2": "agá tê tê pê dois", "HTTP": "agá tê tê pê",
+    "stdio": "ésse tê dê ái ó", "PRP": "pê érre pê", "PRD": "pê érre dê", "CAP": "cáp", "CDN": "cê dê ene",
+    "Retry-After": "ritrái áfter", "Offload": "óf lôud", "gateway": "guêit uêi", "feed": "fíd",
+    "fan-out on read": "fén aut on réd", "fan-out on write": "fén aut on ráit", "List-to-Must": "líst tu mâst",
+    "Product Requirement Prompt": "pródact ricuáirment prompt", "System design": "sístem dizáin",
+    "system design": "sístem dizáin", "Python": "páiton", "LinkedIn": "linquedín",
 }
 TAXA = 24000
 PADRAO = re.compile(r"(?<![\w.-])(" + "|".join(sorted(map(re.escape, FALA), key=len, reverse=True)) + r")(?![\w-])")

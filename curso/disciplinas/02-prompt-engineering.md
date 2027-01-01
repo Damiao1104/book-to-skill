@@ -143,12 +143,30 @@
 - Tire antes de pôr
   Prompt antigo acumula remendos para problemas que nem existem mais. De tempos em tempos, remova um bloco e rode os testes. Se nada piorar, ele sai. Repita essa limpeza quando trocar de modelo.
 
+## Dividir, guiar e debater
+- A lista do que precisa ser resolvido
+  Em problema com várias partes, peça primeiro a lista de tudo o que precisa ser resolvido. Depois a IA resolve um item por vez, marca como feito e junta tudo no fim. O ganho está na lista: você vê o que faltou antes de ler a solução. A técnica é conhecida como List-to-Must.
+- Quando o caminho é obrigatório
+  Às vezes não basta o resultado: a ordem importa. Escreva os passos numerados, com o que cada um entrega e a condição para seguir ao próximo. Serve para migração, publicação e auditoria. Para tarefa criativa, a receita rígida atrapalha.
+- Papel é comportamento, não crachá
+  Dizer que a IA é especialista em segurança muda pouco. Diga o que essa pessoa olha primeiro, o que prefere, o que evita e como responde quando não tem certeza. É o comportamento descrito que muda a resposta.
+- O roteiro da mesa-redonda
+  Uma boa mesa de especialistas tem etapas. Cada um faz três perguntas. Depois, cada um propõe duas soluções. Em seguida, todos criticam as propostas dos outros. No fim vêm o consenso, o que ficou sem acordo e um resumo. Sem a etapa da crítica, você recebe a mesma opinião com vários nomes.
+- O subagente entrega um arquivo
+  Ao delegar uma pesquisa, peça um documento no projeto, e não uma resposta solta na conversa. O agente principal lê o arquivo, e você também pode conferir. Pesquisa e plano ficam com os subagentes. A edição do código fica com um só.
+- Trocar de modelo é trocar de framework
+  Um prompt ajustado para um modelo pode piorar em outro, mesmo que o novo seja melhor. Trate a troca como migração: rode os mesmos casos nos dois, compare e só então mude. Sem casos guardados, você troca no escuro.
+
 ## Prática e revisão
 - Exercício: encontre os defeitos
   Pegue um prompt pronto, seu ou de um curso. Procure quatro coisas: exemplo que contradiz regra, campo obrigatório sem saída, data escrita à mão e segredo no texto. Corrija um defeito por vez e compare as respostas.
 - Exercício: um prompt com teste
   Escolha um prompt que você usa toda semana. Separe em papel, regras, contexto e formato. Monte dez casos com a saída esperada, compare a versão antiga com a nova e só troque se a nova ganhar.
+- Exercício: uma mesa de três
+  Escolha uma decisão real do seu projeto. Monte uma mesa com três especialistas que discordariam entre si e siga as etapas até o consenso. Anote qual crítica você não teria feito sozinho.
 - Pergunta: onde colocar a data atual para não perder o cache?
   No fim do prompt, depois de todo o conteúdo estável. O cache depende de o começo ser idêntico.
 - Pergunta: um detector de falhas encontra tudo, mas com muitos alarmes falsos. O que está baixo?
   A precision. O recall está alto, porque ele encontra tudo.
+- Pergunta: por que pedir a lista de subproblemas antes da solução?
+  Porque a lista mostra o que foi esquecido quando ainda é barato corrigir. Com a solução pronta, a parte que falta fica escondida no meio do texto.

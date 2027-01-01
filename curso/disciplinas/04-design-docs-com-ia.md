@@ -120,12 +120,50 @@
 - Do requisito ao teste
   Dê um código curto a cada requisito e cite-o na tarefa, no teste e no pull request. É a rastreabilidade. Com ela, você descobre requisito sem teste e código sem requisito, que é um sinal de agente trabalhando fora do escopo.
 
+## PRD por entrevista
+- Uma pergunta por vez
+  Um formulário com vinte perguntas recebe vinte respostas curtas. Peça à IA que faça uma por vez e use a resposta para escolher a próxima. Ao fim de cada assunto, ela resume em duas linhas e pede a sua confirmação.
+- Opções para quem não sabe
+  Diante de uma pergunta difícil, a pessoa responde que tanto faz. Combine outra saída: se eu não souber, ofereça duas ou três opções, com a consequência de cada uma. Escolher é mais fácil do que inventar.
+- Hipótese tem etiqueta
+  Quando falta um número, a IA pode sugerir um padrão, como noventa e nove vírgula nove por cento de disponibilidade. Mas a sugestão precisa ficar marcada como hipótese. Sem a etiqueta, daqui a um mês ela parece uma decisão que alguém tomou.
+- A ordem da conversa
+  Comece pelo contexto, pelo problema e pelas metas com número. Siga com escopo, requisitos funcionais com os erros, e não funcionais. Depois vêm arquitetura, decisões, dependências e riscos. Termine com critérios de aceite e testes. Cada bloco usa o que foi dito antes.
+- A conferência de contradições
+  Antes de entregar, peça uma revisão cruzada. Toda meta tem um requisito? Todo requisito tem um critério de aceite? Algo fora do escopo voltou escondido em outra seção? É nessa passada que aparecem os conflitos.
+
+## Estudo de caso: limitar requisições
+- O que o limitador decide
+  Ele responde a uma pergunta a cada chamada: esta pessoa ainda pode? O PRD precisa dizer quem é contado, se é usuário, chave ou endereço, qual é o limite de cada plano e quanto tempo a resposta pode levar. Cinco milissegundos é uma boa meta, porque ele roda em toda chamada.
+- Janela fixa ou balde de fichas
+  Na janela fixa, são cem chamadas por minuto, e o contador zera na virada. É simples, mas permite duzentas em poucos segundos, no fim de um minuto e no começo do outro. No balde de fichas, cada chamada gasta uma ficha, e elas voltam aos poucos. Ele aceita um pico curto e segura o abuso.
+- E se o contador cair?
+  Os contadores costumam ficar no Redis. Se ele parar, há dois caminhos: deixar todos passarem ou barrar todos. Deixar passar mantém o serviço, mas tira a proteção. Nenhum dos dois é errado. Errado é descobrir a resposta durante o incidente.
+- Uma recusa que ajuda
+  Quem passou do limite recebe o código 429 e o cabeçalho Retry-After, que diz quando tentar de novo. Sem isso, o cliente tenta outra vez na mesma hora e piora o problema. Mostre também quantas chamadas restam.
+- Como provar que funciona
+  Três provas entram no documento. Uma de carga, com muitas chamadas ao mesmo tempo, para ver se a contagem não escapa. Uma de falha, desligando o Redis de propósito. E uma de privacidade: o identificador guardado não revela quem é a pessoa.
+
+## Documentar um sistema legado
+- Para que você quer o documento?
+  Documentar tudo não termina nunca. Comece pela finalidade: corrigir defeitos, trazer gente nova ou trocar uma parte. Cada uma pede um documento diferente, e a resposta corta a maior parte do trabalho.
+- Várias vistas do mesmo sistema
+  Uma vista mostra o produto: o que ele faz e para quem. Outra, as tecnologias e versões. Outra, as regras de negócio. Uma quarta mostra onde mexer em um ponto quebra outro. A IA lê o código e faz o primeiro rascunho de cada uma.
+- Comece por onde dói
+  Liste os módulos e marque os que mais mudam, os que mais quebram e os que só uma pessoa entende. Documente esses primeiro. Um módulo que ninguém toca há três anos pode esperar.
+- O que o código não conta
+  O código mostra o que acontece, e não o motivo. Aquela condição estranha pode ser um erro antigo ou uma exigência de um cliente. Marque como pergunta e leve a quem viveu a época. Se a IA explicar sozinha, ela vai inventar um motivo convincente.
+
 ## Prática e revisão
 - Exercício: a página que faltava
   Escolha um documento técnico já aprovado. Acrescente uma página com três ameaças, a fronteira de confiança no diagrama, o plano para voltar atrás e a métrica de sucesso. Anote o que no desenho original precisou mudar.
 - Exercício: do problema ao ADR
   Escolha uma feature real. Escreva um PRD de uma página com critérios de aceite, um FDD com um diagrama de sequência em Mermaid e um ADR para a decisão mais difícil de reverter. Entregue os três a um agente e anote o que ele ainda precisou perguntar.
+- Exercício: seja entrevistado
+  Peça à IA que entreviste você sobre uma funcionalidade, uma pergunta por vez, e escreva o PRD no fim. Depois, conte quantas linhas estão marcadas como hipótese e decida as três mais importantes.
 - Pergunta: qual a diferença entre RFC e ADR?
   A RFC propõe e discute antes. O ADR registra o que foi decidido e por quê.
 - Pergunta: uma decisão registrada mudou. O que fazer com o ADR antigo?
   Marcar como substituído e apontar para o novo, sem apagar nem reescrever.
+- Pergunta: o que há de errado em aceitar um valor sugerido pela IA sem marcar?
+  Ele vira decisão sem dono. Mais tarde, ninguém sabe se o número veio do cliente, de uma medição ou de um palpite, e o time constrói em cima dele.

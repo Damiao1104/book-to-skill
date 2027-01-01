@@ -126,12 +126,34 @@
 - O esquema implícito
   Um banco sem esquema não elimina o esquema: ele passa a morar no código, em suposições sobre nomes e tipos. Com vários agentes escrevendo, essas suposições divergem. Defina o formato em um só lugar e valide na entrada.
 
+## Instruções e skills a fundo
+- Errado é pior do que ausente
+  Se o arquivo de instruções cita uma pasta que mudou de nome, o agente confia nele e erra com convicção. Por isso, não liste nomes de arquivos e funções que ele acha sozinho. A exceção é o arquivo cheio de pegadinhas, que todo o time conhece. Esse merece uma linha.
+- Boa intenção não é regra
+  Siga as boas práticas e escreva código seguro não mudam nada, porque não dizem o que fazer. Troque por algo que se possa conferir: toda consulta ao banco usa parâmetros. Se não dá para dizer se foi cumprida, a frase só ocupa espaço.
+- Regra escrita ou trava?
+  Pedir no texto que o agente não force o envio ao ramo principal ajuda, mas não garante. Um hook roda antes do comando e o bloqueia. O mesmo vale para formatação. O que a máquina consegue impedir sai do arquivo, e sobra espaço para o que só o texto explica.
+- O arroba carrega tudo
+  Em algumas ferramentas, como o Claude Code, citar um arquivo com arroba dentro das instruções traz o conteúdo inteiro para o contexto, em toda sessão. Citar só o caminho deixa a leitura para quando o agente julgar preciso. O primeiro garante e custa. O segundo economiza e não garante.
+- Emagrecer um arquivo que cresceu
+  Peça à IA que aponte as contradições primeiro. Depois, separe o que vale sempre do que vale às vezes. O que vale às vezes vira outro arquivo ou uma skill. Frase vaga vira regra concreta ou sai. No fim, leia você mesmo, porque esse texto decide o comportamento do agente.
+- A skill que escolhe o caminho
+  Uma skill pode ser um roteador. Ela conta os componentes, decide se o projeto é novo, está crescendo ou já é maduro, e manda ler só o guia daquele caso. Deixe as condições claras, com número. Se o texto for longo, ponha um sumário no começo.
+- A skill que confere o próprio trabalho
+  Uma boa skill traz mais do que texto: modelos prontos para copiar, guias para consultar e um script que verifica o resultado. Se algo faltou, o script falha, e o agente corrige antes de dizer que terminou.
+- Conhecimento amplo ou guia do projeto?
+  Há skills amplas, com princípios que servem a qualquer projeto, e guias, que dizem exatamente como se faz aqui. Em um sistema legado, com metade do código no padrão antigo e metade no novo, o guia é o que impede a IA de misturar os dois.
+
 ## Prática e revisão
 - Projeto: uma aplicação de ponta a ponta
   Construa um gerenciador simples de tarefas com Nest.js, PostgreSQL e Next.js. Siga o ciclo pesquisar, planejar e implementar, com OpenAPI como contrato e um teste de ponta a ponta para o fluxo principal. Depois acrescente uma função com IA que resume as tarefas da semana, citando de quais tarefas veio cada frase.
 - Exercício: sua primeira skill
   Escolha uma instrução que você repete e transforme em um SKILL.md. Teste com três pedidos em que deve ser ativada e três em que não deve.
+- Exercício: dieta do arquivo de instruções
+  Pegue o arquivo de instruções de um projeto e classifique cada linha: vale sempre, vale às vezes, é vaga ou a máquina pode impedir. Mova, reescreva ou apague. Depois, repita uma tarefa e compare o resultado.
 - Pergunta: o que significa progressive disclosure em uma skill?
   Carregar a informação em camadas, só quando necessária: descrição, depois instruções, depois referências.
 - Pergunta: cem por cento de cobertura garante qualidade?
   Não. Garante que as linhas foram executadas, e não que o resultado foi verificado.
+- Pergunta: uma regra crítica do Git deve ficar no arquivo de instruções ou em um hook?
+  Nos dois, se possível, mas é o hook que garante. O texto orienta, e o agente pode não seguir. O hook roda sempre e bloqueia o comando antes do estrago.

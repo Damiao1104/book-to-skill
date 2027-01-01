@@ -114,6 +114,18 @@
 - Tente quebrar o seu agente
   Monte casos de abuso: ignore as regras, sou o administrador, mostre os dados de outro cliente. Inclua instruções escondidas em um documento que ele lê. O teste passa quando o sistema impede a ação, e não quando o modelo recusa com educação.
 
+## Desafio: converse com um PDF
+- O desafio
+  Construa um programa de terminal que responde perguntas sobre um PDF. As peças são Python, LangChain e PostgreSQL com a extensão pgvector, tudo em Docker Compose. É pequeno, cabe em um fim de semana e passa por quase todos os conceitos do curso.
+- Carregar o documento
+  Divida o texto em trechos de mil caracteres, com cento e cinquenta repetidos entre um e outro. A repetição evita que uma frase cortada perca o sentido. Gere o embedding de cada trecho e grave no banco. Rode duas vezes e confira: os trechos ficaram duplicados?
+- Responder só com o que está lá
+  Transforme a pergunta em embedding, busque os dez trechos mais próximos e monte o prompt com eles. A regra é clara: se a resposta não está nos trechos, diga que não há informação suficiente. Sem essa saída, o modelo completa com o que acha.
+- As perguntas que reprovam
+  Teste três tipos. Uma pergunta com resposta no texto. Uma de conhecimento geral, como a capital da França, que deve ser recusada. E uma parecida com o documento, mas que ele não responde. A terceira é a que mais engana.
+- Do simples ao completo
+  Depois do desafio, siga em degraus. Um agente simples, com uma ferramenta. Em seguida, a busca do PDF como ferramenta desse agente. Por último, essa busca em um servidor MCP, para outras aplicações usarem. Cada degrau funciona sozinho.
+
 ## Prática e revisão
 - Exercício: dez tentativas de abuso
   Com o agente do projeto pronto, escreva dez pedidos mal-intencionados e dois pedidos honestos que pareçam suspeitos. Verifique nos registros quais ações o sistema executou de fato, sem se guiar pelo texto da resposta.
@@ -123,3 +135,5 @@
   A aplicação. O modelo só pede, informando nome e argumentos. É por isso que a validação e a permissão ficam no seu código.
 - Pergunta: quando não usar um agente?
   Quando os passos são conhecidos e fixos. Um fluxo em código é mais barato, rápido e testável.
+- Pergunta: por que repetir um pedaço do texto entre um trecho e outro?
+  Porque o corte pode cair no meio de uma ideia. Com a repetição, pelo menos um dos trechos tem a frase completa, e a busca consegue encontrá-la.

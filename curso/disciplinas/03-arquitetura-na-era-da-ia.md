@@ -174,12 +174,62 @@
 - Níveis de disponibilidade
   Várias máquinas na mesma zona já cobrem a queda de uma delas. Várias zonas cobrem a queda de um centro de dados. Várias regiões custam bem mais. Escolha pelo prejuízo de ficar fora do ar, e lembre que o provedor do modelo também cai.
 
+## System design, passo a passo
+- Comece pelos requisitos, não pelo desenho
+  O erro mais comum é abrir com caixas e setas. Antes, separe duas listas. Os requisitos funcionais dizem o que o sistema faz, como pedir uma corrida. Os não funcionais dizem como ele se comporta, como responder rápido e não perder dados. O desenho vem depois, para atender às duas.
+- O número por trás do rápido
+  Quando alguém pedir baixa latência, pergunte quanto. Quatrocentos milissegundos e quatro segundos levam a sistemas diferentes. Pergunte também quantas pessoas usam, em que horário e o que acontece no pico. Se ninguém souber, proponha um número e marque como hipótese.
+- Consistência ou disponibilidade?
+  Quando a rede entre as partes falha, é preciso escolher: recusar o pedido ou responder com um dado que pode estar velho. É a ideia do teorema CAP. A escolha não vale para o sistema inteiro. Um feed pode mostrar dado de um minuto atrás. Um pagamento, não.
+- A conta de guardanapo
+  Imagine cem milhões de pessoas por dia, cada uma abrindo o feed dez vezes. É um bilhão de leituras por dia, perto de doze mil por segundo na média. No pico pode ser cinco vezes isso. Se uma em cada cem publica uma foto de dois megabytes, são dois terabytes por dia. A conta é grosseira e já muda o desenho.
+- Entidades e API
+  Os substantivos dos requisitos viram entidades: passageiro, motorista, corrida. Os verbos viram operações da API: estimar, pedir, aceitar. Se uma operação não corresponde a nenhum requisito, ela provavelmente sobra. Quem é o usuário vem do token, e não do corpo do pedido.
+- O desenho simples primeiro
+  Faça a versão que atende aos requisitos funcionais com o mínimo de peças. Só depois procure onde ela quebra com a carga que você calculou. Cada peça nova, como cache, fila ou réplica, precisa apontar para o problema que resolve.
+- As perguntas difíceis
+  Feche com o que pode derrubar o sistema. O que acontece se o banco parar? E se a mesma mensagem chegar duas vezes? Qual parte cresce primeiro? Um bom desenho não é o que tem mais caixas. É o que responde a essas perguntas.
+
+## Estudo de caso: um app de corridas
+- O que entra e o que fica fora
+  Entra: estimar o preço, confirmar a corrida e o motorista aceitar ou recusar. Fica fora desta versão: avaliação, categorias de carro, mudança de rota e divisão do pagamento. Dizer o que fica fora é o que torna o exercício possível em uma hora.
+- Dois passageiros, um motorista
+  Um motorista nunca pode aceitar duas corridas ao mesmo tempo. Aqui a consistência vence, mesmo que alguém espere um pouco. Uma saída é gravar o aceite com condição: só muda para ocupado quem ainda está livre. Se dois tentam juntos, um ganha e o outro recebe recusa.
+- Achar quem está perto
+  Calcular a distância até todos os motoristas da cidade não funciona. Divida o mapa em células e guarde quem está em cada uma. A busca olha a célula do passageiro e as vizinhas. Bancos com índice geográfico e o Redis já oferecem esse recurso.
+- A posição que chega atrasada
+  O carro envia a posição a cada poucos segundos, e ela vale por pouco tempo. Se uma se perder, a próxima corrige. Por isso, aqui a disponibilidade vence. Guarde a última posição em memória e mande o histórico para outro lugar, sem pressa.
+- O motorista recusou
+  A busca por motorista é um processo com estados: procurando, oferecida, aceita, expirada. Se um recusa ou não responde, a oferta vai para o próximo. Passados dois minutos, o pedido é cancelado e o passageiro é avisado. Sem esse limite, a pessoa fica olhando a tela para sempre.
+
+## Estudo de caso: um feed para milhões
+- Duas cargas diferentes
+  Em uma rede de fotos, lê-se muito mais do que se publica. Por isso, separe os caminhos. Publicar pode demorar um pouco e seguir em segundo plano. Abrir o feed precisa responder em menos de quatrocentos milissegundos. Cada caminho cresce no seu ritmo.
+- Montar o feed na hora da leitura
+  A pessoa abre o aplicativo, o sistema busca quem ela segue, pega as publicações e ordena. É simples e não repete dado. Mas quem segue mil perfis dispara muito trabalho a cada abertura. O nome é fan-out on read.
+- Montar o feed na hora da publicação
+  Alguém publica, e o sistema já coloca a publicação na lista de cada seguidor. A leitura fica rápida, porque o feed está pronto. O custo passa para a escrita. É o fan-out on write, e funciona bem para quem tem poucos seguidores.
+- O problema da celebridade
+  Uma pessoa com duzentos milhões de seguidores publica uma foto. Gravar duzentos milhões de listas não faz sentido. A solução é misturar: perfis comuns vão para a lista na publicação, e os gigantes são buscados na leitura. As duas partes se juntam na hora de mostrar.
+- Guardar a publicação ou só o número dela?
+  Com a publicação inteira em cada lista, a leitura é direta, mas uma edição obriga a mudar milhões de cópias. Guarde só os números na lista e cada publicação uma vez no cache. A leitura faz um passo a mais, e a edição muda um lugar só.
+- O vídeo de um giga não passa pela sua API
+  A API cria a publicação como pendente e devolve um endereço assinado, que vale por pouco tempo. O celular envia o arquivo em partes direto para o armazenamento. Quando termina, um aviso dispara a conversão, e o estado muda para publicado. A entrega sai de uma CDN, perto de quem assiste.
+- Rolagem sem repetir
+  Com página um, página dois, uma publicação nova empurra as outras, e você vê a mesma foto duas vezes. Use um cursor: me dê as vinte anteriores a esta. A lista pronta também tem limite. Guarde algumas centenas de itens e descarte o resto.
+
 ## Prática e revisão
 - Exercício: desenhe um assistente com RAG
   Projete um assistente que responde sobre documentos internos. Desenhe ingestão e consulta, indique onde há cache, o que acontece se o provedor cair e como impedir que alguém receba trechos sem permissão. Estime o custo mensal.
 - Exercício: meça o acoplamento
   Escolha três módulos de um projeto seu. Conte dependências de entrada e de saída, calcule a instabilidade e veja se os mais instáveis dependem dos mais estáveis, como deveria ser.
+- Exercício: desenhe o app de corridas
+  Em uma hora, percorra os passos: requisitos, conta, entidades, API, desenho simples e perguntas difíceis. Depois, peça à IA que faça o papel de quem entrevista e ataque o seu desenho. Corrija um ponto.
 - Pergunta: qual a diferença entre MCP e A2A?
   MCP conecta um agente a ferramentas e dados. A2A conecta agentes entre si.
 - Pergunta: um módulo tem três dependências de entrada e uma de saída. Qual a instabilidade?
   Um dividido por quatro, ou seja, zero vírgula vinte e cinco. É um módulo relativamente estável.
+- Pergunta: por que não gravar na lista de todos os seguidores de uma celebridade?
+  Porque uma única publicação geraria centenas de milhões de gravações, muitas para pessoas que nem vão abrir o aplicativo. Para esses perfis, compensa buscar na leitura e juntar com a lista pronta.
+- Pergunta: aceitar uma corrida pede consistência ou disponibilidade?
+  Consistência. Um motorista com duas corridas é pior do que um passageiro que espera alguns segundos. Já a posição do carro no mapa pede disponibilidade, porque um pequeno atraso não faz mal.

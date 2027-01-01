@@ -66,6 +66,16 @@
 - Laboratório barato e sem susto
   Na nuvem, use um usuário comum em vez da conta principal, ative a verificação em duas etapas e crie um alerta de gasto. O alerta avisa, mas não interrompe a cobrança. Apague tudo ao terminar. As ofertas gratuitas mudam, então leia as regras do dia.
 
+## Entrevistas e carreira com IA
+- O treino não é o jogo
+  Exercícios de algoritmo preparam para a prova, e não para o dia a dia. Se a vaga usa esse formato, treine para ele, com prazo. Mas não meça a sua competência por isso. No trabalho, contam mais entender o problema, decidir e explicar.
+- System design na entrevista
+  Quem entrevista quer ouvir como você pensa. Pergunte antes de desenhar, diga os números que está supondo e explique o que perde em cada escolha. Dizer não sei, eu verificaria assim vale mais do que um nome de tecnologia jogado no ar.
+- O que é saber nuvem
+  Não é decorar a lista de serviços. É conseguir colocar uma aplicação no ar em pelo menos um provedor: máquina virtual, rede privada, containers, banco gerenciado e permissões. Quem entende um provedor aprende o segundo rápido, porque as ideias se repetem.
+- Quem testa vira curador
+  Com a IA escrevendo casos de teste, o trabalho de qualidade muda de lugar. A pessoa decide o que vale testar, descarta o que não prova nada e monta os exemplos que servem de referência. Conhecer o negócio passa a valer mais do que escrever o teste.
+
 ## Prática e revisão
 - Exercício: sua mensagem em três frases
   Escreva que problema você resolve, para quem, e uma prova concreta. Leia em voz alta para alguém de fora da área e reescreva até a pessoa conseguir repetir com as próprias palavras.
@@ -75,3 +85,5 @@
   Na tarefa, você define o como. No resultado, define o que é esperado e os limites, e a pessoa escolhe o caminho.
 - Pergunta: muitos conhecem o produto, mas ninguém volta. Onde agir?
   Na retenção, ou seja, no valor que o produto entrega. Investir em divulgação agora só traria mais gente para ir embora.
+- Pergunta: na entrevista de system design, o que fazer antes do primeiro desenho?
+  Perguntar. Confirme o que o sistema precisa fazer, quantas pessoas usam e o que não pode falhar. Se não houver resposta, diga em voz alta o número que vai supor.

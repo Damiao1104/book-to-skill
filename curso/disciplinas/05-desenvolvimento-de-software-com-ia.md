@@ -64,10 +64,36 @@
 - A imagem que não liga no servidor
   Um notebook com processador ARM gera, por padrão, uma imagem para ARM. Muitos servidores são de outra arquitetura, e ela falha ao iniciar. Informe a plataforma de destino na construção, ou deixe a esteira construir a imagem.
 
+## A IA como quem chegou hoje
+- Todo chat novo é um primeiro dia
+  Cada conversa começa sem memória do que vocês combinaram ontem. Pense em uma pessoa competente que acabou de ser contratada. Ela precisa saber o que é o produto, como rodar, quais são as regras e onde paramos. Isso fica em arquivos, e não na sua cabeça.
+- Uma conversa por tarefa
+  Conversas longas misturam assuntos, e a IA passa a usar uma decisão que já caiu. Terminou a tarefa? Registre o resultado e abra outra conversa. O que precisa sobreviver vai para um documento.
+- O arquivo de onde paramos
+  Mantenha um arquivo curto com o estado atual: o que está pronto, o que está no meio e o próximo passo. A IA atualiza ao terminar e lê ao começar. Ele é seu e muda toda hora, então costuma ficar fora do Git.
+- A documentação da versão certa
+  O modelo aprendeu com versões antigas da biblioteca e pode escrever uma função que não existe mais. Dê a ele a documentação da versão que você usa, em uma pasta do projeto ou por um servidor MCP de documentação. Muitos erros que parecem alucinação são só versão trocada.
+- Revisão que vira regra
+  Trate o código da IA como o de alguém em início de carreira: leia, comente e devolva. Se o mesmo comentário aparece duas vezes, escreva no guia de estilo. Na terceira, tente transformar em verificação automática.
+- Diga o que não testar
+  Sem orientação, a IA testa tudo: o formato da data, a validação que a biblioteca já faz, cada botão. São muitos testes e pouca proteção. Diga o que importa: entrada no sistema, permissão, dinheiro e regra de negócio. E diga o que dispensar.
+
+## Containers além da sua máquina
+- Uma placa de vídeo emprestada
+  Rodar um modelo de IA local pede uma placa de vídeo que muita gente não tem. Serviços como o Docker Offload executam o container na nuvem e mantêm o endereço local, como se estivesse na sua máquina. A cobrança é por tempo ligado, e baixar o modelo também conta. Desligue ao terminar e confira o preço atual.
+- Segredo em arquivo, não em variável
+  Variável de ambiente aparece em registros de erro, em comandos de inspeção e em processos filhos. O Compose permite entregar o segredo como arquivo, só para o serviço que precisa dele. A aplicação lê o arquivo ao iniciar.
+- Um arquivo por cima do outro
+  Mantenha um Compose básico e outro menor só com as diferenças. Em um, o modelo roda local. No outro, vem de um provedor. Você troca de ambiente escolhendo os arquivos, sem copiar e sem editar o principal.
+
 ## Prática e revisão
 - Exercício: uma correção guiada
   Pegue um defeito real. Escreva o arquivo de contexto do projeto, peça hipóteses, crie um teste que falha, corrija e confirme que o teste passa. No fim, transforme o que você precisou repetir em uma regra.
+- Exercício: o primeiro dia
+  Abra uma conversa nova e peça que a IA rode o projeto e os testes usando só os arquivos do repositório. Anote cada pergunta que ela fizer ou erro que cometer. Cada um é uma linha que falta na sua documentação.
 - Pergunta: por que não pedir testes só com base no código?
   Porque o teste passa a descrever o que o código faz, inclusive os erros, e não o que ele deveria fazer.
 - Pergunta: quando criar uma rule?
   Quando um erro se repete. Regras demais ocupam contexto e perdem força.
+- Pergunta: por que o arquivo de estado costuma ficar fora do Git?
+  Porque ele descreve o trabalho de uma pessoa naquele momento e muda o tempo todo. O que vale para o time inteiro, como uma decisão de arquitetura, vai para o repositório.

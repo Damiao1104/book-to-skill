@@ -108,6 +108,18 @@
 - Entrega contínua ou implantação contínua?
   Na entrega contínua, a versão fica pronta e uma pessoa aprova a ida para produção. Na implantação contínua, passou nos testes, vai ao ar. A segunda só é segura com bons testes, publicação gradual e volta rápida à versão anterior.
 
+## Do muro à telemetria
+- Dois times, duas metas
+  O desenvolvimento era cobrado por mudar, e a operação, por não deixar cair. Com metas opostas, a entrega virava disputa. O código ia por cima do muro uma vez por mês, e a culpa voltava pelo mesmo caminho. O DevOps nasceu para juntar as metas.
+- O mínimo do outro lado
+  Ninguém precisa virar especialista em tudo. Quem desenvolve sabe ler um registro de produção, montar a imagem e entender a esteira. Quem opera sabe ler o código e o que mudou na versão. Esse mínimo já encurta qualquer incidente.
+- A ferramenta não muda a cultura
+  Comprar uma plataforma e manter dois times que não se falam só automatiza o muro. Comece por algo pequeno e comum: quem escreveu acompanha a entrega, e quem opera participa do planejamento. A ferramenta entra para apoiar o combinado.
+- Monitorar e observar
+  Monitorar responde a perguntas que você já conhecia: o disco encheu? Observar permite fazer perguntas novas: por que só os clientes daquela cidade estão lentos? O alarme diz que algo está errado. A observabilidade ajuda a descobrir o motivo.
+- A telemetria nasce no código
+  Se você só pensa em registros depois do incidente, o dado de que precisa não existe. Inclua métricas, registros e rastros na definição de pronto. Peça ao agente de código que instrumente cada funcionalidade nova, sem gravar senha nem dado pessoal.
+
 ## Prática e revisão
 - Exercício: monte a sua esteira segura
   Em um repositório de estudo, coloque nesta ordem: segredos, dependências, análise do código e imagem. Plante uma chave falsa e uma biblioteca antiga com falha conhecida. Confirme que a esteira barra as duas, e só então corrija.
@@ -119,3 +131,5 @@
   Cerca de quarenta e três minutos. Trinta dias têm quarenta e três mil e duzentos minutos, e o error budget é um milésimo disso.
 - Pergunta: durante um incidente, o que vem primeiro, achar a causa ou mitigar?
   Mitigar. Primeiro se reduz o impacto para o usuário, preservando as evidências para investigar depois.
+- Pergunta: o painel está todo verde, mas um grupo de clientes reclama. O que falta?
+  Observabilidade. O painel só responde às perguntas previstas. Com registros e rastros ligados ao cliente, à região e à versão, dá para filtrar o grupo afetado e achar o que ele tem em comum.
