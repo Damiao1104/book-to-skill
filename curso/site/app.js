@@ -156,9 +156,10 @@ function abre(n){
   <div class="card"><figure class="pic">${FIGURAS[n]}<figcaption>${esc(x.legenda)}</figcaption></figure></div></div>
   <p class="tip">${x.dica}</p><div class="gpSlot" id="gpAula"></div>
   <div class="cabec"><h2>Jogo: ${esc(x.jogo.t)}</h2><span id="gs" class="small" aria-live="polite"></span></div><div class="game" id="game"></div>
-  <div class="cabec"><h2>Texto da aula</h2><button class="b pri" id="treinar">Treinar esta disciplina</button></div>
+  <div class="cabec"><h2>Texto da aula</h2><div class="nav2">${videos.tem(n)?`<a class="b" href="#video-${n}">Ver em vídeo</a>`:''}<button class="b pri" id="treinar">Treinar esta disciplina</button></div></div>
   <div class="texto" style="--cor:${cor(n)}">${x.secoes.map(c=>`<div class="sec">${c.t.map((t,i)=>`<div class="t">${i?'':`<h3>${esc(c.h)}</h3>`}<h4>${esc(t[0])}</h4><p>${esc(t[1])}</p></div>`).join('')}</div>`).join('')}</div>${acervo(n)}`;
   jogo(x.jogo);
+  if(aba==='aula')gerador.monta($('gpAula'),n);
   $('treinar').onclick=()=>{$('fDis').value=n;$('fSit').value='';$('fTipo').value='';filtra();location.hash='treino'};
 }
 function jogo(j){
@@ -217,11 +218,13 @@ function verParte(d,sec){const h=D[d-1].secoes[sec].h,i=D[d-1].slides.findIndex(
 function rota(){
   const h=location.hash.slice(1),m=/^aula-(\d+)$/.exec(h);
   const et=/^etapa-(\w+)$/.exec(h),k=et&&Object.hasOwn(ETAPAS,et[1])?et[1]:'';
-  aba=['resumo','treino','erros'].includes(h)?h:m?'aula':'mapa';
+  const vm=/^video-(\d+)$/.exec(h);
+  aba=['resumo','treino','erros'].includes(h)?h:m?'aula':(vm||h==='videos')&&videos.tem()?'videos':'mapa';
   if(aba!=='aula'&&tocando)para();
   if(m&&D[m[1]-1]&&+m[1]!==st.d)abre(+m[1]);
   for(const b of document.querySelectorAll('[role=tab]')){const on=b.dataset.tab===aba;b.setAttribute('aria-selected',on);$(b.dataset.tab).hidden=!on}
   if(aba==='erros')erros();
+  if(aba==='videos')videos.abre(vm?+vm[1]:0);else videos.para();
   if(aba==='mapa'){const mudou=mapa.aberta()!==k;mapa.abre(k,verParte);if(k)gerador.monta($('gpMapa'),k);if(mudou)scrollTo(0,0)}
   if(aba==='aula')gerador.monta($('gpAula'),st.d);
 }
@@ -245,6 +248,7 @@ $('sub').textContent=`${D.reduce((a,x)=>a+x.slides.length,0)} slides narrados${h
 /* usado por gravar_videos.py */
 window.cena=(d,ns,nf)=>{document.body.classList.add('gravar');$('aula').hidden=false;$('mapa').hidden=true;if(st.d!==d||!$('corpo').firstChild)abre(d);s=ns;f=nf;desenha()};
 const mm=/^#aula-(\d+)$/.exec(location.hash);if(mm&&D[mm[1]-1])st.d=+mm[1];
+$('tabVideos').hidden=!videos.tem();
 abre(st.d);filtra();erros();rota();
 if('speechSynthesis'in window)speechSynthesis.getVoices();
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Engenharia com IA · Curso</title>
-<meta name="claude:search" content="Curso de engenharia de software com IA em português, organizado pelo ciclo DevSecOps. A pessoa toca em planejar, código, build, testes, deploy ou operar e abre todo o assunto da etapa, assiste a aulas narradas, gera prompts e treina com questões. Visual escuro com um laço infinito azul e roxo.">
+<meta name="claude:search" content="Curso de engenharia de software com IA em português, organizado pelo ciclo DevSecOps. A pessoa toca em planejar, código, build, testes, deploy ou operar e abre todo o assunto da etapa, assiste a aulas narradas e a vídeos com capítulos, gera prompts e treina com questões. Visual escuro com um laço infinito azul e roxo.">
 <meta name="claude:search" content="Curso em português de Engenharia de Software com IA, em 11 disciplinas. A pessoa assiste a slides narrados, lê o texto da aula, joga, revisa o resumo e treina com questões comentadas. Visual de sala de estudo em cinza-aço e preto, com abas no topo. Também: videoaula, apostila, simulado, plataforma de curso.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -98,6 +98,10 @@ svg .cx{fill:light-dark(#fff,#2a3036);stroke:currentColor;stroke-width:1.5}svg .
 @media(max-width:1040px){.ciclo{grid-template-columns:repeat(2,minmax(0,1fr))}.laco{grid-column:1/-1;order:-1}.lado a{min-height:48px}}
 @media(max-width:860px){.chk{margin:0;padding:7px 5px;justify-content:center;text-align:center}.chk .ic{display:none}.seta{padding:14px 8px}}
 @media(max-width:620px){.esteira{grid-template-columns:repeat(3,minmax(0,1fr))}.seta b{font-size:14px}.chk{margin:0;padding:6px}.chk .ic{display:none}.duo,.ganhos{grid-template-columns:minmax(0,1fr)}.lado{padding:6px 10px}.lado a{gap:8px;font-size:14px}.lado .ic{width:22px;height:22px}.abre{align-items:flex-start;gap:14px}.abre>.ic{width:52px;height:52px;padding:10px;border-radius:14px}.abre p{font-size:16px}}
+.vsala{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}.vsala video{width:100%;aspect-ratio:16/9;display:block;background:#040817;border:1px solid var(--line);border-radius:12px}.vsala .cabec{margin:16px 0 0}.vlista,.vcap{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.vlista button,.vcap button{width:100%;text-align:left;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;cursor:pointer;font:500 15px/1.3 Inter,sans-serif;min-height:44px}.vlista button{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;padding:6px}.vlista img{width:100%;height:auto;border-radius:6px;display:block}.vlista small,.vcap small{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}.vlista small{display:block;margin-top:3px}.vlista button:hover,.vcap button:hover,.vlista [aria-current=true]{border-color:var(--az)}.vlista [aria-current=true],.vcap [data-ja]{background:var(--steel)}
+.vcap{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.vcap button{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 14px}
+@media(max-width:940px){.vsala{grid-template-columns:minmax(0,1fr)}.vlista{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}}
 .texto{margin-top:18px;columns:2 420px;column-gap:40px}.texto .sec{break-inside:auto;margin-bottom:20px}.texto h3{margin:0 0 6px;padding-top:8px;border-top:3px solid var(--cor)}.texto p{margin:0 0 6px}.texto .t{break-inside:avoid}
 .cabec{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:end;margin:30px 0 10px}.cabec h2{margin:0}
 /* resumo */
@@ -127,6 +131,7 @@ body.gravar>*:not(main),body.gravar .ctrl,body.gravar .lateral,body.gravar .avis
   <nav role="tablist" aria-label="Partes do curso">
     <button role="tab" data-tab="mapa" aria-selected="true">Ciclo DevSecOps</button>
     <button role="tab" data-tab="aula" aria-selected="false">Aulas</button>
+    <button role="tab" data-tab="videos" id="tabVideos" aria-selected="false" hidden>Vídeos</button>
     <button role="tab" data-tab="resumo" aria-selected="false">Resumo</button>
     <button role="tab" data-tab="treino" aria-selected="false">Treinar</button>
     <button role="tab" data-tab="erros" aria-selected="false">Meus erros</button>
@@ -155,6 +160,7 @@ body.gravar>*:not(main),body.gravar .ctrl,body.gravar .lateral,body.gravar .avis
   </div>
   <div id="corpo"></div>
 </section>
+<section id="videos" hidden></section>
 <section id="resumo" hidden>
   <h2>Pares que confundem</h2>
   <p class="lead">Se você explica a diferença entre os dois lados de cada linha, já domina boa parte do vocabulário do curso.</p>
@@ -195,6 +201,7 @@ body.gravar>*:not(main),body.gravar .ctrl,body.gravar .lateral,body.gravar .avis
 <script src="figuras.js"></script>
 <script src="mapa.js"></script>
 <script src="gerador.js"></script>
+<script src="videos.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
