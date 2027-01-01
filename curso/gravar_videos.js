@@ -28,7 +28,7 @@ const fs = require('fs'), path = require('path');
     const mp4 = path.join(saida, `disciplina-${nn}.mp4`);
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(tmp, 'l.txt'),
       '-i', path.join(site, 'audio', nn + '.mp3'), '-r', '10', '-c:v', 'libx264', '-preset', 'veryfast', '-tune', 'stillimage',
-      '-crf', '24', '-g', '100', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '64k', '-shortest', '-movflags', '+faststart', mp4]);
+      '-crf', '27', '-g', '600', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '64k', '-shortest', '-movflags', '+faststart', mp4]);
     fs.rmSync(tmp, { recursive: true });
     console.log(mp4);
   }
