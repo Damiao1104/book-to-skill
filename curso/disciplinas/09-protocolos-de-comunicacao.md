@@ -84,6 +84,58 @@
 - Uma porta para todos os servidores
   Com dez servidores MCP, cada pessoa guarda dez credenciais. Um gateway concentra: ele conhece os servidores, guarda as chaves, libera só as ferramentas permitidas e registra cada chamada. É também o lugar para barrar um pedido estranho. Como tudo passa por ele, cuide para não virar ponto único de falha.
 
+## Kafka e RabbitMQ por dentro
+- O tópico é um diário
+  No Kafka, a mensagem é anotada no fim de um diário e fica lá pelo tempo que você configurar. Ler não apaga. Cada consumidor marca até onde leu. Por isso dá para reprocessar o mês passado ou ligar um sistema novo e ler desde o início.
+- Partição: velocidade e ordem
+  O tópico é dividido em partições, para várias máquinas lerem ao mesmo tempo. A ordem só é garantida dentro de uma partição. Se os eventos de um pedido precisam vir em ordem, use o número do pedido como chave, e todos caem na mesma.
+- Grupo de consumidores
+  Dentro de um grupo, cada partição é lida por um só consumidor. Com três partições e quatro consumidores, um fica parado. Sistemas diferentes usam grupos diferentes, e cada um recebe tudo. Dá para aumentar as partições depois, mas a chave pode mudar de lugar.
+- Quanto vale a garantia?
+  O produtor pode não esperar resposta, esperar a cópia principal ou esperar todas as réplicas em dia. A primeira é rápida e pode perder. A última é segura e mais lenta. Para métricas, perder uma é aceitável. Para pagamento, não.
+- RabbitMQ: o carteiro
+  Quem envia entrega a mensagem a uma exchange, que decide as filas de destino. A direct usa uma chave exata, a topic usa um padrão e a fanout copia para todas. O consumidor confirma quando termina. Se ele cair antes de confirmar, a mensagem volta para a fila.
+- Connect: integrar sem programar
+  Para copiar mudanças de um banco para o tópico, ou do tópico para uma busca, existem conectores prontos no Kafka Connect. Antes de pedir à IA um programa de cópia, procure um conector. Ele já trata parada, retomada e erro.
+
+## REST, GraphQL e gRPC além do básico
+- REST em níveis
+  Usar HTTP não torna uma API REST. O modelo de maturidade de Richardson tem níveis: um endereço só para tudo, depois recursos, depois verbos e códigos de resposta, e por fim links que dizem o próximo passo. A maioria das boas APIs para no terceiro, e está tudo bem.
+- Verbo e código certos
+  GET não altera nada. PUT repetido dá o mesmo resultado. POST repetido pode criar dois. Responder 200 com um erro escrito dentro engana clientes, monitores e agentes. Um código correto deixa a IA decidir se tenta de novo ou se corrige o pedido.
+- O problema das mil consultas
+  Em GraphQL, pedir cem categorias com seus cursos pode gerar uma consulta para a lista e mais cem para os cursos. É o famoso N mais um. Junte os identificadores e busque todos de uma vez, com um dataloader. Limite também a profundidade da consulta.
+- Quatro conversas em gRPC
+  Um pedido e uma resposta. Um pedido e várias respostas. Vários pedidos e uma resposta. E os dois lados enviando ao mesmo tempo. O contrato no arquivo proto diz qual é. Use fluxo para volume ou acompanhamento, e a forma simples para o resto.
+- Encontrar o endereço do outro
+  Em um ambiente em que máquinas sobem e descem, endereço fixo não funciona. Uma lista de serviços, como a do Consul, guarda quem está no ar e testa a saúde de cada um. No Kubernetes, o serviço com nome já cumpre esse papel.
+
+## API gateway: a porta da frente
+- O que ele faz
+  O gateway recebe as chamadas de fora e as leva ao serviço certo. No caminho, confere a credencial, aplica o limite de uso, registra e mede. Assim, cada serviço não precisa refazer isso. O Kong é um exemplo conhecido de código aberto.
+- O que ele não deve fazer
+  Regra de negócio no gateway vira um monolito escondido, que ninguém testa. Ele confere se o token é válido. Se este usuário pode ver este pedido, quem sabe é o serviço.
+- Limite por quê e por quem
+  Limitar por endereço de rede pune um escritório inteiro. Prefira limitar por cliente identificado. Com várias cópias do gateway, a contagem local deixa passar mais do que o combinado. Uma contagem central é exata e acrescenta uma ida à rede.
+- Configuração também é código
+  Descreva rotas e regras em arquivos no Git. No pull request, um verificador lê o contrato OpenAPI e aponta os erros. Depois da aprovação, a esteira aplica. Ninguém altera rota pela tela em produção.
+- Segredo não vai junto
+  É comum achar, em projeto de estudo, a senha do cliente escrita no arquivo de configuração do gateway. Com as regras no Git, isso vaza fácil. Guarde em um cofre, aponte para ele no arquivo e deixe a busca de segredos na esteira.
+
+## OAuth 2 e OpenID Connect
+- O crachá de visitante
+  OAuth 2 resolve um problema: dar a um aplicativo acesso a parte dos seus dados, sem entregar a sua senha. Você se identifica em um lugar de confiança e ele emite um token com prazo e alcance limitados. É autorização.
+- Quem é você, e o que pode
+  OpenID Connect acrescenta a identidade. O ID token diz quem entrou e serve para o aplicativo. O access token serve para chamar a API. Trocar um pelo outro é erro comum: API não deve aceitar ID token.
+- O caminho recomendado
+  No fluxo com código de autorização e PKCE, o navegador recebe só um código de uso único, trocado depois pelo token. O fluxo implícito e o de enviar a senha do usuário ao aplicativo não devem ser usados em projetos novos. Se a IA sugerir um deles, peça a correção.
+- Conferir o token de verdade
+  Ler o conteúdo de um JWT não prova nada, porque qualquer pessoa consegue ler. A API precisa conferir a assinatura, o emissor, o destinatário e a validade. Nunca escreva essa checagem à mão: use uma biblioteca mantida.
+- Servidor de identidade pronto
+  O Keycloak cuida de login, cadastro, segundo fator e contas de redes sociais, e fala os dois padrões. Login é parte genérica: raramente diferencia o seu produto. Use pronto, mantenha atualizado e coloque a sua energia na permissão, que é só sua.
+- E quando quem chama é um agente?
+  O agente deve usar um token próprio ou agir em nome do usuário com alcance reduzido e prazo curto. Não entregue a ele a credencial completa da pessoa. Assim, o registro mostra quem pediu e quem executou. A autorização do MCP pela rede se apoia no OAuth.
+
 ## Prática e revisão
 - Exercício: seu servidor MCP
   Crie um servidor que busca em uma pasta de documentos em Markdown, com uma tool de busca e um resource por arquivo. Empacote em Docker, monte a pasta somente para leitura e confirme que ele não acessa nada fora dela.
@@ -97,3 +149,11 @@
   Não. É um estado de pausa. O cliente responde na mesma task e o trabalho continua.
 - Pergunta: para mostrar a resposta da IA aos poucos, WebSocket ou SSE?
   SSE costuma bastar, porque só o servidor envia. O WebSocket compensa quando os dois lados precisam falar ao mesmo tempo, como em uma conversa por voz.
+- Exercício: a chave certa
+  Para uma loja, liste cinco eventos e escolha a chave de cada um no Kafka. Explique o que sairia de ordem com a chave errada. Depois, diga quantos consumidores fazem sentido com seis partições.
+- Exercício: interrogue um login
+  Peça à IA o desenho do login de um aplicativo com OAuth 2. Confira: usa código com PKCE, valida assinatura, emissor, destinatário e prazo, e não guarda segredo no navegador. Anote o que faltou.
+- Pergunta: um tópico tem três partições e o grupo tem cinco consumidores. Quantos trabalham?
+  Três. Cada partição é lida por um só consumidor do grupo, e dois ficam de reserva.
+- Pergunta: qual token o aplicativo envia à API?
+  O access token. O ID token é para o próprio aplicativo saber quem entrou.

@@ -218,6 +218,34 @@
 - Rolagem sem repetir
   Com página um, página dois, uma publicação nova empurra as outras, e você vê a mesma foto duas vezes. Use um cursor: me dê as vinte anteriores a esta. A lista pronta também tem limite. Guarde algumas centenas de itens e descarte o resto.
 
+## Arquitetura hexagonal e Clean Architecture
+- A regra no centro
+  As duas ideias nascem da mesma dor: a regra de negócio presa ao framework e ao banco. A saída é pôr a regra no centro, sem conhecer nada do que está em volta. Trocar o banco ou a tela deixa de mexer no cálculo do pedido.
+- Porta e adaptador
+  A porta é um contrato escrito pela aplicação, como guardar produto. O adaptador é quem cumpre o contrato, com PostgreSQL ou com um arquivo. Do outro lado, a API, a linha de comando e a fila são adaptadores que chamam a mesma regra. Por isso o nome também é portas e adaptadores.
+- A seta aponta para dentro
+  Clean Architecture organiza o mesmo em círculos: entidades, casos de uso, adaptadores e, por fora, as tecnologias. A regra de ouro é a direção da dependência. O de fora conhece o de dentro, e nunca o contrário. Abra um arquivo do centro: se ele importa o framework, a regra foi quebrada.
+- Um caso de uso, uma intenção
+  Criar produto é um caso de uso. Mudar preço é outro. Cada um recebe dados simples, faz uma coisa e devolve dados simples. Não reaproveite um no outro só porque hoje se parecem: eles mudam por motivos diferentes.
+- Por que isso ajuda a IA
+  Com a regra isolada, o agente testa o centro em segundos, sem subir banco. E a fronteira vira verificação automática: um teste que falha quando o centro importa algo de fora. Sem essa barreira, a IA atravessa as camadas no caminho mais curto.
+- Quando não vale
+  Um cadastro simples com três telas não precisa de portas, adaptadores e conversões em cada camada. O custo é real: mais arquivos e mais tradução de dados. Use onde há regra de negócio que vai durar mais do que a tecnologia.
+
+## Do monolito aos microsserviços
+- Monolito não é xingamento
+  Uma só aplicação, um só deploy, chamadas dentro da memória. É mais fácil de testar, de depurar e de manter consistente. O problema não é ser monolito. É ser uma bola de lama, em que tudo acessa tudo.
+- O caminho do meio
+  No monolito modular, cada módulo tem a sua regra, os seus dados e uma porta de entrada. Nenhum lê a tabela do outro. Você ganha fronteiras claras sem pagar o preço da rede. Se um dia um módulo precisar sair, ele já está pronto.
+- Os motivos certos para separar
+  Times que se atrapalham no mesmo deploy, uma parte que cresce muito mais do que o resto ou uma tecnologia que só um pedaço precisa. Separar porque é moderno troca um problema conhecido por vários novos: rede, versão, rastreio e dados espalhados.
+- Coreografia ou orquestração
+  Na coreografia, cada serviço reage aos avisos dos outros, sem chefe. É solto, e fica difícil enxergar o processo inteiro. Na orquestração, um serviço conduz os passos. É claro, e concentra responsabilidade. Muitos sistemas usam os dois: avisos entre áreas e condução dentro de um fluxo crítico.
+- Saga: desfazer sem transação única
+  Com um banco por serviço, não existe um desfazer geral. A saga quebra o processo em passos, e cada um tem a sua compensação. Se o estoque falha depois do pagamento, o passo de volta é o estorno. Compensar não é apagar: o cliente pode ver a cobrança e o estorno.
+- Estrangular o legado
+  Em vez de reescrever tudo, coloque uma entrada na frente do sistema antigo e desvie uma função por vez para o novo. O antigo encolhe até poder ser desligado. A cada passo, compare os resultados dos dois. É o padrão conhecido como strangler, e combina com agentes, que trabalham bem em fatias pequenas.
+
 ## Prática e revisão
 - Exercício: desenhe um assistente com RAG
   Projete um assistente que responde sobre documentos internos. Desenhe ingestão e consulta, indique onde há cache, o que acontece se o provedor cair e como impedir que alguém receba trechos sem permissão. Estime o custo mensal.
@@ -233,3 +261,9 @@
   Porque uma única publicação geraria centenas de milhões de gravações, muitas para pessoas que nem vão abrir o aplicativo. Para esses perfis, compensa buscar na leitura e juntar com a lista pronta.
 - Pergunta: aceitar uma corrida pede consistência ou disponibilidade?
   Consistência. Um motorista com duas corridas é pior do que um passageiro que espera alguns segundos. Já a posição do carro no mapa pede disponibilidade, porque um pequeno atraso não faz mal.
+- Exercício: ache a seta errada
+  Escolha um módulo com regra de negócio. Liste o que ele importa e marque o que é framework, banco ou rede. Peça à IA que proponha uma porta para o pior caso e escreva um teste que rode sem banco.
+- Pergunta: em arquitetura hexagonal, quem define a porta?
+  A aplicação, conforme a necessidade dela. O adaptador se ajusta. Se a porta copia os métodos de uma biblioteca, a dependência continua lá, só com outro nome.
+- Pergunta: o pagamento passou e a reserva do estoque falhou. O que a saga faz?
+  Executa a compensação do que já foi feito, ou seja, estorna o pagamento. Cada passo precisa nascer com o seu caminho de volta.

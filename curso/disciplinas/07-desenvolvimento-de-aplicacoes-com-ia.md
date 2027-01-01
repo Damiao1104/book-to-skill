@@ -144,6 +144,36 @@
 - Conhecimento amplo ou guia do projeto?
   Há skills amplas, com princípios que servem a qualquer projeto, e guias, que dizem exatamente como se faz aqui. Em um sistema legado, com metade do código no padrão antigo e metade no novo, o guia é o que impede a IA de misturar os dois.
 
+## DDD no código: entidades, valores e agregados
+- Entidade que se protege
+  Entidade tem identidade e história: o pedido continua sendo ele mesmo quando o endereço muda. Ela deve recusar um estado inválido ao nascer e a cada mudança. Classe só com campos e permissões de leitura e escrita é anêmica: a regra escapa para outros lugares e se repete.
+- Objeto de valor
+  Endereço, dinheiro e CPF valem pelo conteúdo, e não por uma identidade. Dois endereços iguais são o mesmo valor. Ele não muda: você troca por outro. Um tipo Dinheiro, com moeda, evita somar reais com dólares. Um número solto não evita.
+- Agregado: a fronteira da transação
+  O agregado junta o que precisa estar certo ao mesmo tempo, como o pedido e seus itens. Só se mexe nele pela raiz, que confere as regras. Para outro agregado, guarde apenas o identificador. Agregado grande demais faz pessoas diferentes disputarem a mesma gravação.
+- Repositório, fábrica e serviço
+  O repositório guarda e devolve agregados inteiros, sem mostrar que existe um banco. A fábrica monta o que é complicado de criar. O serviço de domínio abriga a regra que não pertence a um só objeto, como transferir entre contas. Se tudo virou serviço, as entidades estão vazias.
+- Evento de domínio
+  Produto criado é um fato que interessa a outros. Em vez de o cadastro chamar o envio de e-mail, ele anuncia o fato, e quem quiser reage. Acrescentar uma reação não altera o cadastro. Só anuncie depois que a gravação der certo.
+- Modelo do negócio não é tabela
+  A entidade do negócio e o modelo do ORM parecem iguais no primeiro dia e se afastam com o tempo. Nas partes ricas em regra, mantenha os dois e converta entre eles. Em um cadastro simples, um só basta. Diga isso ao agente, que costuma usar o modelo do banco para tudo.
+- Juntar os erros antes de responder
+  Se cada regra lança um erro e para, o usuário corrige um campo por vez. No padrão Notification, a validação recolhe todos os problemas e devolve a lista de uma só vez. A tela mostra tudo junto.
+
+## Estudo de caso: um codificador de vídeos
+- O pedido
+  Uma plataforma recebe um vídeo pesado e precisa entregá-lo em pedaços, pronto para tocar em qualquer conexão. Converter leva minutos e usa muito processador. Não dá para fazer isso enquanto o usuário espera a tela responder.
+- O caminho do trabalho
+  A aplicação guarda o arquivo no armazenamento e põe uma mensagem na fila. O codificador pega a mensagem, baixa o vídeo, divide em fragmentos, converte, envia o resultado e avisa que terminou. Cada passo grava a situação do trabalho.
+- Vários de uma vez, com limite
+  Enviar mil pedaços um a um é lento. Enviar todos juntos derruba a máquina. A solução é um número fixo de trabalhadores que pegam o próximo item da lista. Comece com poucos, meça e aumente até o ganho parar.
+- Duas mãos no mesmo dado
+  Com trabalhadores em paralelo, dois deles podem alterar a mesma informação ao mesmo tempo, e o resultado muda a cada execução. É a condição de corrida. O teste comum passa. Use as ferramentas da linguagem que procuram esse defeito e proteja o dado, ou não o compartilhe.
+- Quando um vídeo nunca dá certo
+  Um arquivo corrompido falha todas as vezes. Depois de algumas tentativas, a mensagem vai para uma fila separada, e alguém recebe o aviso. A fila principal continua andando. Apague também os arquivos temporários, inclusive quando der erro, ou o disco enche.
+- O que pedir à IA em cada etapa
+  Uma fatia por vez: primeiro um vídeo pequeno do começo ao fim, sem paralelismo. Depois a fila. Depois os trabalhadores. Por último, os erros. Pedir tudo de uma vez gera um código que parece pronto e falha no primeiro arquivo ruim.
+
 ## Prática e revisão
 - Projeto: uma aplicação de ponta a ponta
   Construa um gerenciador simples de tarefas com Nest.js, PostgreSQL e Next.js. Siga o ciclo pesquisar, planejar e implementar, com OpenAPI como contrato e um teste de ponta a ponta para o fluxo principal. Depois acrescente uma função com IA que resume as tarefas da semana, citando de quais tarefas veio cada frase.
@@ -157,3 +187,9 @@
   Não. Garante que as linhas foram executadas, e não que o resultado foi verificado.
 - Pergunta: uma regra crítica do Git deve ficar no arquivo de instruções ou em um hook?
   Nos dois, se possível, mas é o hook que garante. O texto orienta, e o agente pode não seguir. O hook roda sempre e bloqueia o comando antes do estrago.
+- Exercício: tire a regra da tela
+  Ache uma regra de negócio que está em um formulário ou em um controlador. Mova para uma entidade que recusa o estado inválido. Escreva um teste que tenta criar o objeto errado e confirme que ele não nasce.
+- Pergunta: CPF deve ser entidade ou objeto de valor?
+  Objeto de valor. Ele vale pelo conteúdo, não muda e se valida ao ser criado. Quem tem identidade e história é a pessoa.
+- Pergunta: por que não converter o vídeo durante a chamada da API?
+  Porque demora minutos, prende o servidor e se perde se a conexão cair. Com a fila, a API responde na hora e o trabalho pode ser refeito.

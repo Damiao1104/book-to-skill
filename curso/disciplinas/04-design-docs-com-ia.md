@@ -154,6 +154,32 @@
 - O que o código não conta
   O código mostra o que acontece, e não o motivo. Aquela condição estranha pode ser um erro antigo ou uma exigência de um cliente. Marque como pergunta e leve a quem viveu a época. Se a IA explicar sozinha, ela vai inventar um motivo convincente.
 
+## DDD: entender o negócio antes de desenhar
+- A complexidade que não está no código
+  Um sistema pode ser difícil pela técnica ou pelo negócio. Domain-Driven Design, o DDD, cuida da segunda parte: conversar com quem conhece o trabalho e fazer o software falar a mesma língua. Sem regra de negócio complicada, ele é peso extra.
+- Domínio e subdomínios
+  Domínio é o assunto do sistema. Ele se divide em três tipos. O principal é o que diferencia a empresa. O de apoio ajuda, mas não diferencia. O genérico todo mundo tem, como emissão de nota. Invista no principal e compre pronto o genérico.
+- A mesma palavra, dois sentidos
+  Para vendas, cliente é quem tem interesse e carrinho. Para o suporte, é quem tem contrato e chamados. Forçar um cadastro único agrada a ninguém. Cada sentido vive em um contexto delimitado, com o próprio modelo. Palavra que muda de sentido é o melhor sinal de fronteira.
+- Linguagem ubíqua, e a IA agradece
+  É o vocabulário combinado dentro de um contexto e usado na conversa, no documento e no código. Registre em um glossário curto e coloque nas instruções do agente. Sem isso, ele cria pedido, ordem e compra para a mesma coisa.
+- O mapa entre os contextos
+  Desenhe quem fornece e quem consome. Em alguns casos os times trabalham em parceria. Em outros, você só aceita o que o outro lado manda. Quando o modelo do outro é ruim, use uma camada anticorrupção: um tradutor que impede que os termos dele entrem no seu código.
+
+## Event storming: o processo na parede
+- O que é
+  É uma oficina para descobrir como o negócio funciona. Quem conhece o trabalho e quem programa escrevem, juntos, o que acontece, em notas coladas na ordem do tempo. Em poucas horas aparecem as dúvidas que um documento levaria semanas para mostrar.
+- Comece pelo que aconteceu
+  O evento é um fato, sempre no passado: pedido confirmado, pagamento recusado. Cada pessoa escreve os seus, sem discutir. Só depois se coloca em ordem. Botão clicado quase nunca é evento de negócio.
+- Comando, evento e política
+  O comando é a intenção de alguém: confirmar pedido. O evento é o resultado. A política é a regra que liga um ao outro: sempre que o pagamento for aprovado, separar o estoque. As políticas revelam as decisões que estavam só na cabeça de uma pessoa.
+- Os pontos quentes
+  Quando duas pessoas discordam, não resolva ali. Marque a nota como ponto quente e siga. No fim, esses pontos são a parte mais valiosa: são as perguntas que precisam de resposta antes do código.
+- Dos grupos às fronteiras
+  Junte os eventos que mudam a mesma coisa: ali costuma haver um agregado. Depois, olhe onde o vocabulário muda e onde o processo troca de mãos. São candidatos a contexto delimitado. Contexto é fronteira de significado, e nem todo contexto precisa virar um microsserviço.
+- Onde a IA entra
+  Fotografe o quadro e peça a transcrição em tabela: evento, comando, política, dúvida. Peça também os caminhos que faltam, como o que acontece quando o pagamento expira. A IA ajuda a organizar e a perguntar. Quem confirma a regra é quem faz o trabalho.
+
 ## Prática e revisão
 - Exercício: a página que faltava
   Escolha um documento técnico já aprovado. Acrescente uma página com três ameaças, a fronteira de confiança no diagrama, o plano para voltar atrás e a métrica de sucesso. Anote o que no desenho original precisou mudar.
@@ -167,3 +193,9 @@
   Marcar como substituído e apontar para o novo, sem apagar nem reescrever.
 - Pergunta: o que há de errado em aceitar um valor sugerido pela IA sem marcar?
   Ele vira decisão sem dono. Mais tarde, ninguém sabe se o número veio do cliente, de uma medição ou de um palpite, e o time constrói em cima dele.
+- Exercício: event storming de um processo seu
+  Escolha um processo que você conhece, como pedir reembolso. Escreva de dez a vinte eventos no passado, ordene, acrescente comandos e políticas e marque três pontos quentes. Depois, peça à IA os caminhos de falha que você esqueceu.
+- Pergunta: vendas e suporte discordam sobre o que é um cliente. Quem está certo?
+  Os dois, cada um no seu contexto. Em vez de um modelo único cheio de campos opcionais, crie um modelo por contexto e combine como eles trocam informação.
+- Pergunta: confirmar pedido é comando ou evento?
+  Comando, porque é uma intenção e pode ser recusada. O evento seria pedido confirmado, que já aconteceu.

@@ -120,6 +120,80 @@
 - A telemetria nasce no código
   Se você só pensa em registros depois do incidente, o dado de que precisa não existe. Inclua métricas, registros e rastros na definição de pronto. Peça ao agente de código que instrumente cada funcionalidade nova, sem gravar senha nem dado pessoal.
 
+## Kubernetes: as peças que importam
+- O que ele promete
+  Você declara o estado desejado: três cópias desta imagem no ar. O Kubernetes compara com a realidade e corrige sem parar. Uma cópia morreu? Ele cria outra. Não é um comando dado uma vez. É um acordo vigiado o tempo todo.
+- Pod, Deployment e Service
+  O pod é a menor unidade, com um ou mais containers, e é descartável. O Deployment cuida das cópias e troca a versão aos poucos. O Service dá um nome fixo a um grupo de pods que mudam o tempo todo. Quase ninguém cria pod solto em produção.
+- Configuração fora da imagem
+  O ConfigMap guarda o que não é secreto, e o Secret guarda o sensível. Cuidado: por padrão, o Secret só está codificado em base 64, que qualquer um desfaz. Limite quem pode ler, ligue a criptografia no armazenamento e não envie o arquivo para o Git.
+- Dados que ficam
+  Banco precisa de nome estável e disco próprio. O StatefulSet dá os dois, e o volume persistente sobrevive ao pod. Dá trabalho operar banco assim. Se existe um serviço gerenciado que atende, ele costuma custar menos do que as suas madrugadas.
+- A porta para a internet
+  O Ingress recebe o tráfego de fora e o leva ao serviço certo pelo endereço. Ele continua funcionando, mas a evolução foi para a Gateway API. Em projeto novo, avalie começar por ela. O cert-manager renova sozinho os certificados.
+- Você precisa disso?
+  Kubernetes cobra em aprendizado e operação. Para um sistema pequeno, um serviço de containers gerenciado ou o Compose em uma máquina podem bastar. Ele compensa com muitos serviços, equipes e variação de carga. Peça à IA a alternativa mais simples antes do manifesto.
+
+## Sondas, recursos e escala automática
+- Três perguntas de saúde
+  A sonda de início pergunta: já terminou de subir? A de prontidão: pode receber clientes agora? A de vida: travou e precisa reiniciar? Sem a de prontidão, o usuário cai em uma cópia que ainda está carregando.
+- A sonda que derruba tudo
+  Não teste o banco na sonda de vida. Se o banco fica lento, todas as cópias falham juntas, todas reiniciam, e o que era lentidão vira queda. Reiniciar só ajuda quando o problema está no próprio processo. Evite também reiniciar na primeira falha.
+- Pedido e limite
+  O pedido é a reserva que o agendador usa para escolher a máquina. O limite é o teto. Passou do teto de memória, o container é encerrado. Passou do de processador, ele fica mais lento. Sem pedido, você lota a máquina sem perceber.
+- Escalar pela medida certa
+  O HPA cria e remove cópias conforme uma medida, em geral o uso do processador em relação ao pedido. Com pedido errado, a conta sai errada. Para quem consome fila, escale pelo tamanho da fila. Defina um máximo: sem ele, um ataque vira fatura.
+- Teste antes do pico
+  Gere carga em homologação e observe. Quanto tempo leva até a cópia nova atender? Se são dois minutos e o pico dura um, a escala automática não salva. Aí o caminho é manter folga, acelerar o início ou segurar os pedidos em uma fila.
+
+## Terraform e Ansible na prática
+- Cada um no seu trabalho
+  O Terraform é forte em criar recursos: rede, máquina, banco. O Ansible é forte em configurar o que já existe: instalar pacote, copiar arquivo, reiniciar serviço. Os dois se sobrepõem um pouco. Com containers, sobra menos para configurar.
+- Rodar duas vezes, mesmo resultado
+  É a idempotência. Uma linha de script que acrescenta texto repete o texto a cada execução. Uma tarefa bem escrita descreve o estado final, e a segunda execução não muda nada. Teste assim: rode de novo e espere zero alterações.
+- O arquivo de estado é delicado
+  O Terraform guarda em um arquivo o que criou. Ele pode conter senhas em texto aberto. Não vai para o Git. Fica em um armazenamento remoto, com criptografia, histórico e trava, para duas pessoas não aplicarem ao mesmo tempo. Perder esse arquivo é perder o controle do que existe.
+- Quando alguém mexe pela tela
+  Uma mudança manual no painel da nuvem cria diferença entre o arquivo e a realidade. Rode o plano de tempos em tempos para descobrir. Depois escolha: trazer a mudança para o código ou desfazer. Agente que corrige sozinho sem perguntar pode apagar o remendo que segurava a produção.
+- Módulos e o plano revisado
+  Transforme em módulo o que se repete, como a rede padrão da empresa. A IA escreve bem esses arquivos, mas inventa opções e deixa porta aberta. A barreira é o plano: leia o que será criado, alterado e, principalmente, destruído. Só depois aplique.
+
+## GitOps: o Git manda no ambiente
+- Empurrar ou puxar
+  No modelo comum, a esteira entra no cluster e aplica a mudança, e para isso guarda uma credencial poderosa. No GitOps, um agente dentro do cluster lê o repositório e traz a mudança. O Argo CD faz isso. A chave da produção não sai de lá.
+- O ciclo completo
+  O código muda, a esteira testa e cria a imagem com o código do commit na etiqueta. Depois, atualiza a etiqueta no repositório de configuração. O Argo CD percebe a diferença e sincroniza. Ninguém digita comando em produção.
+- Voltar atrás é um commit
+  Para desfazer, reverta o commit, e o ambiente volta ao estado anterior, com registro de quem e quando. Se você voltar só pela tela, a próxima sincronização pode trazer o problema de novo. Banco de dados não volta junto: migração precisa do próprio plano.
+- Nunca a etiqueta latest
+  Com ela, o arquivo não muda, e a ferramenta não enxerga novidade. Pior: duas máquinas podem rodar versões diferentes com o mesmo nome. Use uma etiqueta única por versão. Mais rígido ainda é fixar pelo código da imagem.
+- Um lugar seguro para agentes
+  No GitOps, o agente não precisa de acesso à produção. Ele abre um pull request com a mudança, as barreiras rodam e uma pessoa aprova. O histórico do Git vira a auditoria. É uma das formas mais simples de usar IA em operação sem perder o controle.
+
+## Service mesh: a rede que se defende
+- Regra de rede fora do código
+  Com muitos serviços, cada um repete a mesma lógica de tentar de novo, medir e criptografar. Na malha, como o Istio, um proxy cuida disso ao lado de cada serviço ou em cada máquina. A aplicação não muda. Em troca, entram mais peças para operar.
+- Canário: um pouco por vez
+  Mande cinco por cento do tráfego para a versão nova e compare erros e demora com a antiga. Se estiver bem, aumente. Se piorar, volte a zero em segundos. Decida os números antes de começar. Para o mesmo usuário ver sempre a mesma versão, divida por um identificador dele.
+- Circuit breaker
+  Se um serviço falha várias vezes seguidas, insistir só piora a fila. O disjuntor abre e para de chamar por um tempo. Depois, testa com poucas chamadas e fecha se deu certo. Na malha, dá para tirar só a cópia doente e deixar as outras atendendo.
+- Tentar de novo com juízo
+  Se cinco serviços em sequência tentam três vezes cada, um pedido vira centenas. Ponha limite total de tempo, espere cada vez mais entre as tentativas e acrescente um pouco de acaso, para não voltarem todos juntos. Repita só o que pode ser repetido sem dano.
+- Quebrar de propósito
+  Peça à malha que atrase metade das chamadas ou devolva erro em algumas. Veja se a tela avisa, se o disjuntor abre, se o alerta toca. Comece em homologação, com hora para terminar e forma de parar. Falha ensaiada é mais barata do que surpresa.
+
+## Métricas, registros e rastros na prática
+- O caminho de um pedido
+  O rastro mostra por onde um pedido passou e quanto demorou em cada trecho. Um identificador acompanha a chamada de serviço em serviço. Se um deles não repassa o identificador, o rastro se parte ali. Comece instrumentando a entrada e as chamadas ao banco.
+- Um padrão para não ficar preso
+  O OpenTelemetry define como gerar e enviar os três sinais. A aplicação fala com um coletor, e o coletor manda para a ferramenta que você escolher. Trocar de fornecedor passa a ser mudança de configuração, e não de código.
+- Prometheus vai buscar
+  Em vez de receber, o Prometheus visita cada aplicação de tempos em tempos e lê as métricas em uma página. Conte, meça e agrupe. Nunca use o identificador do usuário como rótulo: cada valor cria uma série nova, e milhões delas derrubam a ferramenta.
+- Registro que dá para pesquisar
+  Escreva registros com campos, e não frases soltas: horário, serviço, nível, identificador do rastro. Ferramentas como o Elastic reúnem e pesquisam. Defina por quanto tempo guardar, porque registro é das contas que mais crescem. Senha e dado pessoal ficam de fora.
+- Ligar os três
+  A métrica avisa que algo piorou. O rastro mostra em qual trecho. O registro conta o porquê. Com o mesmo identificador nos três, você vai de um ao outro em segundos. Um agente de investigação precisa dessa ligação tanto quanto uma pessoa.
+
 ## Prática e revisão
 - Exercício: monte a sua esteira segura
   Em um repositório de estudo, coloque nesta ordem: segredos, dependências, análise do código e imagem. Plante uma chave falsa e uma biblioteca antiga com falha conhecida. Confirme que a esteira barra as duas, e só então corrija.
@@ -133,3 +207,11 @@
   Mitigar. Primeiro se reduz o impacto para o usuário, preservando as evidências para investigar depois.
 - Pergunta: o painel está todo verde, mas um grupo de clientes reclama. O que falta?
   Observabilidade. O painel só responde às perguntas previstas. Com registros e rastros ligados ao cliente, à região e à versão, dá para filtrar o grupo afetado e achar o que ele tem em comum.
+- Exercício: derrube um pod de propósito
+  Em um cluster local de estudo, suba três cópias de uma aplicação com as sondas configuradas. Apague uma cópia, quebre a sonda de prontidão de outra e veja para onde o tráfego vai. Peça à IA que preveja o resultado antes e compare.
+- Exercício: canário com regra escrita
+  Escolha um serviço e escreva o plano de um canário: percentuais, tempo em cada etapa, medidas observadas e o número que faz voltar atrás. Peça à IA que procure o que o plano não prevê.
+- Pergunta: o banco ficou lento e todos os pods reiniciaram. O que estava errado?
+  A sonda de vida dependia do banco. Ela deve olhar só o próprio processo. Dependência externa entra, com cuidado, na sonda de prontidão.
+- Pergunta: por que o GitOps reduz o risco de dar trabalho de operação a um agente?
+  Porque o agente só propõe um commit. Ele não tem a chave da produção, e a mudança passa por barreiras, aprovação e histórico.
