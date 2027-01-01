@@ -160,7 +160,7 @@
 - Domínio e subdomínios
   Domínio é o assunto do sistema. Ele se divide em três tipos. O principal é o que diferencia a empresa. O de apoio ajuda, mas não diferencia. O genérico todo mundo tem, como emissão de nota. Invista no principal e compre pronto o genérico.
 - A mesma palavra, dois sentidos
-  Para vendas, cliente é quem tem interesse e carrinho. Para o suporte, é quem tem contrato e chamados. Forçar um cadastro único agrada a ninguém. Cada sentido vive em um contexto delimitado, com o próprio modelo. Palavra que muda de sentido é o melhor sinal de fronteira.
+  Para vendas, cliente é quem tem interesse e carrinho. Para o suporte, é quem tem contrato e chamados. Forçar um cadastro único não agrada a ninguém. Cada sentido vive em um contexto delimitado, com o próprio modelo. Palavra que muda de sentido é o melhor sinal de fronteira.
 - Linguagem ubíqua, e a IA agradece
   É o vocabulário combinado dentro de um contexto e usado na conversa, no documento e no código. Registre em um glossário curto e coloque nas instruções do agente. Sem isso, ele cria pedido, ordem e compra para a mesma coisa.
 - O mapa entre os contextos
